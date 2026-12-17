@@ -39,33 +39,15 @@ namespace Arcade.Editor
 
             void Render(string name, int width, int height, ArcadeMachine machine = null, bool settings = false)
             {
-                var rt = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGBHalf);
-                var previous = RenderTexture.active;
-                camera.targetTexture = rt;
-                camera.aspect = (float)width / height;
-                rig.Initialize(camera);
-                rig.Frame(machine, true);
-                foreach (var m in machines) m.SetSelected(m == machine);
-                hud.Resize(width, height, new Rect(0, height * .038f, width, height * .907f));
-                hud.ShowMachine(machine ? machine.definition : null, true);
-                hud.ShowSettings(settings);
-                Canvas.ForceUpdateCanvases();
-                camera.Render();
-                Canvas.ForceUpdateCanvases();
-                camera.Render();
-                var ldr = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);
-                Graphics.Blit(rt, ldr);
-                RenderTexture.active = ldr;
-                var image = new Texture2D(width, height, TextureFormat.RGB24, false);
-                image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-                image.Apply();
-                File.WriteAllBytes("Logs/Previews/" + name + ".png", image.EncodeToPNG());
-                Object.DestroyImmediate(image);
-                camera.targetTexture = null;
-                RenderTexture.active = previous;
-                RenderTexture.ReleaseTemporary(ldr);
-                RenderTexture.ReleaseTemporary(rt);
-                Debug.Log("Arcade: rendered " + name);
+                Capture(camera, name, width, height, () =>
+                {
+                    rig.Initialize(camera);
+                    rig.Frame(machine, true);
+                    foreach (var m in machines) m.SetSelected(m == machine);
+                    hud.Resize(width, height, new Rect(0, height * .038f, width, height * .907f));
+                    hud.ShowMachine(machine ? machine.definition : null, true);
+                    hud.ShowSettings(settings);
+                });
             }
             Render("Portrait", 900, 1950);
             foreach (var m in machines) Render(m.definition.id, 780, 1688, m);
@@ -77,6 +59,32 @@ namespace Arcade.Editor
             QualitySettings.SetQualityLevel(1, true);
             Render("Editor", 900, 1950);
             QualitySettings.SetQualityLevel(quality, true);
+        }
+
+        internal static void Capture(Camera camera, string name, int width, int height, Action layout)
+        {
+            var rt = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGBHalf);
+            var previous = RenderTexture.active;
+            camera.targetTexture = rt;
+            camera.aspect = (float)width / height;
+            layout();
+            Canvas.ForceUpdateCanvases();
+            camera.Render();
+            Canvas.ForceUpdateCanvases();
+            camera.Render();
+            var ldr = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);
+            Graphics.Blit(rt, ldr);
+            RenderTexture.active = ldr;
+            var image = new Texture2D(width, height, TextureFormat.RGB24, false);
+            image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+            image.Apply();
+            File.WriteAllBytes("Logs/Previews/" + name + ".png", image.EncodeToPNG());
+            Object.DestroyImmediate(image);
+            camera.targetTexture = null;
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(ldr);
+            RenderTexture.ReleaseTemporary(rt);
+            Debug.Log("Arcade: rendered " + name);
         }
     }
 }

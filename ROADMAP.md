@@ -2,20 +2,20 @@
 
 | Version | Objectif |
 | --- | --- |
-| V0 | Architecture et salle d’arcade 3D interactive, sélection de trois machines, paramètres, génération et tests |
-| V1 | Air Hockey |
+| V0 | Validée sur iPhone par l’utilisateur. Architecture et salle d’arcade 3D interactive, sélection de trois machines, paramètres, génération et tests |
+| V1 | Air Hockey solo et deux joueurs sur le même appareil. Validation iPhone en attente |
 | V2 | Basketball |
 | V3 | Flipper |
 | V4 | Tickets et récompenses |
-| V5 | Multijoueur local et en ligne |
+| V5 | Extension du multijoueur local et jeu en ligne |
 | V6 | Tournois et classements |
 | V7 | Finitions et publication App Store |
 
-La V1 requiert une validation explicite de la V0. Les versions V4 à V7 sont indicatives et peuvent évoluer.
+La V2 attend la validation explicite de la V1. Les versions V4 à V7 sont indicatives.
 
-## Validation de la V0
+## Validation de la V1
 
-- Reconstruire sans doublons, vérifier la compilation et exécuter les suites EditMode et PlayMode.
-- Examiner en portrait les trois modèles, la lisibilité des scores et des textes, le cadrage général et les transitions.
-- Sur iPhone, vérifier le multitouch, les zones sûres, l’audio et les vibrations, y compris après suspension et relance hors ligne.
-- Mesurer la fluidité sur appareil et documenter les limites observées avant de valider la direction artistique et technique.
+- Tester les trois difficultés, les frappes douces et rapides, les rebonds et la défense près des bords.
+- Vérifier les contacts simultanés sur le même iPhone et la lecture du score aux deux extrémités.
+- Contrôler les interruptions, la reprise, les fins de match, les statistiques persistantes et le retour à la salle.
+- Mesurer les temps CPU et GPU ainsi que la chauffe après plusieurs parties. Ajuster les paramètres à partir des essais sur appareil.

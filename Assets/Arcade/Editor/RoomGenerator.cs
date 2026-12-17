@@ -151,6 +151,11 @@ namespace Arcade.Editor
         {
             var def = ScriptableObject.CreateInstance<MachineDefinition>();
             def.id = id;
+            if (id == "AirHockey")
+            {
+                def.available = true;
+                def.gameScene = HockeyScene;
+            }
             def.title = title;
             def.description = info;
             def.accent = Sculpt.ColorOf(color);

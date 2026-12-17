@@ -8,77 +8,18 @@ using Shape = Arcade.UI.ArcadeGraphic.Shape;
 
 namespace Arcade.UI
 {
-    public sealed class RoomHud : MonoBehaviour
+    public sealed class RoomHud : ArcadeHud
     {
-        static readonly Color32 White = new(251, 249, 255, 255), Gold = new(255, 209, 102, 255),
-            Dim = new(201, 198, 236, 255), Panel = new(31, 27, 62, 254), Edge = new(99, 80, 164, 255),
-            Violet = new(115, 74, 236, 255), Cyan = new(54, 217, 255, 255);
-        static readonly Vector2 Middle = new(.5f, .5f), Top = new(.5f, 1), Bottom = new(.5f, 0);
         RectTransform safe, sheet, home, modal;
         Text title, description, status;
         ArcadeGraphic accent;
         Canvas canvas;
-        Font font;
+        RectTransform play, exit;
         Rect lastSafe;
         Vector2Int lastScreen;
         float slide;
 
-        static RectTransform Rect(Transform parent, string name, Vector2 anchor, float x, float y, float w, float h)
-        {
-            var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
-            rect.SetParent(parent, false);
-            rect.anchorMin = rect.anchorMax = anchor;
-            rect.anchoredPosition = new Vector2(x, y);
-            rect.sizeDelta = new Vector2(w, h);
-            return rect;
-        }
-
-        static void Stretch(RectTransform rect)
-        {
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
-        }
-
-        static ArcadeGraphic Art(RectTransform rect, Color color, float r = 0, Shape shape = Shape.Panel, bool ray = false)
-        {
-            var a = rect.gameObject.AddComponent<ArcadeGraphic>();
-            a.shape = shape;
-            a.color = color;
-            a.radius = r;
-            a.raycastTarget = ray;
-            return a;
-        }
-
-        static ArcadeGraphic Icon(Transform parent, float x, float y, Color color, Shape shape) =>
-            Art(Rect(parent, shape.ToString(), Middle, x, y, 32, 32), color, 0, shape);
-
-        Text Label(Transform parent, string value, float x, float y, float w, float h, int size, Color color,
-            bool bold = true, TextAnchor align = TextAnchor.MiddleCenter)
-        {
-            var text = Rect(parent, "Label", Middle, x, y, w, h).gameObject.AddComponent<Text>();
-            text.font = font;
-            text.text = value;
-            text.fontSize = size;
-            text.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
-            text.alignment = align;
-            text.color = color;
-            text.raycastTarget = false;
-            return text;
-        }
-
-        RectTransform ButtonAt(Transform parent, Vector2 anchor, float x, float y, float w, Action action, bool primary = false)
-        {
-            var rect = Rect(parent, "Button", anchor, x, y, w, 50);
-            Art(rect, primary ? Violet : Edge, 25, ray: true);
-            var face = Art(Rect(rect, "Face", Middle, 0, 1, w - 3, 47), primary ? Violet : Panel, 24);
-            var button = rect.gameObject.AddComponent<Button>();
-            button.targetGraphic = face;
-            button.onClick.AddListener(() => action());
-            return rect;
-        }
-
-        public void Build(Preferences prefs, Action back, Action settings, Action apply)
+        public void Build(Preferences prefs, Action back, Action settings, Action apply, Action launch = null)
         {
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var root = Rect(transform, "HUD", Middle, 0, 0, 0, 0);
@@ -107,7 +48,9 @@ namespace Arcade.UI
             title = Label(sheet, "", 0, 75, 336, 43, 29, White);
             description = Label(sheet, "", 0, 27, 323, 49, 17, Dim, false);
             status = Label(sheet, "", 0, -18, 336, 30, 16, Gold);
-            var exit = ButtonAt(sheet, Middle, 0, -71, 175, back, true);
+            play = ButtonAt(sheet, Middle, 86, -71, 160, () => launch?.Invoke(), true);
+            Label(play, Copy.Play, 0, 1, 150, 32, 18, White);
+            exit = ButtonAt(sheet, Middle, 0, -71, 175, back, true);
             Icon(exit, -47, 0, White, Shape.Arrow);
             Label(exit, Copy.Back, 12, 1, 102, 32, 17, White);
             sheet.gameObject.SetActive(false);
@@ -167,7 +110,11 @@ namespace Arcade.UI
             if (!def) return;
             title.text = def.title;
             description.text = def.description;
-            status.text = def.available ? Copy.Available : Copy.Soon;
+            play.gameObject.SetActive(def.available);
+            exit.anchoredPosition = new Vector2(def.available ? -86 : 0, -71);
+            status.gameObject.SetActive(!def.available);
+            status.text = Copy.Soon;
+            description.rectTransform.anchoredPosition = new Vector2(0, def.available ? 10 : 27);
             accent.color = status.color = def.accent;
             slide = instant ? 1 : 0;
             PositionSheet();

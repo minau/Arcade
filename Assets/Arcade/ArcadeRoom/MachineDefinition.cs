@@ -9,7 +9,7 @@ namespace Arcade.Room
         public string title;
         [TextArea] public string description;
         public bool available;
-        [Tooltip("Build scene path of the future game. Empty in V0.")]
+        [Tooltip("Scene path in the build. Empty for unavailable games.")]
         public string gameScene;
         public ScreenOrientation orientation = ScreenOrientation.Portrait;
         public Color accent;

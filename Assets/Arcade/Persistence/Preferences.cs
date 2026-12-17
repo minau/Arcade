@@ -14,12 +14,7 @@ namespace Arcade.Persistence
 
         public static Preferences Load(string key = Key)
         {
-            var settings = new Preferences();
-            if (PlayerPrefs.HasKey(key))
-            {
-                try { JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString(key), settings); }
-                catch (ArgumentException) { return new Preferences(); }
-            }
+            var settings = LocalData.Load<Preferences>(key);
             settings.Clamp();
             return settings;
         }
@@ -27,8 +22,7 @@ namespace Arcade.Persistence
         public void Save(string key = Key)
         {
             Clamp();
-            PlayerPrefs.SetString(key, JsonUtility.ToJson(this));
-            PlayerPrefs.Save();
+            LocalData.Save(key, this);
         }
 
         void Clamp()

@@ -60,20 +60,22 @@ namespace Arcade.UI
             vh.AddTriangle(start, vh.currentVertCount - 1, start + 1);
         }
 
+        public string logoText = Copy.Title;
+
         void Logo()
         {
             var violet = new Color32(93, 49, 183, 255);
             var pink = new Color32(255, 66, 156, 255);
             var gold = new Color32(255, 209, 102, 255);
-            for (int i = 0; i < Copy.Title.Length; i++)
+            for (int i = 0; i < logoText.Length; i++)
             {
-                var rows = Glyphs.Rows(Copy.Title[i]);
+                var rows = Glyphs.Rows(logoText[i]);
                 for (int layer = 0; layer < 3; layer++)
                     for (int j = 0; j < 7; j++)
                         for (int k = 0; k < 5; k++)
                         {
                             if ((rows[j] & (16 >> k)) == 0) continue;
-                            float x = (i * 6 + k - 17.5f) * 5.5f;
+                            float x = (i * 6 + k - (logoText.Length * 3 - .5f)) * 5.5f;
                             float y = (3.5f - j) * 5.5f;
                             float thickness = layer == 0 ? 1.38f : .18f;
                             Vector2 P(float dx, float dy) => new(x + dx + .14f * (y + dy), y + dy + layer * 3 - 2);
@@ -82,6 +84,7 @@ namespace Arcade.UI
                                 P(5.5f + thickness, -5.5f - thickness), P(-thickness, -5.5f - thickness), tint);
                         }
             }
+            if (logoText != Copy.Title) return;
             for (int sign = -1; sign <= 1; sign += 2)
                 for (int i = 0; i < 3; i++)
                     Line(new Vector2(sign * (105 - i), 8 - 7 * i), new Vector2(sign * (130 - 6 * i), 8 - 7 * i), 4, i == 0 ? gold : pink);

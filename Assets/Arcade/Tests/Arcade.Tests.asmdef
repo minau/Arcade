@@ -1,6 +1,6 @@
 {
     "name": "Arcade.Tests",
-    "references": ["Arcade.Core", "Arcade.Runtime", "Arcade.Editor", "UnityEngine.UI"],
+    "references": ["Arcade.Core", "Arcade.Runtime", "Arcade.AirHockey", "Arcade.Editor", "UnityEngine.UI"],
     "includePlatforms": ["Editor"],
     "optionalUnityReferences": ["TestAssemblies"],
     "autoReferenced": false

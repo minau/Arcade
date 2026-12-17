@@ -35,8 +35,20 @@ namespace Arcade.Sound
 
         public void Cue(MachineDefinition machine = null)
         {
+            fx.pitch = 1;
             fx.PlayOneShot(machine ? tones[machine.id] : click);
             if (settings.haptics) Haptics.Play(machine != null);
+        }
+
+        public void Effect(AudioClip clip, float gain, float pitch = 1)
+        {
+            fx.pitch = pitch;
+            fx.PlayOneShot(clip, Mathf.Clamp01(gain));
+        }
+
+        public void Pulse(float strength)
+        {
+            if (settings.haptics && strength > 0) Haptics.Play(true, Mathf.Clamp01(strength));
         }
 
         static AudioClip Clip(string name, float[] samples)

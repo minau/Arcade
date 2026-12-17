@@ -33,7 +33,7 @@ namespace Arcade.Room
             sound = GetComponent<ArcadeAudio>();
             sound.Initialize(preferences, machines);
             hud = GetComponent<RoomHud>();
-            hud.Build(preferences, Back, OpenSettings, sound.Apply);
+            hud.Build(preferences, Back, OpenSettings, sound.Apply, Launch);
             var input = GetComponent<RoomInput>();
             input.Tap += SelectAt;
             input.Navigate += (delta, ratio) =>
@@ -54,6 +54,13 @@ namespace Arcade.Room
             hud.ShowMachine(machine.definition);
             sound.Cue(machine.definition);
             view.Frame(machine);
+        }
+
+        void Launch()
+        {
+            if (!selected || !selected.definition.available || navigation.SettingsOpen) return;
+            sound.Cue();
+            SceneTransition.Load(selected.definition.gameScene);
         }
 
         public void OpenSettings()

@@ -15,8 +15,8 @@ MonoBehaviour:
   id: AirHockey
   title: Air Hockey
   description: "D\xE9fendez votre but et envoyez le palet dans le camp adverse."
-  available: 0
-  gameScene: 
+  available: 1
+  gameScene: Assets/Arcade/MiniGames/AirHockey/Generated/AirHockey.unity
   orientation: 1
   accent: {r: 0.21176471, g: 0.8509804, b: 1, a: 1}
   chimeHz: 660

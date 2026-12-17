@@ -1,8 +1,8 @@
-# Arcade · V0
+# Arcade · V1
 
-Salle d’arcade 3D hors ligne pour écran portrait. On peut explorer la pièce, inspecter trois machines et régler le son et les vibrations. Les parties restent désactivées. La V1 attend la validation de cette salle.
+Jeu mobile 3D hors ligne en portrait. L’Air Hockey est jouable en solo ou à deux sur le même appareil. Le Basketball et le Flipper restent en démonstration.
 
-[Vue générale](Documentation/Previews/Portrait.png) · [Air Hockey](Documentation/Previews/AirHockey.png) · [Basketball](Documentation/Previews/Basketball.png) · [Flipper](Documentation/Previews/Pinball.png) · [Paramètres](Documentation/Previews/Settings.png)
+[Salle](Documentation/Previews/Portrait.png) · [Fiche Air Hockey](Documentation/Previews/AirHockey.png) · [Menu](Documentation/Previews/AirHockey/Menu.png) · [Partie](Documentation/Previews/AirHockey/Playing.png) · [Deux joueurs](Documentation/Previews/AirHockey/Local.png) · [Statistiques](Documentation/Previews/AirHockey/Statistics.png)
 
 Ces images proviennent de rendus Unity sur Mac avec le profil Mobile et des marges d’écran simulées.
 
@@ -13,6 +13,12 @@ Ces images proviennent de rendus Unity sur Mac avec le profil Mobile et des marg
 3. Ouvrir [ArcadeRoom.unity](Assets/Arcade/Generated/ArcadeRoom.unity). Dans **Game**, choisir un rapport portrait, par exemple 390 × 844 ou 375 × 667, puis appuyer sur **Play**. La scène est déjà générée. Le HUD se construit à l’entrée en mode Play.
 
 La salle est la première scène du build. La scène d’exemple d’origine reste disponible. Si Unity avait gardé cette dernière ouverte, sélectionner explicitement `ArcadeRoom`. L’application ne requiert ni compte, ni réseau, ni téléchargement d’assets.
+
+## Jouer à l’Air Hockey
+
+Depuis la salle, toucher la table puis **Jouer**. Choisir **Solo** et une difficulté ou **Deux joueurs**. Le premier à sept buts gagne. Le joueur cyan défend le bas. À deux, le joueur rose se place en face. Glisser sur sa moitié pour déplacer le maillet. Dans l’éditeur, cliquer et glisser avec la souris. **Pause** donne accès à la reprise, au redémarrage et à la sortie.
+
+La [scène du jeu](Assets/Arcade/MiniGames/AirHockey/Generated/AirHockey.unity) s’ouvre aussi directement. Le [guide Air Hockey](Documentation/AirHockey.md) détaille les contrôles, l’équilibrage, les statistiques et les tests.
 
 ## Explorer
 
@@ -32,6 +38,10 @@ Utiliser **Tools > Arcade > Generate Arcade Room** en dehors du mode Play. Le g�
 
 Conserver les modifications durables dans les sources du générateur ou dans des variantes hors de `Generated`. Une reconstruction confirmée peut remplacer une retouche effectuée directement sur une scène, une définition ou un prefab généré. Les identifiants des assets existants sont conservés par chemin. Les identifiants locaux des objets de scène peuvent évoluer.
 
+## Reconstruire l’Air Hockey
+
+La commande **Tools > Arcade > Generate Air Hockey** reconstruit uniquement la scène et les modèles jouables, active la fiche et inscrit la scène dans le build. Elle conserve le fichier de réglages `Assets/Arcade/MiniGames/AirHockey/Settings.asset`. Si les deux dossiers générés sont absents, générer la salle avant la table. Le projet livré contient déjà les deux scènes.
+
 ## Vérifier
 
 Dans **Window > General > Test Runner**, lancer `Arcade.Tests` en EditMode puis `Arcade.PlayTests` en PlayMode. Sauvegarder la scène active avant ces vérifications. Le test de génération crée un dossier temporaire unique et le supprime après usage. Les tests PlayMode chargent la scène de build et simulent les périphériques via l’Input System.
@@ -49,7 +59,7 @@ mkdir -p Logs
   -logFile "$PWD/Logs/preview.log" -quit
 ```
 
-La dernière commande nécessite un périphérique graphique et produit des PNG dans `Logs/Previews`. Le rendu de contrôle utilise un Canvas rattaché à la caméra pour inclure le HUD dans la texture. En jeu, le Canvas est en superposition. Vérifier également l’absence de `Shader error` dans le journal.
+La commande de rendu nécessite un périphérique graphique et produit des PNG dans `Logs/Previews`. Le rendu de contrôle utilise un Canvas rattaché à la caméra pour inclure le HUD dans la texture. En jeu, le Canvas est en superposition. Vérifier également l’absence de `Shader error` dans le journal.
 
 Pour reconstruire en batch, la commande suivante **autorise explicitement le remplacement** des fichiers générés. Lancer cette opération sur une copie de travail où les retouches ont été sauvegardées.
 
@@ -64,7 +74,7 @@ Sans `-replaceArcade`, la commande s’arrête si le dossier de sortie existe d�
 
 1. Ajouter **iOS Build Support** à cette version de Unity et installer Xcode avec le SDK iOS.
 2. Dans **File > Build Profiles**, créer ou sélectionner un profil iOS, basculer dessus et vérifier que `ArcadeRoom` est cochée en première position. Garder Portrait, Metal et le niveau de qualité Mobile.
-3. Définir un identifiant d’application appartenant à l’équipe dans les Player Settings. Générer le projet Xcode dans `Builds/iOS`.
+3. Vérifier que la liste inclut aussi `AirHockey`. Pour retrouver l’installation V0 sur cet iPhone, utiliser `com.guillaumeminault.arcade` et la même équipe de signature. Le modèle Unity conserve son identifiant générique. Exporter dans un nouveau dossier sous `Builds` pour préserver le projet Xcode V0.
 4. Dans Xcode, sélectionner l’équipe de signature, choisir l’iPhone et lancer le projet. Le fichier `Assets/Plugins/iOS/ArcadeHaptics.mm` utilise UIKit.
 5. Contrôler les marges autour de l’encoche et de l’indicateur d’accueil, les gestes rapides, les retours haptiques, la reprise après interruption et la restauration des volumes. Mesurer les temps CPU et GPU sur l’appareil avec le Profiler. L’objectif de 60 images/s correspond à environ 16,7 ms par image.
 
