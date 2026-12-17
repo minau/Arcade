@@ -1,8 +1,10 @@
-# Arcade · V1
+# Arcade · V2
 
-Jeu mobile 3D hors ligne en portrait. L’Air Hockey est jouable en solo ou à deux sur le même appareil. Le Basketball et le Flipper restent en démonstration.
+Jeu mobile 3D hors ligne en portrait. L’Air Hockey et le Basketball se jouent en solo ou à deux sur le même appareil. Le Flipper reste en démonstration.
 
 [Salle](Documentation/Previews/Portrait.png) · [Fiche Air Hockey](Documentation/Previews/AirHockey.png) · [Menu](Documentation/Previews/AirHockey/Menu.png) · [Partie](Documentation/Previews/AirHockey/Playing.png) · [Deux joueurs](Documentation/Previews/AirHockey/Local.png) · [Statistiques](Documentation/Previews/AirHockey/Statistics.png)
+
+[Fiche Basketball](Documentation/Previews/Basketball/Machine.png) · [Menu Basketball](Documentation/Previews/Basketball/Menu.png) · [Tir](Documentation/Previews/Basketball/Flight.png) · [Swish](Documentation/Previews/Basketball/Swish.png) · [Duel](Documentation/Previews/Basketball/Local.png)
 
 Ces images proviennent de rendus Unity sur Mac avec le profil Mobile et des marges d’écran simulées.
 
@@ -19,6 +21,14 @@ La salle est la première scène du build. La scène d’exemple d’origine res
 Depuis la salle, toucher la table puis **Jouer**. Choisir **Solo** et une difficulté ou **Deux joueurs**. Le premier à sept buts gagne. Le joueur cyan défend le bas. À deux, le joueur rose se place en face. Glisser sur sa moitié pour déplacer le maillet. Dans l’éditeur, cliquer et glisser avec la souris. **Pause** donne accès à la reprise, au redémarrage et à la sortie.
 
 La [scène du jeu](Assets/Arcade/MiniGames/AirHockey/Generated/AirHockey.unity) s’ouvre aussi directement. Le [guide Air Hockey](Documentation/AirHockey.md) détaille les contrôles, l’équilibrage, les statistiques et les tests.
+
+## Jouer au Basketball
+
+Toucher la borne, choisir **Jouer**, un mode et une difficulté. Faire glisser le doigt vers le panier depuis le bas de l’écran, puis relâcher. Utiliser le bouton gauche de la souris dans Unity. Le premier entraînement est libre. **Commencer** le termine immédiatement et lance le décompte. **Comment jouer** permet de le refaire depuis le menu.
+
+En solo, battre son record en 60 secondes. À deux, se passer le téléphone entre les manches. Les tirs sont comptés dans leur ordre de départ. Un tir réussi vaut 2 points, un Swish 3, avec un bonus de 1 point pendant les dix dernières secondes, avant application du multiplicateur.
+
+La [scène Basketball](Assets/Arcade/MiniGames/Basketball/Generated/Basketball.unity) est prête. Le [guide Basketball](Documentation/Basketball.md) décrit les tirs, les contrôles, les réglages, les tests et la compilation.
 
 ## Explorer
 
@@ -40,7 +50,11 @@ Conserver les modifications durables dans les sources du générateur ou dans de
 
 ## Reconstruire l’Air Hockey
 
-La commande **Tools > Arcade > Generate Air Hockey** reconstruit uniquement la scène et les modèles jouables, active la fiche et inscrit la scène dans le build. Elle conserve le fichier de réglages `Assets/Arcade/MiniGames/AirHockey/Settings.asset`. Si les deux dossiers générés sont absents, générer la salle avant la table. Le projet livré contient déjà les deux scènes.
+La commande **Tools > Arcade > Generate Air Hockey** reconstruit uniquement la scène et les modèles jouables, active la fiche et inscrit la scène dans le build. Elle conserve le fichier de réglages `Assets/Arcade/MiniGames/AirHockey/Settings.asset`. Si les deux dossiers générés sont absents, générer la salle avant la table. Le projet livré contient déjà les trois scènes Arcade.
+
+## Reconstruire le Basketball
+
+Hors du mode Play, utiliser **Tools > Arcade > Generate Basketball** pour reconstruire les meshes et la scène du jeu. La commande demande confirmation, conserve les [réglages](Assets/Arcade/MiniGames/Basketball/Settings.asset) et inscrit la scène une seule fois dans la liste de build. La génération de la salle fournit le modèle de ballon.
 
 ## Vérifier
 
@@ -74,7 +88,7 @@ Sans `-replaceArcade`, la commande s’arrête si le dossier de sortie existe d�
 
 1. Ajouter **iOS Build Support** à cette version de Unity et installer Xcode avec le SDK iOS.
 2. Dans **File > Build Profiles**, créer ou sélectionner un profil iOS, basculer dessus et vérifier que `ArcadeRoom` est cochée en première position. Garder Portrait, Metal et le niveau de qualité Mobile.
-3. Vérifier que la liste inclut aussi `AirHockey`. Pour retrouver l’installation V0 sur cet iPhone, utiliser `com.guillaumeminault.arcade` et la même équipe de signature. Le modèle Unity conserve son identifiant générique. Exporter dans un nouveau dossier sous `Builds` pour préserver le projet Xcode V0.
+3. Vérifier que la liste inclut aussi `AirHockey` et `Basketball`. Le projet Unity utilise désormais `com.guillaumeminault.arcade`, la signature automatique de la V1 et iOS 16.0 minimum. Pour chaque export, utiliser un nouveau dossier sous `Builds`. L’export local de la V2 se trouve dans `Builds/iOS-V2/Unity-iPhone.xcodeproj`.
 4. Dans Xcode, sélectionner l’équipe de signature, choisir l’iPhone et lancer le projet. Le fichier `Assets/Plugins/iOS/ArcadeHaptics.mm` utilise UIKit.
 5. Contrôler les marges autour de l’encoche et de l’indicateur d’accueil, les gestes rapides, les retours haptiques, la reprise après interruption et la restauration des volumes. Mesurer les temps CPU et GPU sur l’appareil avec le Profiler. L’objectif de 60 images/s correspond à environ 16,7 ms par image.
 

@@ -1,0 +1,4 @@
+{
+    "name": "Arcade.Basketball",
+    "references": ["Arcade.Core", "Arcade.Runtime", "Unity.InputSystem", "UnityEngine.UI"]
+}

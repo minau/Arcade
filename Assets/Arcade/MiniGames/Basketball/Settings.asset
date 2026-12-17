@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf8f2860b42664fc0bf31381f56435f1, type: 3}
+  m_Name: Settings
+  m_EditorClassIdentifier: Arcade.Basketball::Arcade.Basketball.BasketballConfiguration
+  duration: 60
+  countdown: 3
+  finalWindow: 10
+  resolution: 3
+  shotLimit: 3.6
+  basket: 2
+  swish: 3
+  bonus: 1
+  firstThreshold: 3
+  secondThreshold: 5
+  firstFactor: 2
+  secondFactor: 3
+  easy:
+    hoopRadius: 0.347
+    distance: 2.16
+    sensitivity: 0.69
+    travel: 0
+    angularSpeed: 1.45
+  normal:
+    hoopRadius: 0.308
+    distance: 2.5
+    sensitivity: 1
+    travel: 0
+    angularSpeed: 1.45
+  hard:
+    hoopRadius: 0.297
+    distance: 2.5
+    sensitivity: 1.04
+    travel: 0.43
+    angularSpeed: 1.45
+  rimTube: 0.023
+  radius: 0.157
+  balls: 5
+  activeLimit: 5
+  reload: 0.24
+  stuckTime: 1.25
+  frequency: 120
+  mass: 0.59
+  gravity: 9.81
+  friction: 0.22
+  rimBounce: 0.59
+  boardBounce: 0.67
+  floorBounce: 0.46
+  wallBounce: 0.46
+  damping: 0.018
+  speedLimit: 10
+  backspin: 6
+  minSwipe: 0.062
+  neutralSwipe: 0.34
+  neutralSpeed: 1.7
+  gestureWindow: 0.85
+  startZone: 0.41
+  startWidth: 0.4
+  speedWeight: 0.32
+  horizontal: 2
+  vertical: 1
+  minPower: 0.67
+  maxPower: 1.31
+  flightTime: 0.935
+  response:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: -0.33
+      inSlope: 0.6
+      outSlope: 0.6
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.65
+      value: -0.066
+      inSlope: 0.32
+      outSlope: 0.32
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0.12
+      outSlope: 0.12
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.35
+      value: 0.066
+      inSlope: 0.32
+      outSlope: 0.32
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2
+      value: 0.31
+      inSlope: 0.45
+      outSlope: 0.45
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  effects: 1
+  hapticStrength: 0.72
+  hapticCooldown: 0.13

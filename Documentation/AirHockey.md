@@ -107,13 +107,13 @@ Avec Unity 6000.7.1f1, 24 tests EditMode et 8 tests PlayMode ont réussi, y comp
 | Normal | 17 sur 36 | 11 |
 | Difficile | 28 sur 36 | 20 |
 
-Le build macOS arm64 a été compilé et sa signature locale vérifiée après extraction. Le projet iOS a compilé dans Xcode en Debug pour une destination iOS générique, sans signature. Le binaire indique iOS 16.0 minimum, comme la V0. Le compilateur signale que certains fichiers intermédiaires IL2CPP sont compilés avec une cible iOS 11, ainsi que des API Unity dépréciées. Il manque l’icône App Store 1024 × 1024 pour une éventuelle distribution. Les tests de jeu ont été réalisés dans Unity sur Mac. La V1 reste à valider sur iPhone.
+Le build macOS arm64 a été compilé et sa signature locale vérifiée après extraction. Le projet iOS a compilé dans Xcode en Debug pour une destination iOS générique, sans signature. Le binaire indique iOS 16.0 minimum, comme la V0. Le compilateur signale que certains fichiers intermédiaires IL2CPP sont compilés avec une cible iOS 11, ainsi que des API Unity dépréciées. Il manque l’icône App Store 1024 × 1024 pour une éventuelle distribution. Les tests de jeu ont été réalisés dans Unity sur Mac. L’utilisateur a ensuite validé la V1 sur iPhone.
 
 ## Compilation et validation sur appareil
 
 L’export local est dans `Builds/iOS-V1/Unity-iPhone.xcodeproj`. Dans la cible **Unity-iPhone**, contrôler l’équipe et la signature automatique, choisir l’iPhone puis lancer **Run**.
 
-Pour refaire un build, dans Build Profiles, conserver `ArcadeRoom` en premier et inclure `AirHockey`. Choisir macOS Apple Silicon pour un test Mac ou le profil iOS avec Metal et IL2CPP pour Xcode. Exporter dans un dossier distinct de l’export V0. Le projet Unity versionné conserve son identifiant générique. Renseigner le Bundle Identifier `com.guillaumeminault.arcade` et la même équipe que pour la V0 lors d’un nouvel export iOS.
+Pour refaire un build, dans Build Profiles, conserver `ArcadeRoom` en premier et inclure `AirHockey`. Choisir macOS Apple Silicon pour un test Mac ou le profil iOS avec Metal et IL2CPP pour Xcode. Exporter dans un dossier distinct de l’export V0. Depuis la V2, les réglages Unity contiennent l’identifiant iOS `com.guillaumeminault.arcade` et l’équipe de la V1. Conserver la scène Basketball lors de l’export du projet actuel.
 
 Sur appareil, essayer plusieurs séries avec et sans vibrations. Vérifier la réactivité sur les bords, les contacts qui se croisent, les changements d’application, le maintien des doigts pendant les remises en jeu et la persistance après relance. Mesurer les temps CPU et GPU, les allocations et la chauffe en visant 16,7 ms par image. L’intensité ressentie des vibrations et la latence audio dépendent du matériel.
 

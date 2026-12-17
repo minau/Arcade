@@ -59,7 +59,7 @@ namespace Arcade.Tests
             foreach (var m in machines)
             {
                 Assert.IsTrue(PrefabUtility.IsPartOfPrefabInstance(m));
-                Assert.AreEqual(m.definition.id == "AirHockey", m.definition.available);
+                Assert.AreEqual(m.definition.id != "Pinball", m.definition.available);
                 Assert.IsFalse(m.highlight.activeSelf);
                 m.SetSelected(true);
                 Assert.IsTrue(m.highlight.activeSelf);

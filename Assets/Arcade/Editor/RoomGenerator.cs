@@ -151,10 +151,10 @@ namespace Arcade.Editor
         {
             var def = ScriptableObject.CreateInstance<MachineDefinition>();
             def.id = id;
-            if (id == "AirHockey")
+            if (id == "AirHockey" || id == "Basketball")
             {
                 def.available = true;
-                def.gameScene = HockeyScene;
+                def.gameScene = id == "AirHockey" ? HockeyScene : BasketballScene;
             }
             def.title = title;
             def.description = info;

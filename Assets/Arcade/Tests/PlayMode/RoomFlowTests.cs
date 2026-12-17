@@ -14,7 +14,7 @@ using UnityEngine.UI;
 
 namespace Arcade.Tests
 {
-    public sealed class RoomFlowTests
+    public sealed partial class RoomFlowTests
     {
 #if UNITY_EDITOR
         InputSettings.EditorInputBehaviorInPlayMode previousPolicy;
@@ -142,7 +142,7 @@ namespace Arcade.Tests
         [UnityTest]
         public IEnumerator RoomToSoloPauseRestartAbandonAndBack()
         {
-            yield return Click(lens.WorldToScreenPoint(machines.Single(m => m.definition.available).Target));
+            yield return Click(lens.WorldToScreenPoint(machines.Single(m => m.definition.id == "AirHockey").Target));
             yield return new WaitForSecondsRealtime(.52f);
             yield return Press(Copy.Play);
             yield return WaitForScene("AirHockey");

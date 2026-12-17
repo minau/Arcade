@@ -9,13 +9,14 @@ Les sources sont sous `Assets/Arcade`. La scène et les prefabs sont produits à
 | `Arcade.Core` | `Core` contient la navigation, le contrat de jeu et les transitions de partie en C# sans référence à Unity. |
 | `Arcade.Runtime` | `ArcadeRoom`, `Camera`, `Input`, `UI`, `Audio`, `Persistence` et `Shared` relient ce modèle à Unity, à l’Input System et à uGUI. |
 | `Arcade.AirHockey` | Les règles, le solveur, les commandes, les réglages et la présentation du jeu dépendent de Core et des services de Runtime. |
+| `Arcade.Basketball` | Contrôles de lancer, règles chronométrées, simulation PhysX locale, présentation et résultats du Basketball. Même dépendance vers Core et Runtime. |
 | `Arcade.Editor` | `Editor` contient les opérations sur les assets, la géométrie, le décor et les rendus de contrôle. Les dossiers `MiniGames/*/Editor` y rattachent les trois constructeurs de modèles par `.asmref`. |
 | `Arcade.Tests` | Les tests EditMode vérifient les règles, les limites, la sauvegarde et la construction répétée. |
 | `Arcade.PlayTests` | Les tests PlayMode ouvrent la salle et envoient des événements de souris et d’écran tactile virtuels. |
 
 La salle ne référence aucune assembly de jeu. Sa fiche lance la scène indiquée par `MachineDefinition.gameScene` uniquement lorsque la machine est disponible. La transition charge la scène en mode Single pendant un fondu. Le voile disparaît ensuite. Chaque scène possède un seul EventSystem, une caméra et un AudioListener. Les contrôles et les sons de la scène sortante sont libérés avec elle.
 
-Les deux HUD dérivent de `ArcadeHud` et partagent la construction des panneaux, boutons, textes et icônes. Les préférences et statistiques passent par `LocalData` avec deux clés distinctes. Les sons du jeu utilisent le bus `ArcadeAudio` et les retours système de la salle.
+Les trois HUD dérivent de `ArcadeHud` et partagent la construction des panneaux, boutons, textes et icônes. Les préférences et statistiques passent par `LocalData` avec une clé distincte pour les préférences et pour chacun des jeux. Les sons du jeu utilisent le bus `ArcadeAudio` et les retours système de la salle.
 
 ## De l’entrée à la fiche
 
@@ -49,6 +50,12 @@ Le menu d’Air Hockey possède une scène indépendante. `AirHockeyGameControll
 
 Les deux commandes passent par `IMalletSource`. La simulation plane isolée manipule des `Vector2` et émet des contacts. Les modèles 3D en reproduisent les positions. Les tests peuvent donc simuler des matchs complets sans rendu. Le [guide Air Hockey](Documentation/AirHockey.md) décrit les choix de physique et les limites.
 
+## Basketball
+
+`BasketballGameController` possède une session par défi solo ou duel local. L’entraînement, le changement de joueur et les revanches réinitialisent la simulation et les tirs en attente. L’enregistrement local intervient à la fin du défi entier. Le mode à deux utilise deux manches successives.
+
+`BasketballThrow` convertit un geste normalisé en vitesse initiale. `BasketballPhysics` avance une scène PhysX locale à 120 Hz, sans modifier la gravité globale ni la fréquence des autres scènes. Le panier cinématique et ses détecteurs partagent le même repère. `BasketballRules` utilise une file bornée pour valider chaque tir une seule fois et appliquer les multiplicateurs dans l’ordre des lancers. Les corps, les modèles et les particules sont réutilisés. Le [guide Basketball](Documentation/Basketball.md) précise les conventions de score, de génération et de test.
+
 ## Prochain jeu
 
-Après validation explicite, créer une assembly sous `MiniGames/<Jeu>/Runtime` avec sa propre scène, ses entrées et son implémentation de `IMiniGame`. Garder les références vers Core et les services communs sans référencer un autre jeu. Renseigner la disponibilité et le chemin de scène au moment de la génération. Inscrire la scène dans la liste de build et vérifier les transitions. Les deux scènes de V1 restent en portrait. Un jeu utilisant une autre orientation devra la gérer à son entrée et la restaurer à la sortie.
+Après validation explicite, créer une assembly sous `MiniGames/<Jeu>/Runtime` avec sa propre scène, ses entrées et son implémentation de `IMiniGame`. Garder les références vers Core et les services communs sans référencer un autre jeu. Renseigner la disponibilité et le chemin de scène au moment de la génération. Inscrire la scène dans la liste de build et vérifier les transitions. Les trois scènes Arcade restent en portrait. Un jeu utilisant une autre orientation devra la gérer à son entrée et la restaurer à la sortie.
