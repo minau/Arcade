@@ -1,0 +1,6 @@
+{
+    "name": "Arcade.PlayTests",
+    "references": ["Arcade.Core", "Arcade.Runtime", "Unity.InputSystem", "UnityEngine.UI"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}
