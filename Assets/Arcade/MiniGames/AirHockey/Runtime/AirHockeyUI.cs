@@ -1,5 +1,6 @@
 using System;
 using Arcade.Shared;
+using Arcade.Multiplayer;
 using Arcade.UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +19,9 @@ namespace Arcade.AirHockey
         RectTransform backdrop;
         Text lower, upper, lowerLabel, upperLabel, banner, result, score, time, record;
         bool twoPlayers;
+        Text networkStats, replay, diagnostics;
+        RectTransform restart, debugToggle;
+        float refresh;
         float pulse;
         Side scoring;
         AirHockeyGameController game;
@@ -34,11 +38,11 @@ namespace Arcade.AirHockey
             return p;
         }
 
-        void Button(Transform parent, string label, float y, Action action, bool primary = false)
+        Text Button(Transform parent, string label, float y, Action action, bool primary = false)
         {
             var btn = ButtonAt(parent, Middle, 0, y, 304, () => { game.Click(); action(); }, primary);
             btn.name = label;
-            Label(btn, label, 0, 1, 290, 38, 18, White);
+            return Label(btn, label, 0, 1, 290, 38, 18, White);
         }
 
         RectTransform Card(Page page, float height)
@@ -79,6 +83,7 @@ namespace Arcade.AirHockey
             Button(menu, Copy.Local, 34, () => game.Begin(Mode.Local));
             Button(menu, Copy.Stats, -28, () => game.Show(Page.Scores));
             Button(menu, Copy.Back, -90, game.Leave);
+            Button(menu, LanText.Network, 158, game.OpenNetwork);
 
             var levels = pages[(int)Page.Levels];
             var title = Rect(levels, "Title", Top, 0, -66, 384, 55);
@@ -104,7 +109,7 @@ namespace Arcade.AirHockey
             var pause = Card(Page.Pause, 325);
             Label(pause, Copy.Pause, 0, 105, 300, 52, 34, White);
             Button(pause, Copy.Resume, 32, game.ResumeMatch, true);
-            Button(pause, Copy.Restart, -33, () => game.Show(Page.Restart));
+            restart = (RectTransform)Button(pause, Copy.Restart, -33, () => game.Show(Page.Restart)).transform.parent;
             Button(pause, Copy.Leave, -98, () => game.Show(Page.Quit));
             foreach (var kind in new[] { Page.Restart, Page.Quit })
             {
@@ -123,7 +128,7 @@ namespace Arcade.AirHockey
             score = Label(end, "", 0, 74, 330, 75, 51, White);
             time = Label(end, "", 0, 16, 320, 33, 19, Dim);
             record = Label(end, Copy.Record, 0, -18, 350, 34, 16, Gold);
-            Button(end, Copy.Replay, -76, () => game.Begin(game.Mode), true);
+            replay = Button(end, Copy.Replay, -76, game.Replay, true);
             Button(end, Copy.Leave, -139, game.Leave);
 
             var stats = Card(Page.Scores, 655);
@@ -131,13 +136,24 @@ namespace Arcade.AirHockey
             string[] names = { Copy.Games, Copy.SoloGames, Copy.WinLoss, Copy.WinRate, Copy.Goals, Copy.Easy, Copy.Normal, Copy.Hard, Copy.Series, Copy.Fastest, Copy.LocalGames, Copy.LocalGoals };
             for (int i = 0; i < names.Length; i++)
             {
-                float y = 216 - i * 33 - (i >= 5 ? 45 : 0) - (i >= 10 ? 23 : 0);
+                float y = 216 - i * 31 - (i >= 5 ? 38 : 0) - (i >= 10 ? 14 : 0);
                 Color color = i >= 10 ? Rose : i >= 5 && i <= 7 ? Gold : Cyan;
                 Label(stats, names[i], 0, y, 320, 31, 16, Dim, false, TextAnchor.MiddleLeft);
                 values[i] = Label(stats, "", 0, y, 320, 31, 17, color, true, TextAnchor.MiddleRight);
             }
-            Label(stats, Copy.WinByMode, 0, 41, 320, 32, 16, White, true, TextAnchor.MiddleLeft);
+            Label(stats, Copy.WinByMode, 0, 42, 320, 32, 16, White, true, TextAnchor.MiddleLeft);
             Button(stats, Copy.Back, -271, () => game.Show(Page.Menu), true);
+            networkStats = Label(stats, "", 0, -215, 345, 32, 14, Gold);
+            networkStats.resizeTextForBestFit = true;
+            networkStats.resizeTextMinSize = 11;
+            networkStats.resizeTextMaxSize = 14;
+            if (!Debug.isDebugBuild) return;
+            debugToggle = ButtonAt(hud, new Vector2(0, 1), 35, -32, 54, () =>
+                diagnostics.transform.parent.gameObject.SetActive(!diagnostics.transform.parent.gameObject.activeSelf));
+            Label(debugToggle, "ms", 0, 0, 48, 34, 15, Cyan);
+            diagnostics = Label(PanelAt(hud, Top, -96, 358, 60), "", 0, 0, 344, 55, 15, White);
+            diagnostics.transform.parent.gameObject.SetActive(false);
+            debugToggle.gameObject.SetActive(false);
         }
 
         RectTransform Plate(Transform parent, Vector2 anchor, float y, Color color, out Text number, out Text who)
@@ -172,6 +188,7 @@ namespace Arcade.AirHockey
             if (page == Page.Scores)
             {
                 var s = game.Stats;
+                networkStats.text = $"Wi-Fi · {s.LanGames} matchs · {s.lanWins} V / {s.lanLosses} D · {s.LanRate:0}% · Buts {s.lanScored}/{s.lanConceded}";
                 string[] info ={s.Total.ToString(),s.SoloGames.ToString(),$"{s.soloWins} / {s.soloLosses}",
                     $"{s.Rate:0} %",$"{s.scored} / {s.conceded}",s.easyWins.ToString(),s.normalWins.ToString(),
                     s.hardWins.ToString(),s.bestStreak.ToString(),s.fastest>0?Clock(s.fastest):"—",
@@ -184,6 +201,9 @@ namespace Arcade.AirHockey
         {
             notice.gameObject.SetActive(false);
             upper.text = lower.text = "0";
+            restart.gameObject.SetActive(mode != Mode.Network);
+            replay.text = Copy.Replay;
+            replay.transform.parent.GetComponent<Button>().interactable = true;
             bool local = twoPlayers = mode == Mode.Local;
             FormatScore(0, 0);
             upperPlate.localRotation = Quaternion.Euler(0, 0, local ? 180 : 0);
@@ -191,6 +211,34 @@ namespace Arcade.AirHockey
             upperLabel.text = local ? string.Format(Copy.Player, 2) : Copy.Bot + " · " + (mode == Mode.Easy ? Copy.Easy : mode == Mode.Normal ? Copy.Normal : Copy.Hard);
             pulse = 0;
             Animate(0);
+        }
+
+        public void NetworkNames(string mine, string peer)
+        {
+            foreach (var label in new[] { lowerLabel, upperLabel })
+            {
+                label.resizeTextForBestFit = true;
+                label.resizeTextMaxSize = 17;
+                label.resizeTextMinSize = 11;
+            }
+            lowerLabel.text = mine;
+            upperLabel.text = peer;
+            if (debugToggle) debugToggle.gameObject.SetActive(true);
+        }
+
+        public void Votes(bool voted, bool peer)
+        {
+            replay.text = voted ? LanText.Voted : peer ? LanText.Accept : Copy.Replay;
+            replay.transform.parent.GetComponent<Button>().interactable = !voted;
+            record.gameObject.SetActive(peer);
+            record.text = LanText.Rematch;
+        }
+
+        public void Diagnostics(ulong ping, HockeyStream stream)
+        {
+            if (!diagnostics || !diagnostics.isActiveAndEnabled || Time.unscaledTime < refresh) return;
+            refresh = Time.unscaledTime + .3f;
+            diagnostics.text = $"RTT {ping} ms   ·   Pertes {stream.Loss:0.0}%   ·   {stream.Rate:0} Hz\nCorrection {stream.Correction:0.000} u";
         }
 
         public void Announce(string message, Color color, int size)
@@ -205,7 +253,7 @@ namespace Arcade.AirHockey
         public void Serve(Side server, bool local)
         {
             string label = local ? string.Format(Copy.ServePlayer, server == Side.Lower ? 1 : 2) :
-                server == Side.Lower ? Copy.Serve : Copy.ServeAI;
+                server == Side.Lower ? Copy.Serve : game.Mode == Mode.Network ? LanText.OtherServe : Copy.ServeAI;
             Announce(label, server == Side.Lower ? Cyan : Rose, 23);
         }
 

@@ -1,4 +1,4 @@
 {
     "name": "Arcade.Runtime",
-    "references": ["Arcade.Core", "Unity.InputSystem", "UnityEngine.UI"]
+    "references": ["Arcade.Core", "Unity.InputSystem", "UnityEngine.UI", "Unity.Netcode.Runtime", "Unity.Networking.Transport", "Unity.Collections"]
 }

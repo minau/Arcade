@@ -5,14 +5,15 @@
 | V0 | Validée sur iPhone par l’utilisateur. Architecture et salle d’arcade 3D interactive, sélection de trois machines, paramètres, génération et tests |
 | V1 | Air Hockey solo et deux joueurs sur le même appareil. Validée sur iPhone par l’utilisateur |
 | V2 | [Basketball](Documentation/Basketball.md) solo et duel local à tour de rôle |
-| V3 | [Flipper Neon Galaxy](Documentation/Pinball.md) jouable, statistiques locales et résultat de partie. Validation sur iPhone en attente |
-| V3.1 | [Gameplay et sensations](Documentation/Gameplay-V3.1.md). Deux défis de Basketball, allègement du HUD, inertie et sorties du Flipper. Essais sur iPhone à effectuer |
-| V4 | Tickets et récompenses |
-| V5 | Extension du multijoueur local et jeu en ligne |
+| V3 | [Flipper Neon Galaxy](Documentation/Pinball.md) jouable, statistiques locales et résultat de partie. Inclus dans la V3.1 validée |
+| V3.1 | [Gameplay et sensations](Documentation/Gameplay-V3.1.md). Deux défis de Basketball, allègement du HUD, inertie et sorties du Flipper. Validée sur iPhone par l’utilisateur |
+| V4 | [Multijoueur local](Documentation/Multiplayer.md), salle Wi-Fi partagée et Air Hockey à deux. Correctif [V4.0.1](Documentation/Multiplayer-V4.0.1.md) testé entre iPhone et iPad par proximité Apple. Validation manuelle en attente |
+| V4.1 | Duels Wi-Fi simultanés au Basketball et au Flipper. Validation manuelle en attente |
+| V5 | Jeu en ligne |
 | V6 | Tournois et classements |
 | V7 | Finitions et publication App Store |
 
-Les versions V4 à V7 sont indicatives. La V3.1 attend les essais sur iPhone. Les fonctionnalités économiques et sociales restent hors de cette livraison.
+Attendre la validation manuelle des trois duels avant de poursuivre. Les versions V5 à V7 restent indicatives. Les tickets et récompenses sont reportés sans version attribuée. Les fonctionnalités économiques et sociales restent hors de cette livraison.
 
 ## Évolutions validées
 
@@ -23,7 +24,12 @@ Les principes de la [vision produit](Documentation/ProductVision.md) s’appliqu
 - Prévoir une monnaie premium nommée provisoirement Gold, des achats intégrés de monnaies ou de collections et des publicités facultatives, notamment pour doubler les tickets.
 - Permettre aux joueurs de visiter d’autres salles et de montrer leurs collections.
 
-## Validation de la V3.1
+## Validation des V4 et V4.1
+
+- Sur deux iPhone, vérifier le refus et la réactivation de l’accès local, Bonjour, la saisie manuelle et le jeu sans Internet.
+- Contrôler le toucher, la vue inversée, les buts, la revanche et la conservation des données après déconnexion. Suivre la [procédure détaillée](Documentation/Multiplayer.md).
+
+## Contrôles de compatibilité de la V3.1
 
 - Vérifier les revanches et le passage du téléphone dans les deux défis, la lisibilité des gains près de l’arceau et les changements de vitesse après dix et vingt paniers.
 - Vérifier le confort de retenue et de frappe au Flipper. Comparer les pertes centrales et latérales sur plusieurs parties.

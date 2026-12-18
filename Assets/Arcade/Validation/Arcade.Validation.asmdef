@@ -1,0 +1,6 @@
+{
+    "name": "Arcade.Validation",
+    "references": ["Arcade.Runtime", "Arcade.Basketball", "Arcade.Pinball", "Arcade.Core", "UnityEngine.UI"],
+    "includePlatforms": ["macOSStandalone", "iOS"],
+    "autoReferenced": false
+}

@@ -1,5 +1,6 @@
 using System;
 using Arcade.Core;
+using Arcade.Multiplayer;
 using Arcade.Persistence;
 using Arcade.Room;
 using Arcade.Sound;
@@ -27,6 +28,7 @@ namespace Arcade.Pinball
         ArcadeAudio bus;
         PinballAudio sounds;
         GameSession session;
+        public DuelPanel Network { get; private set; }
         bool leaving, lastLeft, lastRight;
         double remainder;
         int width, height;
@@ -42,6 +44,16 @@ namespace Arcade.Pinball
             bus.Initialize(Preferences.Load(), Array.Empty<ArcadeMachine>(), theme.ambience ? Instantiate(theme.ambience) : PinballAudio.Ambience());
             sounds = new PinballAudio(bus, config, theme);
             Setup(PinballStatistics.Load());
+            var hub = LanHub.Instance;
+            if (hub && hub.State == LinkState.Loading && hub.Session.Contest == Duel.Pinball)
+            {
+                Network = Hud.NetworkPanel();
+                Network.Connect(hub, () =>
+                {
+                    Begin();
+                    return hub.Host ? new PinballJudge(config) : null;
+                }, input.Clear, () => !string.IsNullOrEmpty(StatisticsKey));
+            }
         }
 
         public void Setup(PinballStatistics stats)
@@ -117,7 +129,8 @@ namespace Arcade.Pinball
 
         public void Launch(float power)
         {
-            if (!Match.Launch()) return;
+            if (Network && !Network.Active || !Match.Launch()) return;
+            if (Network) Network.Match.Send(PlayAction.Launch);
             Table.Launch(power);
             sounds?.Play(Chime.Launch, .86f, .52f, 1 + .26f * power);
             view.Burst(PinballLayout.Start, 7);
@@ -126,6 +139,8 @@ namespace Arcade.Pinball
         void Contact(ContactKind kind, int id, Vector2 p, float speed)
         {
             Match.Hit(kind, id);
+            if (Network && PinballJudge.Scoring(kind, id))
+                Network.Match.Send(PlayAction.Contact, (int)kind, id);
             view.Contact(kind, id, p, speed);
             if (sounds == null) return;
             float amount = Mathf.Clamp01(speed / 15);
@@ -157,7 +172,8 @@ namespace Arcade.Pinball
             if (leaving) return;
             if (Screen.width != width || Screen.height != height || Screen.safeArea != bounds)
                 Resize(Screen.width, Screen.height, Screen.safeArea);
-            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) { Hud.Back(); return; }
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) { if (Network) Network.Back(); else Hud.Back(); return; }
+            if (Network && !Network.Active) return;
             if (Match.State == BallState.Paused) return;
             float dt = Mathf.Min(.075f, Time.unscaledDeltaTime);
             if (Match.State == BallState.Running || Match.State == BallState.Ready)
@@ -170,6 +186,7 @@ namespace Arcade.Pinball
 
         public void Advance(float dt, bool left, bool right)
         {
+            if (Network && !Network.Active) return;
             if (Match.State == BallState.Paused) return;
             if (Match.State == BallState.Finished) { Refresh(dt); return; }
             if (Match.State == BallState.Running && (left && !lastLeft || right && !lastRight))
@@ -182,17 +199,20 @@ namespace Arcade.Pinball
                 remainder -= config.Step;
                 var state = Match.State;
                 Match.Tick(config.Step);
+                if (Network) Network.Match.Step();
                 if (state == BallState.Returning && Match.State == BallState.Ready) { Prepare(); break; }
                 if (state == BallState.Ready) Table.AtRest(left, right);
                 if (state == BallState.Running && Table.Step(left, right))
                 {
                     Match.Drain(Stats.bestScore);
+                    if (Network) Network.Match.Send(PlayAction.Drain);
                     input.Clear();
                     sounds?.Play(Match.Saved ? Chime.Saved : Chime.Drain, .9f, .6f);
                     if (Match.State == BallState.Finished) Finish();
                     break;
                 }
             }
+            if (Network) Network.Match.UpdateLocal(Match.Score.Points, Match.Balls, Match.State == BallState.Finished);
             Refresh(dt);
         }
 
@@ -205,6 +225,7 @@ namespace Arcade.Pinball
         void Finish()
         {
             session.End();
+            if (Network) { sounds?.Play(Chime.End, .76f); return; }
             var result = Match.Result;
             Stats.Record(result, StatisticsKey);
             Hud.Finish(result, Stats);
@@ -219,11 +240,13 @@ namespace Arcade.Pinball
 
         public void PauseMatch()
         {
+            if (Network) { LanHub.Instance?.Session?.Act(Op.Pause); return; }
             if (session?.State == Phase.Running) session.Pause();
         }
 
         public void ResumeMatch()
         {
+            if (Network) { LanHub.Instance?.Session?.Act(Op.Resume); return; }
             if (session?.State == Phase.Paused) session.Resume();
         }
 
@@ -237,7 +260,11 @@ namespace Arcade.Pinball
         void IMiniGame.EndGame() => input.Clear();
         void IMiniGame.Cleanup() => Match.Score.Awarded -= Award;
 
-        public void Leave() => ReturnRequested?.Invoke();
+        public void Leave()
+        {
+            if (Network) LanHub.Instance?.Session?.Act(Op.Return);
+            else ReturnRequested?.Invoke();
+        }
 
         void ReturnToRoom()
         {

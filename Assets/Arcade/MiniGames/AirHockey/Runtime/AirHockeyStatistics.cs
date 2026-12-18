@@ -11,6 +11,9 @@ namespace Arcade.AirHockey
         public int soloWins, soloLosses, scored, conceded, easyWins, normalWins, hardWins, streak, bestStreak;
         public int localGames, localLower, localUpper;
         public float fastest;
+        public int lanWins, lanLosses, lanScored, lanConceded;
+        public int LanGames => lanWins + lanLosses;
+        public float LanRate => LanGames == 0 ? 0 : 100f * lanWins / LanGames;
         [NonSerialized] AirHockeyRules last;
         public int SoloGames => soloWins + soloLosses;
         public int Total => SoloGames + localGames;
@@ -22,7 +25,14 @@ namespace Arcade.AirHockey
             if (match == last || !match.Decided) return false;
             last = match;
             bool record = false;
-            if (mode == Mode.Local)
+            if (mode == Mode.Network)
+            {
+                if (match.State != MatchState.MatchFinished) { last = null; return false; }
+                if (match.Winner == Side.Lower) lanWins++; else lanLosses++;
+                lanScored += match.Lower;
+                lanConceded += match.Upper;
+            }
+            else if (mode == Mode.Local)
             {
                 localGames++;
                 localLower += match.Lower;

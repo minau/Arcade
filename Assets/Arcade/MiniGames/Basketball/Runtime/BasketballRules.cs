@@ -26,7 +26,8 @@ namespace Arcade.Basketball
 
         readonly BasketballConfiguration c;
         readonly Attempt[] pending;
-        long next, head;
+        long next, head, first;
+        internal event Action<int, Outcome> Resolved;
         RoundState previous;
         RoundResult score;
         float clock;
@@ -54,7 +55,7 @@ namespace Arcade.Basketball
         public void Start(bool practice, Challenge mode = Challenge.TimeTrial)
         {
             Endless = !practice && mode == Challenge.Endless;
-            head = next;
+            first = head = next;
             score = default;
             Streak = 0;
             elapsed = 0;
@@ -77,6 +78,7 @@ namespace Arcade.Basketball
             ref var shot = ref pending[id % pending.Length];
             if (shot.id != id || shot.result != Outcome.Open) return false;
             shot.result = outcome;
+            Resolved?.Invoke((int)(id - first), outcome);
             shot.late = !Endless && State != RoundState.Practice && c.finalWindow > 0 && TimeLeft <= c.finalWindow;
             Flush(false);
             return true;

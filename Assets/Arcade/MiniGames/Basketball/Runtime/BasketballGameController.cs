@@ -1,5 +1,6 @@
 using System;
 using Arcade.Core;
+using Arcade.Multiplayer;
 using Arcade.Persistence;
 using Arcade.Room;
 using Arcade.Sound;
@@ -28,6 +29,7 @@ namespace Arcade.Basketball
         public int Record => (Local ? Stats.local : Stats.solo).For(Mode).best;
         public event Action ReturnRequested;
         GameSession session;
+        public DuelPanel Network { get; private set; }
         ArcadeAudio bus;
         BasketballAudio audioFx;
         BasketballThrow gesture;
@@ -60,7 +62,20 @@ namespace Arcade.Basketball
             Hud = GetComponent<BasketballUI>();
             Hud.Build(this);
             Show(ScreenPage.Menu);
+            var hub = LanHub.Instance;
+            if (hub && hub.State == LinkState.Loading && hub.Session.Scene == "Basketball")
+            {
+                Network = Hud.NetworkPanel();
+                Match.Resolved += OnResolved;
+                Network.Connect(hub, () =>
+                {
+                    Begin(hub.Session.Contest == Duel.Endless ? Challenge.Endless : Challenge.TimeTrial);
+                    return hub.Host ? new BasketballJudge(config, Mode) : null;
+                }, gesture.Cancel, () => !string.IsNullOrEmpty(StatisticsKey));
+            }
         }
+
+        void OnResolved(int id, Outcome outcome) => Network.Match.Send(PlayAction.Resolve, id, (int)outcome);
 
         public void Resize(int w, int h, Rect area)
         {
@@ -89,7 +104,7 @@ namespace Arcade.Basketball
         {
             session?.Dispose();
             Mode = mode;
-            Practice = training || !Stats.trained;
+            Practice = !Network && (training || !Stats.trained);
             First = null;
             session = new GameSession(this, ReturnToRoom);
             session.Start();
@@ -127,7 +142,8 @@ namespace Arcade.Basketball
 
         public bool Launch(Vector3 velocity)
         {
-            if (!Court.Launch(velocity)) return false;
+            if (Network && !Network.Active || !Court.Launch(velocity)) return false;
+            if (Network) Network.Match.Send(PlayAction.Launch);
             view.Launch();
             audioFx.Play(Cue.Throw, .72f, .24f);
             return true;
@@ -160,7 +176,8 @@ namespace Arcade.Basketball
             if (leaving) return;
             if (Screen.width != width || Screen.height != height || Screen.safeArea != bounds)
                 Resize(Screen.width, Screen.height, Screen.safeArea);
-            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) { Back(); return; }
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) { if (Network) Network.Back(); else Back(); return; }
+            if (Network && !Network.Active) return;
             if (Hud.Current != ScreenPage.Game && Hud.Current != ScreenPage.Results) return;
             if (Hud.Current == ScreenPage.Game && Match.CanShoot)
             {
@@ -171,6 +188,7 @@ namespace Arcade.Basketball
 
         public void Advance(float dt)
         {
+            if (Network && !Network.Active) return;
             if (Hud.Current == ScreenPage.Results) { view.Draw(dt, false); Hud.Celebrate(dt); return; }
             if (Hud.Current != ScreenPage.Game || Match.State == RoundState.Paused) return;
             accumulator += dt;
@@ -178,8 +196,10 @@ namespace Arcade.Basketball
             {
                 accumulator -= config.Step;
                 Court.Step();
+                if (Network) Network.Match.Step();
                 if (Match.State == RoundState.MatchFinished) { Complete(); break; }
             }
+            if (Network) Network.Match.UpdateLocal(Match.Score.points, 0, Match.State == RoundState.MatchFinished);
             Refresh(dt);
         }
 
@@ -203,6 +223,12 @@ namespace Arcade.Basketball
 
         void Complete()
         {
+            if (Network)
+            {
+                session.End();
+                audioFx.Play(Cue.Horn, .56f);
+                return;
+            }
             if (Local && !First.HasValue)
             {
                 First = Match.Score;
@@ -222,11 +248,13 @@ namespace Arcade.Basketball
 
         public void PauseMatch()
         {
+            if (Network) { LanHub.Instance?.Session?.Act(Op.Pause); return; }
             if (Hud.Current == ScreenPage.Game && session?.State == Phase.Running) session.Pause();
         }
 
         public void ResumeMatch()
         {
+            if (Network) { LanHub.Instance?.Session?.Act(Op.Resume); return; }
             if (session?.State == Phase.Paused) session.Resume();
         }
 
@@ -254,6 +282,7 @@ namespace Arcade.Basketball
 
         public void Leave()
         {
+            if (Network) { LanHub.Instance?.Session?.Act(Op.Return); return; }
             if (leaving) return;
             if (session == null) ReturnToRoom();
             else ReturnRequested?.Invoke();
@@ -276,6 +305,7 @@ namespace Arcade.Basketball
                 Court.Hit -= Contact;
                 Court.Scored -= Score;
                 Match.Award -= Award;
+                Match.Resolved -= OnResolved;
                 Court.Dispose();
             }
             audioFx?.Dispose();

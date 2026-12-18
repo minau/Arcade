@@ -71,6 +71,12 @@ namespace Arcade.Editor
             }
             if (!playing || !combo || !mission) throw new InvalidOperationException("Preview events incomplete");
             Measure(game, camera);
+            game.Begin();
+            var duel = game.Hud.NetworkPanel();
+            duel.Preview(Multiplayer.Duel.Pinball, 0, 14750, false);
+            Shot("Duel", 750, 1334);
+            duel.Preview(Multiplayer.Duel.Pinball, 23500, 14750, true);
+            Shot("DuelResults");
             QualitySettings.SetQualityLevel(prior, true);
         }
 

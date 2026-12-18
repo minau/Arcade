@@ -21,6 +21,16 @@ namespace Arcade.AirHockey
 
         public AirHockeyRules(AirHockeyConfiguration config) => this.config = config;
 
+        internal void Mirror(MatchState state, int mine, int other, Side server, float remaining, float duration)
+        {
+            State = state;
+            Lower = mine;
+            Upper = other;
+            Server = server;
+            TimeLeft = remaining;
+            Duration = duration;
+        }
+
         public void Ready()
         {
             Lower = Upper = 0;

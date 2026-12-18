@@ -46,6 +46,15 @@ namespace Arcade.AirHockey
             Reset(Side.Lower);
         }
 
+        // Set presentation poses without producing a collision, a goal or an audio event.
+        internal void DisplayRemote(Vector2 mine, Vector2 other, Vector2 point, Vector2 velocity)
+        {
+            lower.point = Limit(mine, Side.Lower);
+            upper.point = Limit(other, Side.Upper);
+            Puck = point;
+            Velocity = velocity;
+        }
+
         public void Reset(Side server)
         {
             lower.point = Vector2.down * c.Z * c.startFraction;
@@ -122,7 +131,7 @@ namespace Arcade.AirHockey
             upper.point = Limit(upper.point + upper.velocity * dt, Side.Upper);
             if (scored.HasValue) { Velocity = Vector2.zero; return scored; }
             // In a squeeze the rail wins. Yield the striker instead of pushing the disc through it.
-            Constrain();
+            Puck = Constrain(Puck);
             Yield(lower, Side.Lower);
             Yield(upper, Side.Upper);
             Recover(dt);
@@ -197,9 +206,8 @@ namespace Arcade.AirHockey
             }
         }
 
-        void Constrain()
+        internal Vector2 Constrain(Vector2 p)
         {
-            var p = Puck;
             float r = c.puckRadius;
             p.x = Clamp(p.x, -c.X + r, c.X - r);
             float cap = c.Z;
@@ -208,7 +216,7 @@ namespace Arcade.AirHockey
             else if (dx < r + c.postRadius) cap -= Max(0, Sqrt(Pow(r + c.postRadius, 2) - dx * dx) - c.postRadius);
             cap = Min(cap, c.X + c.Z - c.corner - Abs(p.x) - r * Sqrt(2));
             p.y = Clamp(p.y, -cap, cap);
-            Puck = p;
+            return p;
         }
 
         void BlockInward(Mallet m)

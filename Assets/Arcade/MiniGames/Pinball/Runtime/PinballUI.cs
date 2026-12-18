@@ -20,7 +20,7 @@ namespace Arcade.Pinball
         readonly Text[] values = new Text[6];
         PinballGameController game;
         RectTransform safe, dim, objectives, notice, charge, power;
-        Text high, total, balls, multiple, left, right, message, points, effects, clicks, record, heading;
+        Text scoreTitle, rivalTitle, high, total, balls, multiple, left, right, message, points, effects, clicks, record, heading;
         ArcadeGraphic leftPad, rightPad;
         int previous, oldBalls, oldFactor, seconds, lastCombo;
         float timer, pulse, age;
@@ -65,9 +65,9 @@ namespace Arcade.Pinball
             }
             var hud = pages[0];
             var top = Plate(hud, Top, -30, -35, 340, 66);
-            Label(top, Copy.Score, -100, 15, 123, 24, 14, Dim);
+            scoreTitle = Label(top, Copy.Score, -100, 15, 123, 24, 14, Dim);
             total = Label(top, "", -100, -11, 138, 36, 24, Gold);
-            Label(top, Copy.High, 28, 15, 113, 24, 14, Dim);
+            rivalTitle = Label(top, Copy.High, 28, 15, 113, 24, 14, Dim);
             high = Label(top, "", 28, -10, 124, 32, 20, White);
             Label(top, Copy.Orbs, 124, 15, 66, 24, 14, Dim);
             balls = Label(top, "", 124, -10, 66, 34, 24, Cyan);
@@ -166,6 +166,8 @@ namespace Arcade.Pinball
             safe.anchorMax = new Vector2(area.xMax / w, area.yMax / h);
             safe.offsetMin = safe.offsetMax = Vector2.zero;
         }
+
+        public DuelPanel NetworkPanel() => DuelPanel.Create(safe, scoreTitle, rivalTitle, high);
 
         public void StartRound()
         {

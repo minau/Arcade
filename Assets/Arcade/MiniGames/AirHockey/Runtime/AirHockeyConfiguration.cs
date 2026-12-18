@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Arcade.AirHockey
 {
-    public enum Mode { Easy, Normal, Hard, Local }
+    public enum Mode { Easy, Normal, Hard, Local, Network }
 
     [Serializable]
     public struct Opponent
@@ -42,9 +42,9 @@ namespace Arcade.AirHockey
         [Range(.1f, .6f)] public float malletMass = .285f;
         [Range(0, .15f)] public float friction = .016f;
         [Range(.5f, 1)] public float restitution = .955f;
-        [Range(.5f, 1)] public float strikeRestitution = .89f;
+        [Range(.5f, 1)] public float strikeRestitution = .77f;
         [Range(0, .45f)] public float damping = .105f;
-        [Range(6, 35)] public float puckSpeed = 19.5f;
+        [Range(6, 35)] public float puckSpeed = 14.8f;
         [Range(4, 24)] public float malletSpeed = 14.5f;
         [Range(1, 8)] public float grabSpeed = 4.8f;
         [Range(.5f, 5)] public float stuckSeconds = 1.65f;

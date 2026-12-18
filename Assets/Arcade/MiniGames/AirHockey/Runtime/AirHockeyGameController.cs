@@ -1,5 +1,6 @@
 using System;
 using Arcade.Core;
+using Arcade.Multiplayer;
 using Arcade.Persistence;
 using Arcade.Room;
 using Arcade.Sound;
@@ -10,7 +11,7 @@ using UnityEngine.InputSystem.EnhancedTouch;
 
 namespace Arcade.AirHockey
 {
-    public sealed class AirHockeyGameController : MonoBehaviour, IMiniGame
+    public sealed partial class AirHockeyGameController : MonoBehaviour, IMiniGame
     {
         public AirHockeyConfiguration config;
         public Mode Mode { get; private set; }
@@ -43,6 +44,7 @@ namespace Arcade.AirHockey
             audioBus.Initialize(Preferences.Load(), Array.Empty<ArcadeMachine>());
             sounds = new AirHockeyAudio(audioBus, config);
             Setup(AirHockeyStatistics.Load());
+            AttachNetwork();
         }
 
         public void Setup(AirHockeyStatistics stats)
@@ -96,8 +98,8 @@ namespace Arcade.AirHockey
         {
             Match = new AirHockeyRules(config);
             Match.Ready();
-            ai = Mode == Mode.Local ? null : new AirHockeyAIController(config, Mode, ++seed);
-            upper = ai != null ? (IMalletSource)ai : input;
+            ai = Mode == Mode.Local || Mode == Mode.Network ? null : new AirHockeyAIController(config, Mode, ++seed);
+            upper = Mode == Mode.Network ? remote : ai != null ? (IMalletSource)ai : input;
             record = false;
             Hud.ResetScores(Mode);
             Show(Page.Game);
@@ -134,6 +136,8 @@ namespace Arcade.AirHockey
 
         void OnImpact(Vector2 point, float speed, Side? side)
         {
+            if (Mode == Mode.Network && hub.Host)
+                network.Publish(new Packet { op = Op.Impact, puck = point, remaining = speed, a = (int?)side ?? 0 });
             view.Hit(point, speed, side);
             sounds?.Impact(speed, side.HasValue);
         }
@@ -141,7 +145,7 @@ namespace Arcade.AirHockey
         void Goal(Side side)
         {
             if (!Match.Goal(side)) return;
-            if (Match.Decided) record = Stats.Record(Match, Mode, StatisticsKey);
+            if (Mode != Mode.Network && Match.Decided) record = Stats.Record(Match, Mode, StatisticsKey);
             Hud.Goal(Match);
             sounds?.Goal();
             view.Goal(side);
@@ -153,6 +157,7 @@ namespace Arcade.AirHockey
             if (Screen.width != screenWidth || Screen.height != screenHeight || bounds != Screen.safeArea)
                 Resize(Screen.width, Screen.height, Screen.safeArea);
             if (Keyboard.current?.escapeKey.wasPressedThisFrame == true) { Back(); return; }
+            if (network != null) { NetworkUpdate(); return; }
             if (Hud.Current != Page.Game && Hud.Current != Page.Result) return;
             if (Hud.Current == Page.Game)
                 input.Poll(Mode == Mode.Local, Hud.PauseButton);
@@ -192,6 +197,7 @@ namespace Arcade.AirHockey
                 else if (Match.State == MatchState.MatchFinished)
                 {
                     session.End();
+                    if (Mode == Mode.Network) Stats.Record(Match, Mode, StatisticsKey);
                     bool victory = Mode == Mode.Local || Match.Winner == Side.Lower;
                     Hud.Finish(Match, Mode == Mode.Local, record);
                     view.Finish(victory);
@@ -204,11 +210,13 @@ namespace Arcade.AirHockey
 
         public void PauseMatch()
         {
+            if (network != null) { if (!Match.Decided) network.Act(Op.Pause); return; }
             if (session?.State == Phase.Running && !Match.Decided) session.Pause();
         }
 
         public void ResumeMatch()
         {
+            if (network != null) { network.Act(Op.Resume); return; }
             if (session?.State == Phase.Paused) session.Resume();
         }
 
@@ -248,6 +256,7 @@ namespace Arcade.AirHockey
         public void Leave()
         {
             if (leaving) return;
+            if (network != null) { network.Act(Op.Return); return; }
             if (session == null) ReturnToRoom();
             else ReturnRequested?.Invoke();
         }
@@ -258,10 +267,11 @@ namespace Arcade.AirHockey
             SceneTransition.Load("ArcadeRoom");
         }
 
-        void OnApplicationPause(bool paused) { if (paused) PauseMatch(); }
-        void OnApplicationFocus(bool focused) { if (!focused) PauseMatch(); }
+        void OnApplicationPause(bool paused) { if (paused && network == null) PauseMatch(); }
+        void OnApplicationFocus(bool focused) { if (!focused && network == null) PauseMatch(); }
         void OnDestroy()
         {
+            DetachNetwork();
             if (Table != null) Table.Impact -= OnImpact;
             session?.Dispose();
             sounds?.Dispose();

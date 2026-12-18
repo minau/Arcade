@@ -318,6 +318,8 @@ namespace Arcade.Basketball
             if (animation > 0) PositionGain();
         }
 
+        public DuelPanel NetworkPanel() => DuelPanel.Create(safe, label, mode, high);
+
         public void StartRound()
         {
             previousScore = previousSecond = previousCount = -1;

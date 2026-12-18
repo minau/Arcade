@@ -1,6 +1,6 @@
-# Arcade · V3.1
+# Arcade · V4.1
 
-Jeu mobile 3D hors ligne en portrait. L’Air Hockey et le Basketball se jouent en solo ou à deux sur le même appareil. Le Flipper **Neon Galaxy** se joue en solo, avec trois billes par partie et des revanches libres.
+Jeu mobile 3D en portrait. L’Air Hockey, le Basketball et le Flipper **Neon Galaxy** se jouent en solo ou en duel sur deux appareils reliés au même réseau local. L’Air Hockey et le Basketball proposent aussi un mode à deux sur le même appareil.
 
 [Salle](Documentation/Previews/Portrait.png) · [Fiche Air Hockey](Documentation/Previews/AirHockey.png) · [Menu](Documentation/Previews/AirHockey/Menu.png) · [Partie](Documentation/Previews/AirHockey/Playing.png) · [Deux joueurs](Documentation/Previews/AirHockey/Local.png) · [Statistiques](Documentation/Previews/AirHockey/Statistics.png)
 
@@ -18,9 +18,23 @@ Ces images proviennent de rendus Unity sur Mac avec le profil Mobile et des marg
 2. Dans Hub, ajouter le dossier qui contient `Assets`, `Packages` et `ProjectSettings`. Laisser Unity importer le projet. Un premier téléchargement des paquets Unity peut être nécessaire sur un poste neuf.
 3. Ouvrir [ArcadeRoom.unity](Assets/Arcade/Generated/ArcadeRoom.unity). Dans **Game**, choisir un rapport portrait, par exemple 390 × 844 ou 375 × 667, puis appuyer sur **Play**. La scène est déjà générée. Le HUD se construit à l’entrée en mode Play.
 
-La salle est la première scène du build. La scène d’exemple d’origine reste disponible. Si Unity avait gardé cette dernière ouverte, sélectionner explicitement `ArcadeRoom`. L’application ne requiert ni compte, ni réseau, ni téléchargement d’assets.
+La salle est la première scène du build. La scène d’exemple d’origine reste disponible. Si Unity avait gardé cette dernière ouverte, sélectionner explicitement `ArcadeRoom`. Les trois jeux restent disponibles hors connexion. Seul le mode Wi-Fi utilise le réseau local. Aucun compte ni accès à Internet requis pour jouer.
 
-## Jouer à l’Air Hockey
+## Jouer sur deux appareils
+
+Installer la **V4.1 sur les deux appareils**. Le nouveau protocole distingue les trois machines et les deux défis du Basketball. Les versions antérieures ne sont pas compatibles.
+
+1. Dans la salle, ouvrir **Multijoueur**, choisir son pseudo puis **Héberger une salle**. Autoriser le réseau local.
+2. Sur l’autre appareil, ouvrir **Multijoueur > Rejoindre une salle**. Entre iPhone et iPad, choisir la ligne **Proximité Apple** en laissant Wi-Fi et Bluetooth activés. La ligne IPv4 et la saisie manuelle restent disponibles quand le Wi-Fi autorise les échanges directs.
+3. L’hôte choisit la machine puis **Inviter**. Au Basketball, choisir [Contre-la-montre ou Série infinie](Documentation/Previews/NetworkModes.png). L’invité accepte ou refuse.
+4. À l’Air Hockey, chacun défend le bas de son écran. Au [Basketball](Documentation/Previews/Basketball/Duel.png) et au [Flipper](Documentation/Previews/Pinball/Duel.png), chacun joue en même temps sur son appareil et voit évoluer les deux scores. Le score le plus élevé gagne, avec égalité possible.
+5. Les deux joueurs peuvent mettre en pause. **Rejouer** nécessite les deux votes. **Retour à la salle** ramène les deux joueurs dans la salle partagée. **Quitter** dans la salle coupe la liaison.
+
+**Diagnostic réseau** permet de copier le journal local. Dans **Rejoindre une salle**, saisir l’IPv4 de l’hôte puis ouvrir le diagnostic et toucher **Tester UDP**. Ce test indépendant vérifie le chemin IPv4 vers l’hôte en attente. Voir le [bilan sur appareils physiques](Documentation/Multiplayer-V4.0.1.md).
+
+[Menu Multijoueur](Documentation/Previews/Multiplayer.png) · [Guide V4.1, tests sur Mac et vérifications sur deux iPhone](Documentation/Multiplayer.md)
+
+## Jouer à l’Air Hockey sur un seul appareil
 
 Depuis la salle, toucher la table puis **Jouer**. Choisir **Solo** et une difficulté ou **Deux joueurs**. Le premier à sept buts gagne. Le joueur cyan défend le bas. À deux, le joueur rose se place en face. Glisser sur sa moitié pour déplacer le maillet. Dans l’éditeur, cliquer et glisser avec la souris. **Pause** donne accès à la reprise, au redémarrage et à la sortie.
 
@@ -105,7 +119,7 @@ Sans `-replaceArcade`, la commande s’arrête si le dossier de sortie existe d�
 
 1. Ajouter **iOS Build Support** à cette version de Unity et installer Xcode avec le SDK iOS.
 2. Dans **File > Build Profiles**, créer ou sélectionner un profil iOS, basculer dessus et vérifier que `ArcadeRoom` est cochée en première position. Garder Portrait, Metal et le niveau de qualité Mobile.
-3. Vérifier que la liste inclut aussi `AirHockey`, `Basketball` et `Pinball`. Le projet Unity conserve `com.guillaumeminault.arcade`, la signature automatique de la V1 et iOS 16.0 minimum. Pour chaque export, utiliser un nouveau dossier sous `Builds`. L’export local de la V3.1 se trouve dans `Builds/iOS-V3.1/Unity-iPhone.xcodeproj`. Conserver les exports précédents.
+3. Vérifier que la liste inclut aussi `AirHockey`, `Basketball` et `Pinball`. Le projet Unity conserve `com.guillaumeminault.arcade`, la signature automatique de la V1 et iOS 16.0 minimum. Pour chaque export, utiliser un nouveau dossier sous `Builds`. L’export local de la V4.1 se trouve dans `Builds/iOS-V4.1/Unity-iPhone.xcodeproj`. Conserver les exports précédents.
 4. Dans Xcode, sélectionner l’équipe de signature, choisir l’iPhone et lancer le projet. Le fichier `Assets/Plugins/iOS/ArcadeHaptics.mm` utilise UIKit.
 5. Contrôler les marges autour de l’encoche et de l’indicateur d’accueil, les gestes rapides, les retours haptiques, la reprise après interruption et la restauration des volumes. Mesurer les temps CPU et GPU sur l’appareil avec le Profiler. L’objectif de 60 images/s correspond à environ 16,7 ms par image.
 

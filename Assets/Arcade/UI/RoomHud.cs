@@ -8,7 +8,7 @@ using Shape = Arcade.UI.ArcadeGraphic.Shape;
 
 namespace Arcade.UI
 {
-    public sealed class RoomHud : ArcadeHud
+    public sealed partial class RoomHud : ArcadeHud
     {
         RectTransform safe, sheet, home, modal;
         Text title, description, status;
@@ -46,7 +46,8 @@ namespace Arcade.UI
             Label(home, Copy.Select, 0, 0, 290, 32, 21, White).rectTransform.SetAnchored(Bottom, 0, 132);
             Icon(home, -125, 0, Gold, Shape.Spark).rectTransform.SetAnchored(Bottom, -126, 131);
             Icon(home, 125, 0, Gold, Shape.Spark).rectTransform.SetAnchored(Bottom, 126, 131);
-            var center = ButtonAt(home, Bottom, 0, 65, 161, back);
+            var center = ButtonAt(home, Bottom, -101, 65, 158, back);
+            BuildLan();
             Icon(center, -51, 1, Cyan, Shape.Focus);
             Label(center, Copy.Center, 15, 1, 112, 32, 16, White);
 
@@ -58,13 +59,13 @@ namespace Arcade.UI
             description = Label(sheet, "", 0, 27, 323, 49, 17, Dim, false);
             status = Label(sheet, "", 0, -18, 336, 30, 16, Gold);
             play = ButtonAt(sheet, Middle, 86, -71, 160, () => launch?.Invoke(), true);
-            Label(play, Copy.Play, 0, 1, 150, 32, 18, White);
+            playCaption = Label(play, Copy.Play, 0, 1, 150, 32, 18, White);
             exit = ButtonAt(sheet, Middle, 0, -71, 175, back, true);
             Icon(exit, -47, 0, White, Shape.Arrow);
             Label(exit, Copy.Back, 12, 1, 102, 32, 17, White);
             actions = Rect(sheet, "Actions", Middle, 0, -71, 350, 50);
             Label(ButtonAt(actions, Middle, -116, 0, 108, back), Copy.Back, 0, 1, 106, 34, 17, White);
-            Label(ButtonAt(actions, Middle, 116, 0, 108, () => launch?.Invoke(), true), Copy.Play, 0, 1, 106, 34, 17, White);
+            alternatePlay = Label(ButtonAt(actions, Middle, 116, 0, 108, () => launch?.Invoke(), true), Copy.Play, 0, 1, 106, 34, 17, White);
             var rules = ButtonAt(actions, Middle, 0, 0, 108, OpenRules);
             Label(rules, Copy.Rules, 0, 1, 105, 32, 17, White);
             sheet.gameObject.SetActive(false);
@@ -130,11 +131,12 @@ namespace Arcade.UI
         public void ShowMachine(MachineDefinition def, bool instant = false)
         {
             CloseRules();
+            selectedId = def ? def.id : null;
             home.gameObject.SetActive(!def);
             sheet.gameObject.SetActive(def);
             if (!def) return;
             title.text = def.title;
-            description.text = def.description;
+            description.text = machineInfo = def.description;
             exit.anchoredPosition = new Vector2(def.available ? -86 : 0, -71);
             status.gameObject.SetActive(!def.available);
             status.text = Copy.Soon;
@@ -150,8 +152,9 @@ namespace Arcade.UI
                 guideTitle.text = def.title + " · " + Copy.Rules;
                 status.gameObject.SetActive(true);
                 int best = LocalData.Load<MachineRecord>(def.recordKey).bestScore;
-                status.text = string.Format(Copy.RecordPoints, Mathf.Max(0, best).ToString("N0"));
+                status.text = machineRecord = string.Format(Copy.RecordPoints, Mathf.Max(0, best).ToString("N0"));
             }
+            RefreshLan();
             accent.color = status.color = def.accent;
             slide = instant ? 1 : 0;
             PositionSheet();
@@ -184,6 +187,7 @@ namespace Arcade.UI
 
         void Update()
         {
+            UpdateLan();
             if (!canvas) return;
             if (lastScreen.x != Screen.width || lastScreen.y != Screen.height || lastSafe != Screen.safeArea)
                 Resize(Screen.width, Screen.height, Screen.safeArea);

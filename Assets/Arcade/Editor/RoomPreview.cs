@@ -48,6 +48,8 @@ namespace Arcade.Editor
                     hud.ShowMachine(machine ? machine.definition : null, true);
                     hud.ShowSettings(settings);
                     if (name == "PinballRules") hud.OpenRules();
+                    if (name == "Multiplayer") hud.PreviewLan();
+                    if (name == "NetworkModes") hud.PreviewChallenges();
                 });
             }
             Render("Portrait", 900, 1950);
@@ -61,6 +63,9 @@ namespace Arcade.Editor
             Render("Landscape", 1280, 720);
             QualitySettings.SetQualityLevel(1, true);
             Render("Editor", 900, 1950);
+            QualitySettings.SetQualityLevel(0, true);
+            Render("Multiplayer", 780, 1688);
+            Render("NetworkModes", 780, 1688);
             QualitySettings.SetQualityLevel(quality, true);
         }
 

@@ -56,9 +56,9 @@ Chaque pas calcule le premier instant de contact avec les bandes, les coins bise
 | `puckRadius` 0,235, `malletRadius` 0,475 | Des rayons plus grands simplifient les interceptions et réduisent les passages libres. |
 | `frequency` 120 | Deux pas par image à 60 images/s. Une hausse sollicite davantage le CPU. |
 | `mass` 0,032, `malletMass` 0,285 | Le rapport des masses agit sur l’impulsion transmise au palet. |
-| `restitution` 0,955, `strikeRestitution` 0,89 | Modulent le rebond normal respectivement contre les bandes et les maillets. |
+| `restitution` 0,955, `strikeRestitution` 0,77 | Modulent le rebond normal respectivement contre les bandes et les maillets. |
 | `friction` 0,016, `damping` 0,105 | La première agit sur la composante tangentielle au contact. Le second ralentit le palet pendant la glisse. |
-| `puckSpeed` 19,5, `malletSpeed` 14,5, `grabSpeed` 4,8 | Plafonds du palet, du geste et du rattrapage au premier contact. |
+| `puckSpeed` 14,8, `malletSpeed` 14,5, `grabSpeed` 4,8 | Plafonds du palet, du geste et du rattrapage au premier contact. |
 | `stuckSeconds` 1,65, `releaseSpeed` 2,25 | Une immobilité prolongée, une compression persistante ou plusieurs secondes de trajet purement latéral déclenchent une petite impulsion de dégagement. |
 | `countdown` 3, `goalDelay` 1,3, `serveDelay` 0,72 | Décompte initial, durée du signal de but et attente de remise en jeu. |
 | `winningScore` 7, `serveSpeed` 1,2 | Score cible et vitesse de départ. |

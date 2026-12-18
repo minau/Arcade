@@ -143,6 +143,13 @@ namespace Arcade.Editor
             Shot("Modes");
             if (!regular || !swish || !combo || game.Stats.solo.games != 2 || game.Stats.local.games != 1)
                 throw new InvalidOperationException("Basketball preview simulation incomplete");
+            game.Begin(Challenge.TimeTrial);
+            game.Advance(2);
+            var duel = game.Hud.NetworkPanel();
+            duel.Preview(Multiplayer.Duel.TimeTrial, 0, 13, false);
+            Shot("Duel", 750, 1334);
+            duel.Preview(Multiplayer.Duel.TimeTrial, 46, 38, true);
+            Shot("DuelResults");
         }
     }
 }

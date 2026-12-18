@@ -24,9 +24,9 @@ MonoBehaviour:
   malletMass: 0.285
   friction: 0.016
   restitution: 0.955
-  strikeRestitution: 0.89
+  strikeRestitution: 0.77
   damping: 0.105
-  puckSpeed: 19.5
+  puckSpeed: 14.8
   malletSpeed: 14.5
   grabSpeed: 4.8
   stuckSeconds: 1.65

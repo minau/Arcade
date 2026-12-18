@@ -7,7 +7,7 @@ Les sources sont sous `Assets/Arcade`. La scène et les prefabs sont produits à
 | Assembly | Dossiers et responsabilités |
 | --- | --- |
 | `Arcade.Core` | `Core` contient la navigation, le contrat de jeu et les transitions de partie en C# sans référence à Unity. |
-| `Arcade.Runtime` | `ArcadeRoom`, `Camera`, `Input`, `UI`, `Audio`, `Persistence` et `Shared` relient ce modèle à Unity, à l’Input System et à uGUI. |
+| `Arcade.Runtime` | `ArcadeRoom`, `Camera`, `Input`, `UI`, `Audio`, `Persistence`, `Multiplayer` et `Shared` relient ce modèle à Unity, à l’Input System et à uGUI. |
 | `Arcade.AirHockey` | Les règles, le solveur, les commandes, les réglages et la présentation du jeu dépendent de Core et des services de Runtime. |
 | `Arcade.Basketball` | Contrôles de lancer, règles de temps et de série, simulation PhysX locale, présentation et résultats du Basketball. Même dépendance vers Core et Runtime. |
 | `Arcade.Pinball` | Plateau, commandes, simulation à pas fixe, score, présentation, thème et sauvegarde. Références vers Core et Runtime. |
@@ -52,6 +52,20 @@ On peut aussi créer une définition avec **Create > Arcade > Machine** et place
 Le menu d’Air Hockey possède une scène indépendante. `AirHockeyGameController` implémente `IMiniGame` et ouvre une nouvelle `GameSession` lors du choix d’un mode. Le contrat gère démarrage, pause, reprise, fin, nettoyage et retour. Les états de la manche, le temps et le score sont gérés par `AirHockeyRules`. Au dernier but, les statistiques sont enregistrées avant l’animation. Rejouer renouvelle la session et réutilise la table, le Canvas, les sons et les effets.
 
 Les deux commandes passent par `IMalletSource`. La simulation plane isolée manipule des `Vector2` et émet des contacts. Les modèles 3D en reproduisent les positions. Les tests peuvent donc simuler des matchs complets sans rendu. Le [guide Air Hockey](Documentation/AirHockey.md) décrit les choix de physique et les limites.
+
+## Salle Wi-Fi et duels réseau
+
+`LanHub` conserve la connexion lors des changements de scène. `BonjourRooms` annonce ou découvre la salle. `LanSession` gère les rôles, la disponibilité, les invitations, les deux confirmations de chargement, l’heure commune, les votes et les retours. `ILanLink` sépare les messages de session du pilote NGO et Unity Transport. La salle de l’hôte utilise la scène locale de même révision, le pseudo de son propriétaire et la sélection de machine diffusée par l’hôte. La caméra reste locale.
+
+Dans `Arcade.AirHockey`, l’hôte détient l’état du match et avance le solveur à 120 Hz. `HockeyStream` fournit le second `IMalletSource` à l’hôte. Chez l’invité, il rejoue les commandes en attente et interpole le palet et l’adversaire en coordonnées inversées. Pendant une coupure, une copie isolée de la table prédit les trajectoires visibles pendant au plus 330 ms. Cette copie ne déclenche aucun événement de jeu. Les instantanés visent 60 Hz. Les changements de phase, buts et résultats empruntent un canal fiable ordonné. Les compteurs Wi-Fi étendent la sauvegarde du hockey. Le [guide du multijoueur](Documentation/Multiplayer.md) décrit les messages, délais, diagnostics et essais.
+
+### Duels de score V4.1
+
+Le protocole 5 identifie le duel dès l’invitation puis le conserve pour le chargement et les revanches. Le Basketball et le Flipper exécutent leur physique localement pour répondre immédiatement aux gestes. [ScoreDuel](Assets/Arcade/Multiplayer/ScoreDuel.cs) transmet les événements ordonnés de l’invité et leurs numéros de pas. L’hôte vérifie leur succession avec [BasketballJudge](Assets/Arcade/MiniGames/Basketball/Runtime/BasketballJudge.cs) ou [PinballJudge](Assets/Arcade/MiniGames/Pinball/Runtime/PinballJudge.cs) qui réutilisent les règles du jeu. Il diffuse les scores et confirme le résultat après les deux fins de partie. [DuelPanel](Assets/Arcade/UI/DuelPanel.cs) gère les contrôles communs, l’attente et le bilan de chaque défi. Les clés des statistiques hors connexion sont conservées.
+
+### Correctif réseau iOS V4.0.1
+
+`UnityLanLink` vérifie le socket réel de Transport et expose ses compteurs à `LanDiagnostics`. L’adaptateur `UdpProbe` teste indépendamment l’accès IPv4. La recherche d’une salle regroupe DNS-SD sur le Wi-Fi et le service local de proximité Apple. Sur iOS, `AppleNearby` pilote [ArcadeNearby.mm](Assets/Plugins/iOS/ArcadeNearby.mm) et Network.framework. Chaque extrémité de ce second chemin relaie sur sa propre boucle locale les datagrammes UDP du jeu, sans modifier le format NGO, la physique ni les sauvegardes. La liaison entre appareils passe par un service Bonjour IPv6 à proximité. Les [essais instrumentés](Documentation/Multiplayer-V4.0.1.md) distinguent les deux chemins.
 
 ## Basketball
 
