@@ -9,6 +9,7 @@ namespace Arcade.Basketball
     public struct RoundResult
     {
         public int points, shots, baskets, swishes, best;
+        public float seconds;
         public float Accuracy => shots == 0 ? 0 : 100f * baskets / shots;
     }
 
@@ -32,13 +33,15 @@ namespace Arcade.Basketball
         public RoundResult Score => score;
         public RoundState State { get; private set; } = RoundState.Loading;
         public int Streak { get; private set; }
-        public int Factor => Streak >= c.secondThreshold ? c.secondFactor : Streak >= c.firstThreshold ? c.firstFactor : 1;
+        public bool Endless { get; private set; }
+        public int Factor => Endless ? 1 : Streak >= c.secondThreshold ? c.secondFactor : Streak >= c.firstThreshold ? c.firstFactor : 1;
         public float TimeLeft => Mathf.Max(0, c.duration - Elapsed);
         double elapsed;
         public float Elapsed => (float)elapsed;
         public float Countdown => clock;
         public bool Active => State == RoundState.Playing || State == RoundState.Practice || State == RoundState.Finishing;
-        public bool CanShoot => State == RoundState.Playing || State == RoundState.Practice;
+        public bool CanShoot => State == RoundState.Practice ||
+            State == RoundState.Playing && (!Endless || head == next);
         public event Action<Outcome, int> Award;
 
         public BasketballRules(BasketballConfiguration config)
@@ -48,13 +51,14 @@ namespace Arcade.Basketball
             State = RoundState.Ready;
         }
 
-        public void Start(bool practice)
+        public void Start(bool practice, Challenge mode = Challenge.TimeTrial)
         {
+            Endless = !practice && mode == Challenge.Endless;
             head = next;
             score = default;
             Streak = 0;
             elapsed = 0;
-            clock = c.countdown;
+            clock = Endless ? 0 : c.countdown;
             State = practice ? RoundState.Practice : clock > 0 ? RoundState.Countdown : RoundState.Playing;
         }
 
@@ -73,7 +77,7 @@ namespace Arcade.Basketball
             ref var shot = ref pending[id % pending.Length];
             if (shot.id != id || shot.result != Outcome.Open) return false;
             shot.result = outcome;
-            shot.late = State != RoundState.Practice && c.finalWindow > 0 && TimeLeft <= c.finalWindow;
+            shot.late = !Endless && State != RoundState.Practice && c.finalWindow > 0 && TimeLeft <= c.finalWindow;
             Flush(false);
             return true;
         }
@@ -91,7 +95,11 @@ namespace Arcade.Basketball
                 }
                 head++;
                 int points = 0;
-                if (shot.result == Outcome.Miss) Streak = 0;
+                if (shot.result == Outcome.Miss)
+                {
+                    if (Endless) State = RoundState.MatchFinished;
+                    else Streak = 0;
+                }
                 else
                 {
                     score.baskets++;
@@ -99,7 +107,7 @@ namespace Arcade.Basketball
                     score.best = Math.Max(score.best, Streak);
                     bool clean = shot.result == Outcome.Swish;
                     if (clean) score.swishes++;
-                    points = ((clean ? c.swish : c.basket) + (shot.late ? c.bonus : 0)) * Factor;
+                    points = Endless ? 1 : ((clean ? c.swish : c.basket) + (shot.late ? c.bonus : 0)) * Factor;
                     score.points += points;
                 }
                 Award?.Invoke(shot.result, points);
@@ -116,7 +124,8 @@ namespace Arcade.Basketball
             }
             if (!Active) return;
             elapsed += dt;
-            if (State == RoundState.Playing && TimeLeft <= .0001f) State = RoundState.Finishing;
+            score.seconds = Elapsed;
+            if (!Endless && State == RoundState.Playing && TimeLeft <= .0001f) State = RoundState.Finishing;
             bool ending = State == RoundState.Finishing;
             Flush(ending && Elapsed >= c.duration + c.resolution);
             if (ending && head == next) State = RoundState.MatchFinished;

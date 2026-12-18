@@ -9,14 +9,15 @@ Les sources sont sous `Assets/Arcade`. La scène et les prefabs sont produits à
 | `Arcade.Core` | `Core` contient la navigation, le contrat de jeu et les transitions de partie en C# sans référence à Unity. |
 | `Arcade.Runtime` | `ArcadeRoom`, `Camera`, `Input`, `UI`, `Audio`, `Persistence` et `Shared` relient ce modèle à Unity, à l’Input System et à uGUI. |
 | `Arcade.AirHockey` | Les règles, le solveur, les commandes, les réglages et la présentation du jeu dépendent de Core et des services de Runtime. |
-| `Arcade.Basketball` | Contrôles de lancer, règles chronométrées, simulation PhysX locale, présentation et résultats du Basketball. Même dépendance vers Core et Runtime. |
+| `Arcade.Basketball` | Contrôles de lancer, règles de temps et de série, simulation PhysX locale, présentation et résultats du Basketball. Même dépendance vers Core et Runtime. |
+| `Arcade.Pinball` | Plateau, commandes, simulation à pas fixe, score, présentation, thème et sauvegarde. Références vers Core et Runtime. |
 | `Arcade.Editor` | `Editor` contient les opérations sur les assets, la géométrie, le décor et les rendus de contrôle. Les dossiers `MiniGames/*/Editor` y rattachent les trois constructeurs de modèles par `.asmref`. |
 | `Arcade.Tests` | Les tests EditMode vérifient les règles, les limites, la sauvegarde et la construction répétée. |
 | `Arcade.PlayTests` | Les tests PlayMode ouvrent la salle et envoient des événements de souris et d’écran tactile virtuels. |
 
 La salle ne référence aucune assembly de jeu. Sa fiche lance la scène indiquée par `MachineDefinition.gameScene` uniquement lorsque la machine est disponible. La transition charge la scène en mode Single pendant un fondu. Le voile disparaît ensuite. Chaque scène possède un seul EventSystem, une caméra et un AudioListener. Les contrôles et les sons de la scène sortante sont libérés avec elle.
 
-Les trois HUD dérivent de `ArcadeHud` et partagent la construction des panneaux, boutons, textes et icônes. Les préférences et statistiques passent par `LocalData` avec une clé distincte pour les préférences et pour chacun des jeux. Les sons du jeu utilisent le bus `ArcadeAudio` et les retours système de la salle.
+Les quatre HUD dérivent de `ArcadeHud` et partagent la construction des panneaux, boutons, textes et icônes. Les préférences et statistiques passent par `LocalData` avec une clé distincte pour les préférences et pour chacun des jeux. Les sons du jeu utilisent le bus `ArcadeAudio` et les retours système de la salle.
 
 ## De l’entrée à la fiche
 
@@ -24,7 +25,7 @@ Les trois HUD dérivent de `ArcadeHud` et partagent la construction des panneaux
 2. `RoomInput` lit Enhanced Touch et la souris. Le début et la fin d’un appui sont vérifiés par raycast uGUI. Le seuil de glissement évolue avec la largeur de l’écran. Un déplacement au-delà du seuil, une annulation ou un second doigt invalident la sélection pour cette séquence.
 3. Un tap produit un rayon depuis la caméra. Les colliders des machines sont les seules surfaces de sélection de la salle. `RoomNavigation` refuse les inconnues, les doublons et les changements derrière une modale.
 4. La sélection active une couronne lumineuse et la fiche, émet un accord et envoie un retour haptique si autorisé. `RoomCamera` interpole le pivot, la rotation et la largeur du cadre. La position de caméra se déduit du pivot local transformé, de la rotation et d’une distance fixe. Une correction verticale réserve de la place à la fiche.
-5. Le bouton de retour ferme d’abord les paramètres, sinon il efface la sélection et restaure le cadrage général. En vue libre, le déplacement est projeté sur le sol et borné dans les axes de la salle. Le pincement utilise le rapport entre deux distances successives.
+5. Le bouton de retour ferme d’abord les règles ou les paramètres, sinon il efface la sélection et restaure le cadrage général. En vue libre, le déplacement est projeté sur le sol et borné dans les axes de la salle. Le pincement utilise le rapport entre deux distances successives.
 
 ## Présentation et ressources
 
@@ -34,6 +35,8 @@ Les trois HUD dérivent de `ArcadeHud` et partagent la construction des panneaux
 - `ArcadeAudio` synthétise une boucle et les accords au démarrage. Deux AudioSources séparent musique et effets. Le volume général multiplie chaque canal. `Haptics` appelle UIKit sur iOS et la vibration système sur Android. Le fichier natif se trouve sous `Assets/Plugins/iOS`.
 - `Preferences` stocke localement un petit JSON versionné dans PlayerPrefs, sous `arcade.preferences.v0`. La clé des tests est distincte. La salle ne collecte aucune donnée de compte.
 - La cible est fixée à 60 images/s. Le profil Mobile du projet, les matériaux partagés et les meshes précalculés limitent le travail par image. Vérifier le temps de rendu, le coût de la synthèse au démarrage, les allocations et la chauffe sur appareil.
+
+Les champs facultatifs `rules` et `recordKey` de `MachineDefinition` permettent à la fiche d’afficher les règles et le record. La salle relit uniquement le champ commun `MachineRecord.bestScore` via `LocalData`. Les fiches existantes conservent leurs deux boutons.
 
 ## Ajouter une machine après validation
 
@@ -56,6 +59,16 @@ Les deux commandes passent par `IMalletSource`. La simulation plane isolée mani
 
 `BasketballThrow` convertit un geste normalisé en vitesse initiale. `BasketballPhysics` avance une scène PhysX locale à 120 Hz, sans modifier la gravité globale ni la fréquence des autres scènes. Le panier cinématique et ses détecteurs partagent le même repère. `BasketballRules` utilise une file bornée pour valider chaque tir une seule fois et appliquer les multiplicateurs dans l’ordre des lancers. Les corps, les modèles et les particules sont réutilisés. Le [guide Basketball](Documentation/Basketball.md) précise les conventions de score, de génération et de test.
 
+En V3.1, `Challenge` détermine le mode et `Difficulty` reste un index interne de profil physique et de sauvegarde. Le Contre-la-montre conserve le profil mobile et le record `hard`. La Série infinie utilise le profil fixe proche, verrouille tout deuxième tir jusqu’à résolution et arrête la manche dès le premier échec. La phase de mouvement du panier s’intègre à pas fixe pour que la vitesse puisse changer sans déplacer brutalement l’arceau. Le bilan local enregistre les deux manches ensemble. Voir le [bilan V3.1](Documentation/Gameplay-V3.1.md).
+
+## Flipper et résultat de partie
+
+`PinballGameController` relie `GameSession` et les services de la scène. `PinballInput` associe chaque appui à son côté jusqu’au relâchement. `PinballPhysics` avance à 180 Hz avec des sous-pas qui tiennent compte de la rotation des batteurs. La longueur des batteurs et les contours des deux sorties latérales sont partagés avec le générateur. Les contacts alimentent `PinballRules` et `PinballScore`. Les règles ignorent le rendu, les préférences graphiques et la fréquence d’affichage.
+
+`PinballLayout` fournit les coordonnées à la simulation et aux modèles 3D. `Settings.asset` pilote les règles. `NeonGalaxy.asset` relie les emplacements visuels à leurs identifiants, meshes, matériaux, animations et sons. Le générateur de salle reprend uniquement la géométrie et les matériaux d’un habillage extérieur alternatif. Le [guide Flipper](Documentation/Pinball.md) décrit les limites du modèle et la validation.
+
+À la dernière perte, le jeu construit un [GameResult](Assets/Arcade/Core/GameResult.cs) immuable, met à jour `arcade.pinball.stats`, affiche le bilan et émet `Completed` une fois. Recommencer ou abandonner interrompt ce parcours sans créditer de partie. Les anciens jeux conservent leurs formats. La [vision produit](Documentation/ProductVision.md) réserve la décision de récompense à un futur service commun.
+
 ## Prochain jeu
 
-Après validation explicite, créer une assembly sous `MiniGames/<Jeu>/Runtime` avec sa propre scène, ses entrées et son implémentation de `IMiniGame`. Garder les références vers Core et les services communs sans référencer un autre jeu. Renseigner la disponibilité et le chemin de scène au moment de la génération. Inscrire la scène dans la liste de build et vérifier les transitions. Les trois scènes Arcade restent en portrait. Un jeu utilisant une autre orientation devra la gérer à son entrée et la restaurer à la sortie.
+Après validation explicite, créer une assembly sous `MiniGames/<Jeu>/Runtime` avec sa propre scène, ses entrées et son implémentation de `IMiniGame`. Garder les références vers Core et les services communs sans référencer un autre jeu. Renseigner la disponibilité et le chemin de scène au moment de la génération. Inscrire la scène dans la liste de build et vérifier les transitions. Les quatre scènes Arcade restent en portrait. Un jeu utilisant une autre orientation devra la gérer à son entrée et la restaurer à la sortie.

@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Arcade.Runtime::Arcade.Room.MachineDefinition
   id: Pinball
   title: Flipper
-  description: Visez les rampes et les bumpers pour faire grimper le score.
-  available: 0
-  gameScene: 
+  description: "Neon Galaxy \xB7 Visez les \xE9toiles et allumez les trois missions."
+  available: 1
+  gameScene: Assets/Arcade/MiniGames/Pinball/Generated/Pinball.unity
+  rules: "Maintenez \xE0 droite pour armer le lanceur. Rel\xE2chez pour tirer.\n\nTouchez chaque moiti\xE9 de l\u2019\xE9cran pour lever le batteur correspondant. Les deux fonctionnent ensemble.\n\nAllumez trois bumpers, trois couleurs de cibles ou trois couloirs diff\xE9rents pour gagner un multiplicateur.\n\nEncha\xEEnez les impacts pour les combos. Une protection peut sauver chaque bille une fois au d\xE9part."
+  recordKey: arcade.pinball.stats
   orientation: 1
   accent: {r: 1, g: 0.30980393, b: 0.6392157, a: 1}
   chimeHz: 880

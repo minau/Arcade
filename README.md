@@ -1,10 +1,14 @@
-# Arcade · V2
+# Arcade · V3.1
 
-Jeu mobile 3D hors ligne en portrait. L’Air Hockey et le Basketball se jouent en solo ou à deux sur le même appareil. Le Flipper reste en démonstration.
+Jeu mobile 3D hors ligne en portrait. L’Air Hockey et le Basketball se jouent en solo ou à deux sur le même appareil. Le Flipper **Neon Galaxy** se joue en solo, avec trois billes par partie et des revanches libres.
 
 [Salle](Documentation/Previews/Portrait.png) · [Fiche Air Hockey](Documentation/Previews/AirHockey.png) · [Menu](Documentation/Previews/AirHockey/Menu.png) · [Partie](Documentation/Previews/AirHockey/Playing.png) · [Deux joueurs](Documentation/Previews/AirHockey/Local.png) · [Statistiques](Documentation/Previews/AirHockey/Statistics.png)
 
 [Fiche Basketball](Documentation/Previews/Basketball/Machine.png) · [Menu Basketball](Documentation/Previews/Basketball/Menu.png) · [Tir](Documentation/Previews/Basketball/Flight.png) · [Swish](Documentation/Previews/Basketball/Swish.png) · [Duel](Documentation/Previews/Basketball/Local.png)
+
+[Fiche Flipper](Documentation/Previews/Pinball/Machine.png) · [Plateau](Documentation/Previews/Pinball/Table.png) · [Combo](Documentation/Previews/Pinball/Combo.png) · [Mission](Documentation/Previews/Pinball/Mission.png) · [Record](Documentation/Previews/Pinball/Record.png)
+
+[Bilan V3.1](Documentation/Gameplay-V3.1.md) · [Vidéo Contre-la-montre](Documentation/Previews/Gameplay/Basketball.mp4) · [Vidéo Série infinie](Documentation/Previews/Gameplay/Streak.mp4) · [Vidéo Flipper](Documentation/Previews/Gameplay/Pinball.mp4)
 
 Ces images proviennent de rendus Unity sur Mac avec le profil Mobile et des marges d’écran simulées.
 
@@ -24,11 +28,20 @@ La [scène du jeu](Assets/Arcade/MiniGames/AirHockey/Generated/AirHockey.unity) 
 
 ## Jouer au Basketball
 
-Toucher la borne, choisir **Jouer**, un mode et une difficulté. Faire glisser le doigt vers le panier depuis le bas de l’écran, puis relâcher. Utiliser le bouton gauche de la souris dans Unity. Le premier entraînement est libre. **Commencer** le termine immédiatement et lance le décompte. **Comment jouer** permet de le refaire depuis le menu.
+Toucher la borne puis **Jouer**. Choisir **Solo** ou **Deux joueurs**, puis un défi. Faire glisser le doigt vers le panier depuis le bas de l’écran, puis relâcher. Utiliser le bouton gauche de la souris dans Unity. Le premier entraînement est libre. **Commencer** ouvre le défi choisi. **Comment jouer** permet de le refaire depuis le menu.
 
-En solo, battre son record en 60 secondes. À deux, se passer le téléphone entre les manches. Les tirs sont comptés dans leur ordre de départ. Un tir réussi vaut 2 points, un Swish 3, avec un bonus de 1 point pendant les dix dernières secondes, avant application du multiplicateur.
+- **Contre-la-montre**. Marquer en 60 secondes sur un panier mobile. Plusieurs ballons peuvent être en vol. Un panier vaut 2 points, un Swish 3. La dernière tranche de dix secondes ajoute 1 point avant multiplication.
+- **Série infinie**. Réussir un maximum de tirs de suite. Chaque panier vaut une unité. Le panier commence à bouger après dix réussites. La première erreur termine la manche.
+
+À deux, se passer le téléphone entre les manches. Les deux défis ont chacun un record en solo et un record en duel.
 
 La [scène Basketball](Assets/Arcade/MiniGames/Basketball/Generated/Basketball.unity) est prête. Le [guide Basketball](Documentation/Basketball.md) décrit les tirs, les contrôles, les réglages, les tests et la compilation.
+
+## Jouer au Flipper
+
+Dans la salle, toucher **Flipper** puis **Règles** ou **Jouer**. Maintenir à droite ou tirer le doigt vers le bas pour armer le lanceur. Relâcher pour lancer. En jeu, maintenir chaque moitié d’écran pour lever le batteur correspondant. Les deux fonctionnent ensemble. Sur Mac, utiliser **Espace**, les flèches gauche et droite, puis **Échap** pour la pause.
+
+Éviter les couloirs signalés par des chevrons rouges de chaque côté des batteurs. Terminer une mission pour augmenter le multiplicateur et enchaîner les impacts pour un bonus de combo. La [scène Pinball](Assets/Arcade/MiniGames/Pinball/Generated/Pinball.unity) fonctionne aussi directement. Le [bilan V3](Documentation/Pinball.md) regroupe règles, réglages, captures, mesures et essais sur appareil à effectuer.
 
 ## Explorer
 
@@ -50,11 +63,15 @@ Conserver les modifications durables dans les sources du générateur ou dans de
 
 ## Reconstruire l’Air Hockey
 
-La commande **Tools > Arcade > Generate Air Hockey** reconstruit uniquement la scène et les modèles jouables, active la fiche et inscrit la scène dans le build. Elle conserve le fichier de réglages `Assets/Arcade/MiniGames/AirHockey/Settings.asset`. Si les deux dossiers générés sont absents, générer la salle avant la table. Le projet livré contient déjà les trois scènes Arcade.
+La commande **Tools > Arcade > Generate Air Hockey** reconstruit uniquement la scène et les modèles jouables, active la fiche et inscrit la scène dans le build. Elle conserve le fichier de réglages `Assets/Arcade/MiniGames/AirHockey/Settings.asset`. Si les deux dossiers générés sont absents, générer la salle avant la table. Le projet livré contient déjà les quatre scènes Arcade.
 
 ## Reconstruire le Basketball
 
 Hors du mode Play, utiliser **Tools > Arcade > Generate Basketball** pour reconstruire les meshes et la scène du jeu. La commande demande confirmation, conserve les [réglages](Assets/Arcade/MiniGames/Basketball/Settings.asset) et inscrit la scène une seule fois dans la liste de build. La génération de la salle fournit le modèle de ballon.
+
+## Reconstruire le Flipper
+
+**Tools > Arcade > Generate Pinball** actualise la scène, le fronton, les modèles et la fiche. Les [réglages](Assets/Arcade/MiniGames/Pinball/Settings.asset) et les références d’habillage existantes du [thème](Assets/Arcade/MiniGames/Pinball/NeonGalaxy.asset) sont conservés. Générer la salle en premier sur un projet dépourvu de fichiers générés.
 
 ## Vérifier
 
@@ -88,10 +105,10 @@ Sans `-replaceArcade`, la commande s’arrête si le dossier de sortie existe d�
 
 1. Ajouter **iOS Build Support** à cette version de Unity et installer Xcode avec le SDK iOS.
 2. Dans **File > Build Profiles**, créer ou sélectionner un profil iOS, basculer dessus et vérifier que `ArcadeRoom` est cochée en première position. Garder Portrait, Metal et le niveau de qualité Mobile.
-3. Vérifier que la liste inclut aussi `AirHockey` et `Basketball`. Le projet Unity utilise désormais `com.guillaumeminault.arcade`, la signature automatique de la V1 et iOS 16.0 minimum. Pour chaque export, utiliser un nouveau dossier sous `Builds`. L’export local de la V2 se trouve dans `Builds/iOS-V2/Unity-iPhone.xcodeproj`.
+3. Vérifier que la liste inclut aussi `AirHockey`, `Basketball` et `Pinball`. Le projet Unity conserve `com.guillaumeminault.arcade`, la signature automatique de la V1 et iOS 16.0 minimum. Pour chaque export, utiliser un nouveau dossier sous `Builds`. L’export local de la V3.1 se trouve dans `Builds/iOS-V3.1/Unity-iPhone.xcodeproj`. Conserver les exports précédents.
 4. Dans Xcode, sélectionner l’équipe de signature, choisir l’iPhone et lancer le projet. Le fichier `Assets/Plugins/iOS/ArcadeHaptics.mm` utilise UIKit.
 5. Contrôler les marges autour de l’encoche et de l’indicateur d’accueil, les gestes rapides, les retours haptiques, la reprise après interruption et la restauration des volumes. Mesurer les temps CPU et GPU sur l’appareil avec le Profiler. L’objectif de 60 images/s correspond à environ 16,7 ms par image.
 
 Pour Android, installer Android Build Support et ses outils, utiliser le profil Mobile et tester les vibrations sur appareil. Aucun service externe ne participe à la navigation.
 
-Voir [l’architecture](ARCHITECTURE.md), [les conventions](AGENTS.md) et [la feuille de route](ROADMAP.md).
+Voir [la vision produit](Documentation/ProductVision.md), [l’architecture](ARCHITECTURE.md), [les conventions](AGENTS.md) et [la feuille de route](ROADMAP.md).

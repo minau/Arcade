@@ -1,0 +1,4 @@
+{
+    "name": "Arcade.Pinball",
+    "references": ["Arcade.Core", "Arcade.Runtime", "Unity.InputSystem", "UnityEngine.UI"]
+}

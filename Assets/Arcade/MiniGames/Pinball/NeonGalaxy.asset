@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 367ed48d71d1d4102a91e005f8db5d22, type: 3}
+  m_Name: NeonGalaxy
+  m_EditorClassIdentifier: Arcade.Pinball::Arcade.Pinball.PinballTheme
+  id: pinball.neon-galaxy
+  parts:
+  - slot: nebula
+    id: pinball.neon-galaxy.nebula
+    mesh: {fileID: 4300000, guid: 8371fca18938a43908b50f341277f0dc, type: 2}
+    material: {fileID: 2100000, guid: 608fd3658893f4cf7b8392e6a7de53e1, type: 2}
+  - slot: frame
+    id: pinball.neon-galaxy.frame
+    mesh: {fileID: 4300000, guid: 42bb46d22f84d4898ad3b2a3a8a86cb5, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: rails
+    id: pinball.neon-galaxy.rails
+    mesh: {fileID: 4300000, guid: fd5a88949b4d642fea95845b5509976a, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: logo
+    id: pinball.neon-galaxy.logo
+    mesh: {fileID: 4300000, guid: 0a75295a542784332acdcfac6d4d6905, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: inserts
+    id: pinball.neon-galaxy.inserts
+    mesh: {fileID: 4300000, guid: 3e8a2e9c242354be886bc078a6af8c28, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: lights
+    id: pinball.neon-galaxy.lights
+    mesh: {fileID: 4300000, guid: b05cb2851064b493bb0e3b879aae79d7, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: gate
+    id: pinball.neon-galaxy.gate
+    mesh: {fileID: 4300000, guid: ae80f1fc19e4344248b795d6a4944ae7, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: spring
+    id: pinball.neon-galaxy.spring
+    mesh: {fileID: 4300000, guid: 1f2b9a72f1936412fa1b92c11db83cfb, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: bumper0
+    id: pinball.neon-galaxy.bumper0
+    mesh: {fileID: 4300000, guid: f6a9500e8bb82442fb6f4212d264f7b4, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: target0
+    id: pinball.neon-galaxy.target0
+    mesh: {fileID: 4300000, guid: 02d6fbddf8005471bb194b321a7471ab, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: bumper1
+    id: pinball.neon-galaxy.bumper1
+    mesh: {fileID: 4300000, guid: 258173b44e43f43fe822c94c4585090b, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: target1
+    id: pinball.neon-galaxy.target1
+    mesh: {fileID: 4300000, guid: 6e4ebbb9c44a04c99b670a756765fe00, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: bumper2
+    id: pinball.neon-galaxy.bumper2
+    mesh: {fileID: 4300000, guid: 2019e7b793c17437d98747a9d077d6b2, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: target2
+    id: pinball.neon-galaxy.target2
+    mesh: {fileID: 4300000, guid: e71e2542916064cce9d807db79e6d9d7, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: left
+    id: pinball.neon-galaxy.left
+    mesh: {fileID: 4300000, guid: 9e15e434791744231a1c4f501ff8a3bd, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: right
+    id: pinball.neon-galaxy.right
+    mesh: {fileID: 4300000, guid: 13524ca6f3cf84967bdc6d1436c03ac1, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: ball
+    id: pinball.neon-galaxy.ball
+    mesh: {fileID: 4300000, guid: 288ef5773bff546be969c8ce31887644, type: 2}
+    material: {fileID: 2100000, guid: 8a506c2d22a7649c6950a0caec120a08, type: 2}
+  - slot: halo
+    id: pinball.neon-galaxy.halo
+    mesh: {fileID: 4300000, guid: 20a10bdbe46ea4f179bf8fec694a74ce, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: spark
+    id: pinball.neon-galaxy.spark
+    mesh: {fileID: 4300000, guid: dc63694d6b9dd4967946b0f4ec5b5582, type: 2}
+    material: {fileID: 2100000, guid: 832cdf95df0de4941aed1ed4e16ad9a6, type: 2}
+  - slot: shadow
+    id: pinball.neon-galaxy.shadow
+    mesh: {fileID: 4300000, guid: f6e0f8340150142f0a575687a25e41b8, type: 2}
+    material: {fileID: 2100000, guid: 4c037db905ba34572861f0b1becee416, type: 2}
+  cabinetId: pinball.neon-galaxy.cabinet
+  cabinet: {fileID: 5736890337972035804, guid: 03b2f8761a46440dcbe264eb0ccd5450, type: 3}
+  animationId: pinball.neon-galaxy.pulse
+  pulse:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  soundId: pinball.neon-galaxy.synth
+  ambience: {fileID: 0}
+  sounds:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  pitch: 1
+  lightId: pinball.neon-galaxy.neon
+  lightColor: {r: 1, g: 0.86, b: 0.9, a: 1}
+  particles: 0.9

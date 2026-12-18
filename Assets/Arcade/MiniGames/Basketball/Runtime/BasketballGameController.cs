@@ -19,11 +19,13 @@ namespace Arcade.Basketball
         public BasketballRules Match { get; private set; }
         public BasketballPhysics Court { get; private set; }
         public BasketballUI Hud { get; private set; }
-        public Difficulty Level { get; private set; }
+        public Challenge Mode { get; private set; }
+        public Difficulty Level => Mode == Challenge.Endless ? Difficulty.Easy : Difficulty.Hard;
+        public Camera Lens => view.lens;
         public bool Local { get; private set; }
         public bool Practice { get; private set; }
         public RoundResult? First { get; private set; }
-        public int Record => (Local ? Stats.local : Stats.solo).For(Level).best;
+        public int Record => (Local ? Stats.local : Stats.solo).For(Mode).best;
         public event Action ReturnRequested;
         GameSession session;
         ArcadeAudio bus;
@@ -80,20 +82,20 @@ namespace Arcade.Basketball
         public void Select(bool local)
         {
             Local = local;
-            Show(ScreenPage.Levels);
+            Show(ScreenPage.Modes);
         }
 
-        public void Begin(Difficulty difficulty, bool training = false)
+        public void Begin(Challenge mode, bool training = false)
         {
             session?.Dispose();
-            Level = difficulty;
+            Mode = mode;
             Practice = training || !Stats.trained;
             First = null;
             session = new GameSession(this, ReturnToRoom);
             session.Start();
         }
 
-        public void StartTimed()
+        public void StartChallenge()
         {
             Stats.trained = true;
             Stats.Save(StatisticsKey);
@@ -113,7 +115,7 @@ namespace Arcade.Basketball
 
         public void Prepare()
         {
-            Match.Start(Practice);
+            Match.Start(Practice, Mode);
             Court.Reset(Level);
             view.ResetCourt(Level);
             accumulator = 0;
@@ -146,7 +148,7 @@ namespace Arcade.Basketball
         void Award(Outcome kind, int points)
         {
             if (kind == Outcome.Miss) return;
-            bool combo = Match.Streak == config.firstThreshold || Match.Streak == config.secondThreshold;
+            bool combo = !Match.Endless && (Match.Streak == config.firstThreshold || Match.Streak == config.secondThreshold);
             bool clean = kind == Outcome.Swish;
             Hud.Award(clean, combo, points);
             audioFx.Play(combo ? Cue.Combo : clean ? Cue.Swish : Cue.Basket, .85f,
@@ -193,7 +195,7 @@ namespace Arcade.Basketball
             }
             else if (count > 0) { count = 0; audioFx.Play(Cue.Count, 1, .32f, 1.6f); }
             int remaining = Mathf.CeilToInt(Match.TimeLeft);
-            if (remaining != seconds && !Practice && Match.TimeLeft <= config.finalWindow)
+            if (!Match.Endless && remaining != seconds && !Practice && Match.TimeLeft <= config.finalWindow)
                 audioFx.Play(remaining == 0 ? Cue.Horn : Cue.Warning, remaining == 0 ? .78f : .54f);
             seconds = remaining;
             Hud.Refresh(dt, count, remaining);
@@ -210,7 +212,7 @@ namespace Arcade.Basketball
             else
             {
                 session.End();
-                bool record = Stats.Record(Level, Match.Score, First, StatisticsKey);
+                bool record = Stats.Record(Mode, Match.Score, First, StatisticsKey);
                 Hud.Summary(record, false);
                 Show(ScreenPage.Results);
                 if (record) { view.Celebrate(); audioFx.Play(Cue.Record, 1, 1); }
@@ -239,7 +241,7 @@ namespace Arcade.Basketball
         {
             switch (Hud.Current)
             {
-                case ScreenPage.Levels:
+                case ScreenPage.Modes:
                 case ScreenPage.Stats: Show(ScreenPage.Menu); break;
                 case ScreenPage.Game: PauseMatch(); break;
                 case ScreenPage.Pause: ResumeMatch(); break;

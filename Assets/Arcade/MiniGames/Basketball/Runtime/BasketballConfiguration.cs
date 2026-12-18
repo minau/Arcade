@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Arcade.Basketball
 {
+    public enum Challenge { TimeTrial, Endless }
+
+    // Geometric presets also used by the legacy statistics and physics regression tests.
     public enum Difficulty { Easy, Normal, Hard }
 
     [Serializable]
@@ -28,11 +31,23 @@ namespace Arcade.Basketball
     {
         [Header("Match")]
         [Min(1)] public float duration = 60;
-        [Min(0)] public float countdown = 3, finalWindow = 10;
+        [Min(0)] public float countdown = 1, finalWindow = 10;
         [Min(.5f)] public float resolution = 3, shotLimit = 3.6f;
         [Min(1)] public int basket = 2, swish = 3;
         [Min(0)] public int bonus = 1;
         [Min(1)] public int firstThreshold = 3, secondThreshold = 5, firstFactor = 2, secondFactor = 3;
+
+        [Header("Endless · radians per second")]
+        [Range(.05f, 1)] public float transitionTime = .2f;
+        [Range(.1f, 1.5f)] public float firstSpeed = .55f;
+        [Range(.05f, 1)] public float speedStep = .28f;
+        [Range(.5f, 4)] public float maxSpeed = 2.23f;
+        [Range(.1f, .48f)] public float endlessTravel = .39f;
+        public float EndlessSpeed(int baskets)
+        {
+            int tier = baskets / 10;
+            return tier == 0 ? 0 : Mathf.Min(maxSpeed, firstSpeed + (tier - 1) * speedStep);
+        }
 
         [Header("Machine · metres")]
         public HoopProfile easy = new(.347f, 2.16f, .69f);

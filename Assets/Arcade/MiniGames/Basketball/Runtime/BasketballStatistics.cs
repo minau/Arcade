@@ -25,10 +25,12 @@ namespace Arcade.Basketball
             public float topAccuracy;
             public float Accuracy => shots == 0 ? 0 : 100f * baskets / shots;
             public LevelStats easy = new(), normal = new(), hard = new();
+            public LevelStats endless = new();
+            // The time trial keeps the existing moving-hoop record on upgrade.
+            public LevelStats For(Challenge mode) => mode == Challenge.Endless ? endless ??= new LevelStats() : hard;
             public LevelStats For(Difficulty d) => d == Difficulty.Easy ? easy : d == Difficulty.Hard ? hard : normal;
-            public bool Add(Difficulty d, RoundResult r)
+            public bool Add(LevelStats level, RoundResult r)
             {
-                var level = For(d);
                 bool record = r.points > level.best;
                 level.best = Math.Max(level.best, r.points);
                 level.rounds++;
@@ -45,9 +47,20 @@ namespace Arcade.Basketball
         public bool Record(Difficulty d, RoundResult result, RoundResult? first, string key)
         {
             var bucket = first.HasValue ? local : solo;
+            return Record(bucket, bucket.For(d), result, first, key);
+        }
+
+        public bool Record(Challenge mode, RoundResult result, RoundResult? first, string key)
+        {
+            var bucket = first.HasValue ? local : solo;
+            return Record(bucket, bucket.For(mode), result, first, key);
+        }
+
+        bool Record(Totals bucket, LevelStats level, RoundResult result, RoundResult? first, string key)
+        {
             bucket.games++;
-            bool record = first.HasValue && bucket.Add(d, first.Value);
-            record |= bucket.Add(d, result);
+            bool record = first.HasValue && bucket.Add(level, first.Value);
+            record |= bucket.Add(level, result);
             Save(key);
             return record;
         }

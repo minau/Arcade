@@ -21,13 +21,14 @@ namespace Arcade.Basketball
         readonly BoxCollider board, ramp;
         readonly GameObject walls;
         Difficulty level;
-        float cooldown;
+        float cooldown, phase, speed, targetSpeed, previousSpeed, transition;
+        public float AngularSpeed => speed;
         public BasketballBall[] Balls { get; }
         public int Active { get; private set; }
         public int Recoveries { get; private set; }
         public int Returns { get; private set; }
         public Vector3 Center => hoop.position;
-        public bool Ready => cooldown <= 0 && Active < Mathf.Min(Balls.Length, c.activeLimit);
+        public bool Ready => (!rules.Endless || rules.CanShoot && transition <= 0) && cooldown <= 0 && Active < Mathf.Min(Balls.Length, c.activeLimit);
         public event Action<Surface, Vector3, float> Hit;
         public event Action<Outcome> Scored;
 
@@ -133,7 +134,7 @@ namespace Arcade.Basketball
             level = difficulty;
             foreach (var b in Balls) b.gameObject.SetActive(false);
             Active = Returns = Recoveries = 0;
-            cooldown = 0;
+            cooldown = phase = speed = targetSpeed = previousSpeed = transition = 0;
             float radius = c.Profile(level).hoopRadius;
             float half = Mathf.PI / Segments;
             hoop.position = c.Center(level, 0);
@@ -164,13 +165,33 @@ namespace Arcade.Basketball
             return false;
         }
 
+        Vector3 NextCenter(float dt)
+        {
+            if (!rules.Endless) return c.Center(level, rules.Elapsed + dt);
+            // Change frequency only between shots. Integrating phase keeps the rim continuous.
+            float requested = c.EndlessSpeed(rules.Score.baskets);
+            if (requested != targetSpeed)
+            {
+                previousSpeed = speed;
+                targetSpeed = requested;
+                transition = c.transitionTime;
+            }
+            if (transition > 0)
+            {
+                transition = Mathf.Max(0, transition - dt);
+                speed = Mathf.SmoothStep(previousSpeed, targetSpeed, 1 - transition / c.transitionTime);
+            }
+            phase = Mathf.Repeat(phase + speed * dt, 2 * Mathf.PI);
+            return new Vector3(c.endlessTravel * Mathf.Sin(phase), RimY, RimZ);
+        }
+
         public void Step()
         {
             float dt = c.Step;
             if (!rules.Active) { rules.Tick(dt); return; }
             cooldown -= dt;
             Vector3 old = hoop.position;
-            hoop.MovePosition(c.Center(level, rules.Elapsed + dt));
+            hoop.MovePosition(NextCenter(dt));
             foreach (var b in Balls)
             {
                 if (!b.Active) continue;
@@ -187,6 +208,8 @@ namespace Arcade.Basketball
                     c.Profile(level).hoopRadius - c.rimTube - c.radius + .012f);
                 if (outcome != Outcome.Open && rules.Resolve(b.Id, outcome))
                 {
+                    if (rules.Endless && c.EndlessSpeed(rules.Score.baskets) != targetSpeed)
+                        transition = c.transitionTime;
                     Scored?.Invoke(outcome);
                     // Nets absorb horizontal momentum only after a validated crossing.
                     var v = b.Body.linearVelocity;

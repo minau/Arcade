@@ -14,7 +14,16 @@ namespace Arcade.UI
         Text title, description, status;
         ArcadeGraphic accent;
         Canvas canvas;
-        RectTransform play, exit;
+        RectTransform play, exit, actions, guide, guideCard;
+        Text guideTitle, guideText;
+        public bool ReadingRules => guide && guide.gameObject.activeSelf;
+        public void OpenRules() => guide.gameObject.SetActive(true);
+        public bool CloseRules()
+        {
+            if (!ReadingRules) return false;
+            guide.gameObject.SetActive(false);
+            return true;
+        }
         Rect lastSafe;
         Vector2Int lastScreen;
         float slide;
@@ -53,7 +62,22 @@ namespace Arcade.UI
             exit = ButtonAt(sheet, Middle, 0, -71, 175, back, true);
             Icon(exit, -47, 0, White, Shape.Arrow);
             Label(exit, Copy.Back, 12, 1, 102, 32, 17, White);
+            actions = Rect(sheet, "Actions", Middle, 0, -71, 350, 50);
+            Label(ButtonAt(actions, Middle, -116, 0, 108, back), Copy.Back, 0, 1, 106, 34, 17, White);
+            Label(ButtonAt(actions, Middle, 116, 0, 108, () => launch?.Invoke(), true), Copy.Play, 0, 1, 106, 34, 17, White);
+            var rules = ButtonAt(actions, Middle, 0, 0, 108, OpenRules);
+            Label(rules, Copy.Rules, 0, 1, 105, 32, 17, White);
             sheet.gameObject.SetActive(false);
+
+            guide = Rect(root, "Rules overlay", Middle, 0, 0, 0, 0);
+            Stretch(guide);
+            Art(guide, new Color(.022f, .016f, .08f, .81f), ray: true);
+            guideCard = Rect(guide, "Rules", Middle, 0, 0, 372, 584);
+            Art(guideCard, Panel, 27, ray: true);
+            guideTitle = Label(guideCard, "", 0, 236, 335, 46, 28, Gold);
+            guideText = Label(guideCard, "", 0, 21, 309, 370, 18, White, false, TextAnchor.MiddleLeft);
+            Label(ButtonAt(guideCard, Middle, 0, -229, 300, back, true), Copy.Done, 0, 0, 280, 36, 18, White);
+            guide.gameObject.SetActive(false);
 
             modal = Rect(root, "Settings overlay", Middle, 0, 0, 0, 0);
             Stretch(modal);
@@ -105,16 +129,29 @@ namespace Arcade.UI
 
         public void ShowMachine(MachineDefinition def, bool instant = false)
         {
+            CloseRules();
             home.gameObject.SetActive(!def);
             sheet.gameObject.SetActive(def);
             if (!def) return;
             title.text = def.title;
             description.text = def.description;
-            play.gameObject.SetActive(def.available);
             exit.anchoredPosition = new Vector2(def.available ? -86 : 0, -71);
             status.gameObject.SetActive(!def.available);
             status.text = Copy.Soon;
             description.rectTransform.anchoredPosition = new Vector2(0, def.available ? 10 : 27);
+            bool details = !string.IsNullOrEmpty(def.rules);
+            actions.gameObject.SetActive(details);
+            exit.gameObject.SetActive(!details);
+            play.gameObject.SetActive(!details && def.available);
+            if (details)
+            {
+                description.rectTransform.anchoredPosition = new Vector2(0, 27);
+                guideText.text = def.rules;
+                guideTitle.text = def.title + " · " + Copy.Rules;
+                status.gameObject.SetActive(true);
+                int best = LocalData.Load<MachineRecord>(def.recordKey).bestScore;
+                status.text = string.Format(Copy.RecordPoints, Mathf.Max(0, best).ToString("N0"));
+            }
             accent.color = status.color = def.accent;
             slide = instant ? 1 : 0;
             PositionSheet();
@@ -139,7 +176,7 @@ namespace Arcade.UI
 
         void LayoutCard()
         {
-            ((RectTransform)modal.GetChild(0)).anchoredPosition =
+            guideCard.anchoredPosition = ((RectTransform)modal.GetChild(0)).anchoredPosition =
                 (lastSafe.center - (Vector2)lastScreen * .5f) / canvas.scaleFactor;
         }
 

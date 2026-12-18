@@ -4,9 +4,9 @@ Projet Unity mobile à la racine du dépôt. Lire [README.md](README.md), [ARCHI
 
 ## Périmètre
 
-- La V0 et la V1 ont été validées sur iPhone par l’utilisateur. La V2 active le Basketball solo et local à tour de rôle. Préserver la salle, le gameplay de l’Air Hockey et le comportement audio iOS. Attendre la validation explicite de la V2 avant de commencer la V3 Flipper.
+- La V0 et la V1 ont été validées sur iPhone par l’utilisateur. La V2 active le Basketball solo et local à tour de rôle. La V3 active le Flipper Neon Galaxy. Préserver la salle, les trois jeux, les statistiques et le comportement audio iOS. La validation matérielle de la V3 reste à faire. Attendre une demande explicite pour la V4.
 - Garder hors périmètre les autres jeux fonctionnels, machines supplémentaires, comptes, réseau, backend, tickets, boutique, achats, publicités, classements et tournois.
-- Lire les guides [Air Hockey](Documentation/AirHockey.md) et [Basketball](Documentation/Basketball.md). Conserver les exports Xcode précédents, l’identifiant iOS `com.guillaumeminault.arcade` et la signature automatique de la V1. Utiliser un dossier d’export séparé. Aucun commit sans autorisation.
+- Lire les guides [Air Hockey](Documentation/AirHockey.md), [Basketball](Documentation/Basketball.md) et [Flipper](Documentation/Pinball.md), ainsi que la [vision produit](Documentation/ProductVision.md). Conserver les exports Xcode précédents, l’identifiant iOS `com.guillaumeminault.arcade` et la signature automatique de la V1. Utiliser un dossier d’export séparé. Aucun commit sans autorisation.
 - N’ajouter aucun asset ou service payant. Documenter les droits si une ressource externe est introduite.
 
 ## Conventions
@@ -19,10 +19,11 @@ Projet Unity mobile à la racine du dépôt. Lire [README.md](README.md), [ARCHI
 - `Arcade.AirHockey` contient le code du jeu. Garder la simulation en pas fixe, les sources de commandes interchangeables et la présentation séparée. Les modèles de la salle sont réutilisés par le générateur du jeu.
 - La commande **Tools > Arcade > Generate Air Hockey** conserve `Settings.asset`. La reconstruction batch demande `-replaceHockey`. Ne pas modifier le contenu généré pour régler le gameplay.
 - `Arcade.Basketball` utilise une scène PhysX locale à pas fixe et résout les tirs dans leur ordre de départ. Conserver les sauvegardes des autres jeux. **Tools > Arcade > Generate Basketball** conserve les réglages. Le remplacement batch exige `-replaceBasketball`.
+- `Arcade.Pinball` sépare le solveur à pas fixe, les règles et le thème. Garder les identifiants des apparences, la clé de sauvegarde et le résultat unique par partie terminée. **Tools > Arcade > Generate Pinball** conserve les réglages et le thème. Le remplacement batch exige `-replacePinball`.
 
 ## Validation
 
 - La scène de lancement est `Assets/Arcade/Generated/ArcadeRoom.unity`. Lancer les deux suites décrites dans le README. Les tests de génération utilisent un dossier éphémère, les tests PlayMode utilisent de vrais événements Input System simulés.
 - Si l’éditeur verrouille le projet, copier `Assets`, `Packages` et `ProjectSettings` dans un dossier temporaire. Ne pas supprimer le verrou. L’option batch `-replaceArcade` est réservée à une reconstruction intentionnelle.
-- Pour toute évolution visuelle, exécuter `Arcade.Editor.RoomPreview.Batch`, `Arcade.Editor.HockeyPreview.Batch` et `Arcade.Editor.BasketballPreview.Batch` (sans `-quit` pour ce dernier) avec rendu graphique et inspecter les PNG. Examiner les logs pour détecter les erreurs de shader même si Unity renvoie 0. Actualiser les aperçus documentaires si le rendu change.
+- Pour toute évolution visuelle, exécuter `Arcade.Editor.RoomPreview.Batch`, `Arcade.Editor.HockeyPreview.Batch`, `Arcade.Editor.PinballPreview.Batch` et `Arcade.Editor.BasketballPreview.Batch` (sans `-quit` pour ce dernier) avec rendu graphique et inspecter les PNG. Examiner les logs pour détecter les erreurs de shader même si Unity renvoie 0. Actualiser les aperçus documentaires si le rendu change.
 - Vérifier les marges iOS, les gestes et le budget de 16,7 ms par image sur appareil dès que possible. Distinguer les tests réellement exécutés, les rendus simulés et les vérifications matérielles restantes dans le bilan.

@@ -45,6 +45,7 @@ namespace Arcade.Room
 
         public void SelectAt(Vector2 point)
         {
+            if (hud.ReadingRules) return;
             if (!Physics.Raycast(lens.ScreenPointToRay(point), out RaycastHit hit)) return;
             var machine = hit.collider.GetComponentInParent<ArcadeMachine>();
             if (!machine || !navigation.Select(machine.definition.id)) return;
@@ -73,6 +74,7 @@ namespace Arcade.Room
         public void Back()
         {
             sound.Cue();
+            if (hud.CloseRules()) return;
             bool wasSettings = navigation.SettingsOpen;
             navigation.Back();
             if (wasSettings)

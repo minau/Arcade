@@ -14,14 +14,14 @@ namespace Arcade.Sound
         AudioClip click;
         Preferences settings;
 
-        public void Initialize(Preferences values, ArcadeMachine[] machines)
+        public void Initialize(Preferences values, ArcadeMachine[] machines, AudioClip ambience = null)
         {
             settings = values;
             music = gameObject.AddComponent<AudioSource>();
             fx = gameObject.AddComponent<AudioSource>();
             Apply();
             music.loop = true;
-            music.clip = Compose();
+            music.clip = ambience ? ambience : Compose();
             click = Tone(792, false);
             foreach (var m in machines) tones.Add(m.definition.id, Tone(m.definition.chimeHz, true));
             music.Play();

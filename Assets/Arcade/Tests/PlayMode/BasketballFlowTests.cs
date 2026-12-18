@@ -43,7 +43,7 @@ namespace Arcade.Tests
             yield return WaitForScene("Basketball");
             var game = Isolated(false);
             yield return Press(Copy.Solo);
-            yield return Press(Copy.Normal);
+            yield return Press(Copy.TimeTrial);
             Assert.AreEqual(RoundState.Practice, game.Match.State);
             var p = Screen.safeArea;
             Vector2 Point(float y) => new(p.center.x, p.yMin + p.height * y);
@@ -96,9 +96,9 @@ namespace Arcade.Tests
             yield return null;
             var game = Isolated();
             yield return Press(Copy.Local);
-            yield return Press(Copy.Hard);
+            yield return Press(Copy.TimeTrial);
             game.Prepare();
-            game.Advance(4.5f);
+            game.Advance(game.config.countdown + 1.5f);
             var center = game.Court.Center;
             game.Advance(62);
             Assert.AreEqual(ScreenPage.Pass, game.Hud.Current);
@@ -121,6 +121,53 @@ namespace Arcade.Tests
         }
 
         [UnityTest]
+        public IEnumerator EndlessMovesOnlyBetweenThrowsAndRestartsForPlayerTwo()
+        {
+            yield return SceneManager.LoadSceneAsync("Basketball");
+            yield return null;
+            var game = Isolated();
+            yield return Press(Copy.Local);
+            yield return Press(Copy.Endless);
+            var shot = CenterThrow(game);
+            for (int i = 0; i < 10; i++)
+            {
+                Assert.IsTrue(game.Launch(shot));
+                Assert.IsFalse(game.Launch(shot));
+                for (int frame = 0; frame < 180 && game.Match.Score.points == i; frame++)
+                {
+                    Assert.Zero(game.Court.Center.x);
+                    game.Advance(game.config.Step);
+                }
+                Assert.AreEqual(i + 1, game.Match.Score.points);
+                if (i < 9) Assert.IsTrue(game.Court.Ready);
+            }
+            Assert.IsFalse(game.Court.Ready);
+            game.Advance(game.config.transitionTime / 2);
+            Assert.That(game.Court.AngularSpeed, Is.InRange(.01f, game.config.firstSpeed - .01f));
+            game.Advance(game.config.transitionTime);
+            Assert.AreEqual(game.config.firstSpeed, game.Court.AngularSpeed, .0001f);
+            Assert.AreNotEqual(0, game.Court.Center.x);
+            Assert.AreEqual(shot, CenterThrow(game));
+            Assert.IsTrue(game.Launch(Vector3.down));
+            game.Advance(4);
+            Assert.AreEqual(ScreenPage.Pass, game.Hud.Current);
+            Assert.Zero(game.Stats.local.games);
+            yield return Press(Copy.Next);
+            Assert.Zero(game.Court.Center.x);
+            Assert.Zero(game.Match.Score.points);
+            Assert.IsTrue(game.Launch(Vector3.down));
+            game.Advance(4);
+            Assert.AreEqual(ScreenPage.Results, game.Hud.Current);
+            Assert.AreEqual(10, game.Stats.local.endless.best);
+            Assert.AreEqual(1, game.Stats.local.games);
+            Assert.Zero(game.Stats.local.hard.rounds);
+            Assert.Zero(game.Stats.solo.games);
+            yield return Press(Copy.Replay);
+            Assert.IsTrue(game.Court.Ready);
+            Assert.IsFalse(game.First.HasValue);
+        }
+
+        [UnityTest]
         public IEnumerator BuzzerBeatAndSixReplaysKeepSamePoolAndAudioSources()
         {
             yield return SceneManager.LoadSceneAsync("Basketball");
@@ -130,9 +177,11 @@ namespace Arcade.Tests
             var pool = game.Court.Balls;
             for (int i = 0; i < 6; i++)
             {
-                game.Begin(Difficulty.Normal);
+                game.Begin(Challenge.TimeTrial);
                 game.Advance(game.config.duration + game.config.countdown - .25f);
-                Assert.IsTrue(game.Launch(CenterThrow(game)));
+                var velocity = CenterThrow(game);
+                velocity.x = game.config.Center(game.Level, game.Match.Elapsed + game.config.flightTime).x / game.config.flightTime;
+                Assert.IsTrue(game.Launch(velocity));
                 game.Advance(.4f);
                 Assert.AreEqual(RoundState.Finishing, game.Match.State);
                 Assert.IsFalse(game.Launch(CenterThrow(game)));

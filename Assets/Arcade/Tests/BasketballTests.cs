@@ -209,6 +209,67 @@ namespace Arcade.Tests
         }
 
         [Test]
+        public void EndlessHasNoBuzzerAndLocksEachShotUntilResolved()
+        {
+            rules.Start(false, Challenge.Endless);
+            rules.Tick(2 * c.duration);
+            for (int i = 0; i < 32; i++)
+            {
+                long id = rules.Shoot();
+                Assert.Greater(id, 0);
+                Assert.Zero(rules.Shoot());
+                Assert.IsTrue(rules.Resolve(id, i % 2 == 0 ? Outcome.Swish : Outcome.Basket));
+                Assert.IsFalse(rules.Resolve(id, Outcome.Miss));
+                Assert.AreEqual(i + 1, rules.Score.points);
+                Assert.AreEqual(1, rules.Factor);
+            }
+            Assert.IsTrue(rules.Resolve(rules.Shoot(), Outcome.Miss));
+            Assert.AreEqual(RoundState.MatchFinished, rules.State);
+            Assert.AreEqual(32, rules.Score.best);
+            Assert.Zero(rules.Shoot());
+            rules.Start(false, Challenge.Endless);
+            rules.Shoot();
+            rules.Tick(c.shotLimit + .1f);
+            Assert.AreEqual(RoundState.MatchFinished, rules.State);
+            Assert.Zero(rules.Score.points);
+        }
+
+        [Test]
+        public void SpeedTiersAreBoundedWithoutChangingTheGesture()
+        {
+            Assert.Zero(c.EndlessSpeed(9));
+            for (int n = 10; n <= 100; n += 10)
+            {
+                Assert.AreEqual(Mathf.Min(c.maxSpeed, c.firstSpeed + (n / 10 - 1) * c.speedStep), c.EndlessSpeed(n));
+                Assert.AreEqual(c.EndlessSpeed(n), c.EndlessSpeed(n + 9));
+            }
+            Assert.AreEqual(c.maxSpeed, c.EndlessSpeed(10000));
+        }
+
+        [Test]
+        public void LegacyRecordsSurviveBothNewModes()
+        {
+            var key = Guid.NewGuid().ToString();
+            try
+            {
+                PlayerPrefs.SetString(key, "{\"trained\":true,\"solo\":{\"games\":4,\"easy\":{\"best\":150},\"normal\":{\"best\":120},\"hard\":{\"best\":90}}}");
+                var data = LocalData.Load<BasketballStatistics>(key);
+                Assert.AreEqual(90, data.solo.For(Challenge.TimeTrial).best);
+                var streak = new RoundResult { points = 11, baskets = 11, shots = 12 };
+                Assert.IsTrue(data.Record(Challenge.Endless, streak, null, key));
+                Assert.IsFalse(data.Record(Challenge.TimeTrial, new RoundResult { points = 30 }, null, key));
+                var saved = LocalData.Load<BasketballStatistics>(key);
+                Assert.AreEqual(150, saved.solo.easy.best);
+                Assert.AreEqual(120, saved.solo.normal.best);
+                Assert.AreEqual(90, saved.solo.hard.best);
+                Assert.AreEqual(11, saved.solo.endless.best);
+                Assert.AreEqual(6, saved.solo.games);
+                Assert.IsTrue(saved.trained);
+            }
+            finally { PlayerPrefs.DeleteKey(key); }
+        }
+
+        [Test]
         public void GeneratedSceneAndConfigurationShipWithBothPlayableGames()
         {
             Assert.NotNull(AssetDatabase.LoadAssetAtPath<SceneAsset>(RoomGenerator.BasketballScene));

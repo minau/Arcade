@@ -156,6 +156,7 @@ namespace Arcade.Editor
                 def.available = true;
                 def.gameScene = id == "AirHockey" ? HockeyScene : BasketballScene;
             }
+            if (id == "Pinball") ActivatePinball(def);
             def.title = title;
             def.description = info;
             def.accent = Sculpt.ColorOf(color);

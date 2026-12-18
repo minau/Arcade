@@ -166,7 +166,7 @@ namespace Arcade.Basketball
                     int n = slot++;
                     float x = ((n + 1) / 2) * (2 * c.radius + .019f) * (n % 2 == 0 ? -1 : 1);
                     Vector3 rest = new(x, RampOrigin + c.radius - .02f, -.21f);
-                    if (n == 0 && physics.Active < c.activeLimit)
+                    if (n == 0 && physics.Active < c.activeLimit && (!match.Endless || match.CanShoot))
                     {
                         rest = Vector3.Lerp(rest, launch, SmoothStep(0, 1, lift));
                         rest.y += held ? .065f : .012f * Sin(age * 3.5f);

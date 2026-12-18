@@ -1,3 +1,5 @@
+using Arcade.Pinball;
+using UnityEditor;
 using UnityEngine;
 using static UnityEngine.Mathf;
 
@@ -8,6 +10,34 @@ namespace Arcade.Editor
         void Pinball(GameObject root)
         {
             Collider(root, V(0, 2.1f, 1.48f), V(2, 1.49f, .5f));
+            var theme = AssetDatabase.LoadAssetAtPath<PinballTheme>(GalaxyTheme);
+            if (theme && theme.cabinet && AssetDatabase.GetAssetPath(theme.cabinet) != DefaultOutput + "/Pinball.prefab")
+            {
+                CopyCabinetArt(theme.cabinet.transform, root.transform);
+                return;
+            }
+            Part(root, "Cosmos", Fronton());
+            Deck(root);
+        }
+
+        // Import geometry only. The room owns all interaction, colliders and selection.
+        static void CopyCabinetArt(Transform source, Transform parent)
+        {
+            var art = new GameObject(source.name);
+            art.transform.SetParent(parent, false);
+            art.transform.SetLocalPositionAndRotation(source.localPosition, source.localRotation);
+            art.transform.localScale = source.localScale;
+            art.SetActive(source.gameObject.activeSelf);
+            if (source.TryGetComponent(out MeshFilter mesh) && source.TryGetComponent(out MeshRenderer renderer))
+            {
+                art.AddComponent<MeshFilter>().sharedMesh = mesh.sharedMesh;
+                art.AddComponent<MeshRenderer>().sharedMaterials = renderer.sharedMaterials;
+            }
+            foreach (Transform child in source) CopyCabinetArt(child, art.transform);
+        }
+
+        Sculpt Fronton()
+        {
             var body = new Sculpt();
             for (int i = -1; i <= 1; i += 2)
                 for (int j = -1; j <= 1; j += 2)
@@ -21,14 +51,18 @@ namespace Arcade.Editor
             body.Box(V(0, 2.18f, 1.31f), V(1.95f, 1.32f, .16f), Pink, .075f, 1);
             body.Box(V(0, 2.18f, 1.233f), V(1.825f, 1.18f, .109f), Ink, .047f);
             body.phase = 2;
-            body.Letters("12850", V(0, 1.9f, 1.155f), .042f, Ice, 2.5f);
+            body.Letters(Shared.Copy.Galaxy, V(0, 1.9f, 1.155f), .024f, Ice, 1.78f);
             Planet(body, V(0, 2.435f, 1.15f), .268f);
             for (int i = -1; i <= 1; i += 2)
             {
                 body.Star(V(i * .619f, 2.38f, 1.16f), Y * .16f, X * .16f, Gold, 2);
                 body.Star(V(i * .745f, 2.61f, 1.16f), Y * .069f, X * .069f, Milk, 2, 4);
             }
-            Part(root, "Cosmos", body);
+            return body;
+        }
+
+        void Deck(GameObject root)
+        {
             var deck = new GameObject("Playfield");
             deck.transform.SetParent(root.transform, false);
             deck.transform.localPosition = Y * 1.31f;

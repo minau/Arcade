@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Settings
   m_EditorClassIdentifier: Arcade.Basketball::Arcade.Basketball.BasketballConfiguration
   duration: 60
-  countdown: 3
+  countdown: 1
   finalWindow: 10
   resolution: 3
   shotLimit: 3.6
@@ -24,6 +24,11 @@ MonoBehaviour:
   secondThreshold: 5
   firstFactor: 2
   secondFactor: 3
+  transitionTime: 0.2
+  firstSpeed: 0.55
+  speedStep: 0.28
+  maxSpeed: 2.23
+  endlessTravel: 0.39
   easy:
     hoopRadius: 0.347
     distance: 2.16

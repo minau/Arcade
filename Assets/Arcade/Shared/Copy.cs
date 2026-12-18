@@ -32,6 +32,11 @@ namespace Arcade.Shared
         public const string LocalGames = "Parties à deux", LocalGoals = "Buts J1 / J2";
         public const string Hockey = "Air Hockey";
         public const string Hoops = "Basketball";
+        public const string TimeTrial = "Contre-la-montre", Endless = "Série infinie", Mode = "Mode";
+        public const string HoopChallenge = "Deux défis au panier", ChooseMode = "Choisis ton défi";
+        public const string TrialInfo = "{0} s pour marquer sur panier mobile";
+        public const string Tiers = "Paliers franchis";
+        public const string EndlessInfo = "Sans chrono · Un raté et la série s’arrête";
         public const string BasketballTitle = "BASKETBALL", Challenge = "{0} secondes pour marquer";
         public const string Practice = "Entraînement", Start = "Commencer", Tutorial = "Comment jouer";
         public const string Swipe = "Glissez vers le panier, puis relâchez", Free = "Tirs libres · sans chrono";
@@ -49,6 +54,15 @@ namespace Arcade.Shared
         public const string Pinball = "Flipper";
         public const string HockeyInfo = "Défendez votre but et envoyez le palet dans le camp adverse.";
         public const string HoopsInfo = "Enchaînez les paniers avant la fin du chrono.";
-        public const string PinballInfo = "Visez les rampes et les bumpers pour faire grimper le score.";
+        public const string PinballInfo = "Neon Galaxy · Visez les étoiles et allumez les trois missions.";
+        public const string Galaxy = "NEON GALAXY", Rules = "Règles";
+        public const string PinRules = "Maintenez à droite pour armer le lanceur. Relâchez pour tirer.\n\nTouchez chaque moitié de l’écran pour lever le batteur correspondant. Les deux fonctionnent ensemble.\n\nAllumez trois bumpers, trois couleurs de cibles ou trois couloirs différents pour gagner un multiplicateur.\n\nEnchaînez les impacts pour les combos. Une protection peut sauver chaque bille une fois au départ.";
+        public const string Orbs = "Billes", Pops = "Bumpers", Targets = "Cibles", Lanes = "Couloirs";
+        public const string Pull = "Maintenir pour tirer", Release = "Relâchez pour tirer";
+        public const string Saved = "Bille sauvée !", Shield = "Protection", LostBall = "Bille perdue";
+        public const string NextBall = "Bille suivante", MissionWon = "{0} · Mission réussie !", Final = "Partie terminée", Duration = "Durée";
+        public const string Missions = "Missions", BestCombo = "Meilleur combo", Hits = "Impacts";
+        public const string Quiet = "Batteurs discrets", Loud = "Batteurs sonores";
+        public const string LeftBat = "Gauche", RightBat = "Droite";
     }
 }
