@@ -50,7 +50,7 @@ namespace Arcade.Multiplayer
         public string Report(LinkState state, bool complete)
         {
             var b = new StringBuilder(800);
-            if (complete) b.AppendLine($"Arcade V4.2 · protocole {LanSession.Version} · {DateTime.Now:HH:mm:ss}");
+            if (complete) b.AppendLine($"Arcade V5.3 · protocole {LanSession.Version} · {DateTime.Now:HH:mm:ss}");
             b.AppendLine("IPv4 locale   " + Local);
             b.AppendLine("Interfaces   " + Interfaces);
             b.AppendLine("Écoute demandée   " + Listener);

@@ -10,11 +10,14 @@
 | V4 | [Multijoueur local](Documentation/Multiplayer.md), salle Wi-Fi partagée et Air Hockey à deux. Correctif [V4.0.1](Documentation/Multiplayer-V4.0.1.md) testé entre iPhone et iPad par proximité Apple. Validée par l’utilisateur |
 | V4.1 | Duels Wi-Fi simultanés au Basketball et au Flipper. Validée par l’utilisateur |
 | V4.2 | [Neon Reflex](Documentation/NeonReflex.md), quatrième borne. Contre-la-montre et Survie en solo et en duel local. Validation sur iPhone et iPad à réaliser |
-| V5 | Jeu en ligne |
+| V5.0 | [Sausage Slide](Documentation/SausageSlide.md), descente solo et création de [Moka](Documentation/Moka.md). [Essais et performances](Documentation/SausageSlide-Tests.md). Ressenti à confirmer en main |
+| V5.1 | Moka sourit et réagit aux biscuits. Séries de trois à six biscuits, bonus de rangée et virages dès le départ. [Essais](Documentation/SausageSlide-Tests-V5.1.md) |
+| V5.2 | Départ accéléré, ravins, télésiège, esquive basse et os rares. [Essais](Documentation/SausageSlide-Tests-V5.2.md) |
+| V5.3 | Boules de neige, trois voies sur le télésiège, précipices latéraux et animations de chute, de choc et de déséquilibre. [Essais](Documentation/SausageSlide-Tests-V5.3.md) |
 | V6 | Tournois et classements |
 | V7 | Finitions et publication App Store |
 
-Les versions V5 à V7 restent indicatives. Les tickets et récompenses sont reportés sans version attribuée. Les fonctionnalités économiques et sociales restent hors de cette livraison.
+Le jeu en ligne est reporté sans version attribuée. Les versions V6 et V7 restent indicatives. Les tickets et récompenses sont reportés sans version attribuée. Les fonctionnalités économiques et sociales restent hors de cette livraison.
 
 ## Évolutions validées
 
@@ -24,6 +27,16 @@ Les principes de la [vision produit](Documentation/ProductVision.md) s’appliqu
 - Personnaliser murs, sols, plafonds, éclairages, meubles, décorations et machines. Proposer des apparences propres à chaque jeu ainsi que des collections thématiques.
 - Prévoir une monnaie premium nommée provisoirement Gold, des achats intégrés de monnaies ou de collections et des publicités facultatives, notamment pour doubler les tickets.
 - Permettre aux joueurs de visiter d’autres salles et de montrer leurs collections.
+
+## Validation de la V5.3
+
+- Vérifier sur téléphone et tablette la lisibilité des tirs et des trois voies. Tester une sortie sur chaque côté ouvert, la reprise après un tête-à-queue et le délai avant la revanche.
+
+- Évaluer en main le premier détour, l’alignement avec les tremplins et les changements de direction sous le câble. Vérifier le geste vers le bas pendant un virage et le niveau de risque du turbo.
+
+- Vérifier sur téléphone et tablette la précision des corrections, les sauts, les virages serrés et la compréhension des contacts.
+- Comparer le plaisir d’une revanche à celui du Basketball et relever les distances sur plusieurs parties. Le ressenti humain guidera les prochains réglages.
+- Conserver Neon Reflex en l’état dans cette livraison. Son rythme et ses sensations feront l’objet d’une évolution ultérieure.
 
 ## Validation de la V4.2
 

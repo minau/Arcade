@@ -31,8 +31,8 @@ namespace Arcade.Multiplayer
 
     public sealed class LanSession
     {
-        public const int Version = 6;
-        public const int RoomRevision = 2; // Neon Reflex added to the shared room.
+        public const int Version = 7;
+        public const int RoomRevision = 3; // Sausage Slide is a solo cabinet.
         public const int Frequency = 60;
 
         public static string CheckJoin(string hello, bool occupied, out string nickname)
@@ -56,7 +56,7 @@ namespace Arcade.Multiplayer
         public int Focus { get; private set; }
         public void Select(int machine)
         {
-            if (!Host || State != LinkState.Room || machine < 0 || machine > 4 || Focus == machine) return;
+            if (!Host || State != LinkState.Room || machine < 0 || machine > 5 || Focus == machine) return;
             Focus = machine;
             link.Send(new Packet { op = Op.Focus, a = machine });
         }
@@ -214,7 +214,7 @@ namespace Arcade.Multiplayer
         void Receive(Packet p)
         {
             if (State < LinkState.Room) return;
-            if (p.op == Op.Focus && !Host && State == LinkState.Room && p.a >= 0 && p.a <= 4)
+            if (p.op == Op.Focus && !Host && State == LinkState.Room && p.a >= 0 && p.a <= 5)
             {
                 Focus = p.a;
                 Changed?.Invoke(Op.Focus);

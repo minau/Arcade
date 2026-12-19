@@ -49,8 +49,8 @@ namespace Arcade.Tests
         {
             var roots = scene.GetRootGameObjects();
             var machines = roots.SelectMany(r => r.GetComponentsInChildren<ArcadeMachine>()).ToArray();
-            Assert.AreEqual(4, machines.Length);
-            CollectionAssert.AreEquivalent(new[] { "AirHockey", "Basketball", "Pinball", "NeonReflex" }, machines.Select(m => m.definition.id));
+            Assert.AreEqual(5, machines.Length);
+            CollectionAssert.AreEquivalent(new[] { "AirHockey", "Basketball", "Pinball", "NeonReflex", "SausageSlide" }, machines.Select(m => m.definition.id));
             var rig = roots.SelectMany(r => r.GetComponentsInChildren<RoomCamera>()).Single();
             var camera = rig.GetComponent<Camera>();
             camera.aspect = 390f / 844;

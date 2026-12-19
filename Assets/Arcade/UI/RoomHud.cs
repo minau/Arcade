@@ -153,7 +153,9 @@ namespace Arcade.UI
                 status.gameObject.SetActive(true);
                 int best = LocalData.Load<MachineRecord>(def.recordKey).bestScore;
                 string points = Mathf.Max(0, best).ToString("N0");
-                status.text = machineRecord = def.id == "NeonReflex"
+                status.text = machineRecord = def.id == "SausageSlide"
+                    ? string.Format(Copy.SlideRecords, LocalData.Load<Core.SlideStats>(def.recordKey).bestDistance, best)
+                    : def.id == "NeonReflex"
                     ? string.Format(Copy.ReflexRecords, points, Copy.ReflexTime(
                         LocalData.Load<Core.ReflexStats>(Core.ReflexStats.Key(Core.ReflexMode.Survival)).bestTicks))
                     : string.Format(Copy.RecordPoints, points);

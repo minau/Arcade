@@ -6,7 +6,7 @@ using static UnityEngine.Mathf;
 namespace Arcade.Editor
 {
     // One vertex-painted mesh per reusable part. UV0 holds emission strength and phase.
-    internal sealed class Sculpt
+    internal sealed partial class Sculpt
     {
         readonly List<Vector3> vertices = new(), normals = new();
         readonly List<Color32> colors = new();

@@ -1,0 +1,4 @@
+{
+    "name": "Arcade.SausageSlide",
+    "references": ["Arcade.Core", "Arcade.Runtime", "Unity.InputSystem", "UnityEngine.UI"]
+}

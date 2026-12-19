@@ -97,6 +97,7 @@ namespace Arcade.Editor
             Machine("Pinball", Copy.Pinball, Copy.PinballInfo, Pink, 880, V(-2.22f, 0, .03f), V(1.96f, 1.67f, 3.48f),
                 V(0, 1.42f, 0), V(40, -21, 0), 4.56f, Pinball);
             CreateReflexCabinet();
+            CreateSlideCabinet();
             var view = SetupView();
 
             var system = new GameObject("Event System", typeof(EventSystem), typeof(InputSystemUIInputModule));
@@ -167,6 +168,15 @@ namespace Arcade.Editor
                 def.rules = string.Format(Copy.ReflexGuide, rules.cyan, rules.gold, rules.comboStep,
                     rules.maxMultiplier, rules.seconds, rules.lives);
                 def.recordKey = Core.ReflexStats.Key(Core.ReflexMode.Timed);
+            }
+            if (id == "SausageSlide")
+            {
+                def.available = true;
+                def.gameScene = SlideScene;
+                var slide = AssetDatabase.LoadAssetAtPath<SausageSlide.SlideConfiguration>(SlideTuningPath);
+                var tuning = slide ? slide.tuning : new Core.SlideTuning();
+                def.rules = string.Format(Copy.SlideRules, tuning.biscuitPoints, tuning.fullRowBonus);
+                def.recordKey = Core.SlideStats.Key;
             }
             def.title = title;
             def.description = info;

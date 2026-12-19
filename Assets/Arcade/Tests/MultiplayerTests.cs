@@ -286,7 +286,9 @@ namespace Arcade.Tests
             host.Select(4);
             Assert.AreEqual(4, guest.Focus);
             host.Select(5);
-            Assert.AreEqual(4, guest.Focus);
+            Assert.AreEqual(5, guest.Focus);
+            host.Select(6);
+            Assert.AreEqual(5, guest.Focus);
             Start();
             host.Act(Op.Return);
             Assert.Zero(guest.Focus);

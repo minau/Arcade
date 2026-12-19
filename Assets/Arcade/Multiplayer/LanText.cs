@@ -4,6 +4,7 @@ namespace Arcade.Multiplayer
     {
         public const string Diagnostics = "Diagnostic réseau", CopyReport = "Copier le diagnostic", Copied = "Copié";
         public const string Nearby = "Proximité Apple", Probe = "Tester UDP", Listening = "Écho UDP actif";
+        public const string SlideOffline = "Quittez la salle partagée pour jouer en solo.";
         public const string Title = "Multijoueur", Network = "Deux joueurs · Réseau local", Invite = "Inviter";
         public const string Host = "Héberger une salle", Join = "Rejoindre une salle", Connect = "Se connecter";
         public const string Searching = "Recherche sur le Wi-Fi…", Waiting = "En attente d’un invité", Busy = "En jeu", Online = "Connectés";

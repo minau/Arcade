@@ -1,6 +1,8 @@
-# Multijoueur local · Arcade V4.2
+# Multijoueur local · Arcade V5.0
 
 Le [bilan du correctif V4.0.1](Multiplayer-V4.0.1.md) décrit les mesures sur iPhone et iPad, le chemin de proximité et le diagnostic intégré.
+
+La V5.0 utilise le protocole 7. La salle comporte cinq machines. La sélection de **Sausage Slide** est visible par les deux joueurs, avec une indication de jeu solo. Il faut quitter la salle partagée pour y jouer. Les duels restent réservés aux quatre autres machines.
 
 ## Démarrer à deux
 
@@ -29,7 +31,7 @@ Le premier joueur à terminer voit le score évoluer en attendant son adversaire
 
 ### Vérifier Neon Reflex
 
-Avec un lecteur Mac de développement V4.2, démarrer une instance avec `-reflexHost` et une autre avec `-reflexGuest`. Le parcours [DuelSmoke](../Assets/Arcade/Validation/DuelSmoke.cs) joue un contre-la-montre à égalité et deux survies avec inversion du gagnant. Il vérifie la pause, la reprise, le résultat, la revanche et le retour. Les deux journaux doivent afficher `REFLEX PASS 3`. Vérifier l’IPv4 réellement utilisée sur la ligne `DUEL discovery`. Ces contrôles s’effectuent sans écrire de statistiques.
+Avec un lecteur Mac de développement V5.0, démarrer une instance avec `-reflexHost` et une autre avec `-reflexGuest`. Le parcours [DuelSmoke](../Assets/Arcade/Validation/DuelSmoke.cs) joue un contre-la-montre à égalité et deux survies avec inversion du gagnant. Il vérifie la pause, la reprise, le résultat, la revanche et le retour. Les deux journaux doivent afficher `REFLEX PASS 3`. Vérifier l’IPv4 réellement utilisée sur la ligne `DUEL discovery`. Ces contrôles s’effectuent sans écrire de statistiques.
 
 ### Validation de la V4.1
 
@@ -46,11 +48,11 @@ Avec un lecteur Mac de développement V4.2, démarrer une instance avec `-reflex
 
 [BonjourRooms](../Assets/Arcade/Multiplayer/BonjourRooms.cs) utilise DNS-SD sur macOS et iOS. L’hôte publie le service `_arcade4._udp` dans le domaine local avec le port et un champ TXT `ip`. L’invité parcourt et résout les annonces. Unity interroge sans attente les descripteurs sur le thread principal. L’annonce s’arrête quand la salle est complète. L’interface privilégie en0. La connexion manuelle accepte les IPv4 privées, les adresses de liaison locale et la boucle locale pour les essais sur un Mac. La saisie manuelle reste limitée à IPv4. Le chemin de proximité Apple utilise IPv6. Aucun mécanisme de traversée NAT, de chiffrement applicatif ou de contrôle d’identité n’est ajouté. Utiliser un réseau de confiance. Les pseudos et l’adresse d’hébergement sont visibles sur le LAN.
 
-La salle de révision 2 est la scène 3D préconstruite, identique sur les deux appareils. Le propriétaire, les présences et la machine sélectionnée viennent du réseau. Les mouvements de caméra restent indépendants. Une future personnalisation pourra ajouter un état initial versionné après `Welcome`, puis des changements fiables émis par l’hôte. La V4 ne transmet aucun modèle 3D.
+La salle de révision 3 est la scène 3D préconstruite, identique sur les deux appareils. Le propriétaire, les présences et la machine sélectionnée viennent du réseau. Les mouvements de caméra restent indépendants. Une future personnalisation pourra ajouter un état initial versionné après `Welcome`, puis des changements fiables émis par l’hôte. La V4 ne transmet aucun modèle 3D.
 
 ## Protocole
 
-[LanSession](../Assets/Arcade/Multiplayer/LanSession.cs) filtre par rôle, phase et numéro de manche. Le client présente `6|pseudo` en UTF-8 à l’approbation. L’hôte refuse la mauvaise version ou une salle pleine. Les messages NGO sans nom transportent une structure fixe par copie mémoire, avec le pseudo UTF-8 ajouté à `Welcome`. Les deux versions doivent partager la disposition de `Packet` et les valeurs des énumérations. Incrémenter le protocole à chaque rupture de compatibilité.
+[LanSession](../Assets/Arcade/Multiplayer/LanSession.cs) filtre par rôle, phase et numéro de manche. Le client présente `7|pseudo` en UTF-8 à l’approbation. L’hôte refuse la mauvaise version ou une salle pleine. Les messages NGO sans nom transportent une structure fixe par copie mémoire, avec le pseudo UTF-8 ajouté à `Welcome`. Les deux versions doivent partager la disposition de `Packet` et les valeurs des énumérations. Incrémenter le protocole à chaque rupture de compatibilité.
 
 | Messages | Livraison et comportement |
 | --- | --- |

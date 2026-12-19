@@ -1,4 +1,8 @@
-# Arcade · V4.2
+# Arcade · V5.3
+
+**[Sausage Slide](Documentation/SausageSlide.md)** est le cinquième jeu. Piloter la luge de [Moka](Documentation/Moka.md), la mascotte d’Arcade, sur une montagne générée à chaque descente. Ce jeu solo reste accessible sans réseau.
+
+[La borne](Documentation/Previews/SausageSlide.png) · [Menu](Documentation/Previews/Slide/Menu.png) · [Moka](Documentation/Previews/Moka/Smile.png) · [Biscuits](Documentation/Previews/Slide/Biscuits.png) · [Saut](Documentation/Previews/Slide/Jump.png) · [Essais V5.3](Documentation/SausageSlide-Tests-V5.3.md)
 
 Jeu mobile 3D en portrait. L’Air Hockey, le Basketball, le Flipper **Neon Galaxy** et **Neon Reflex** se jouent en solo ou en duel sur deux appareils reliés au même réseau local. L’Air Hockey et le Basketball proposent aussi un mode à deux sur le même appareil.
 
@@ -24,7 +28,7 @@ La salle est la première scène du build. La scène d’exemple d’origine res
 
 ## Jouer sur deux appareils
 
-Installer la **V4.2 sur les deux appareils**. Le protocole 6 prend en charge les quatre machines. Les versions antérieures ne sont pas compatibles.
+Installer la **V5.3 sur les deux appareils**. Le protocole 7 partage la salle à cinq bornes. Les quatre duels existants restent disponibles. Quitter la salle partagée pour lancer Sausage Slide. Les versions qui utilisent un protocole antérieur ne sont pas compatibles.
 
 1. Dans la salle, ouvrir **Multijoueur**, choisir son pseudo puis **Héberger une salle**. Autoriser le réseau local.
 2. Sur l’autre appareil, ouvrir **Multijoueur > Rejoindre une salle**. Entre iPhone et iPad, choisir la ligne **Proximité Apple** en laissant Wi-Fi et Bluetooth activés. La ligne IPv4 et la saisie manuelle restent disponibles quand le Wi-Fi autorise les échanges directs.
@@ -34,7 +38,7 @@ Installer la **V4.2 sur les deux appareils**. Le protocole 6 prend en charge les
 
 **Diagnostic réseau** permet de copier le journal local. Dans **Rejoindre une salle**, saisir l’IPv4 de l’hôte puis ouvrir le diagnostic et toucher **Tester UDP**. Ce test indépendant vérifie le chemin IPv4 vers l’hôte en attente. Voir le [bilan sur appareils physiques](Documentation/Multiplayer-V4.0.1.md).
 
-[Menu Multijoueur](Documentation/Previews/Multiplayer.png) · [Guide V4.2, tests sur Mac et vérifications sur deux iPhone](Documentation/Multiplayer.md)
+[Menu Multijoueur](Documentation/Previews/Multiplayer.png) · [Guide réseau V5.0, tests sur Mac et vérifications sur deux iPhone](Documentation/Multiplayer.md)
 
 ## Jouer à l’Air Hockey sur un seul appareil
 
@@ -63,6 +67,16 @@ Dans la salle, toucher **Flipper** puis **Règles** ou **Jouer**. Maintenir à d
 
 Choisir **Contre-la-montre** pour marquer en 30 secondes ou **Survie** pour tenir avec trois vies. Toucher la mire cyan (+100) et l’étoile dorée (+300) avant leur extinction. Éviter la croix rose. Le multiplicateur augmente tous les trois succès jusqu’à ×5. Une erreur ou une cible manquée casse la série. En Survie, elle coûte aussi une vie.
 
+## Jouer à Sausage Slide
+
+Toucher la nouvelle borne entre le Flipper et le panier de basket, puis **Jouer** et **Dévaler la piste**. Déplacer le doigt à gauche ou à droite pour doser la direction. Relâcher pour stabiliser la luge. Un geste suffit pour engager un virage, sans aucun changement de voie imposé. Sur ordinateur, glisser avec la souris ou utiliser les touches fléchées.
+
+Démarrer à 65 km/h et prendre le premier virage avant la congère. Viser **chaque tremplin** pour franchir le [ravin](Documentation/Previews/Slide/Jump.png). Quand l’écharpe accroche le [télésiège](Documentation/Previews/Slide/Chairlift.png), viser l’anneau vert à gauche, [au centre](Documentation/Previews/Slide/CenterLane.png) ou à droite. Sur la piste, **glisser vers le bas** pour passer sous une [branche](Documentation/Previews/Slide/Branch.png). Au clavier, utiliser la flèche bas.
+
+La mire rouge annonce une [boule de neige](Documentation/Previews/Slide/Snowball.png). Sur la piste, s’écarter ou se baisser. Sur le câble, choisir la voie libre entre les sapins et le tir. Sur un bord enneigé, relâcher la direction pendant le tête-à-queue et revenir vers le centre. Un bord jaune et noir signale un ravin.
+
+Les biscuits invitent à faire des détours. Chaque os rapporte 100 points, une rangée complète de trois ou quatre ajoute 200 points. L’os turquoise augmente la vitesse pendant quatre secondes. Le violet double les points pendant six secondes. La pause permet de reprendre, de recommencer ou de retourner à la salle. Les [réglages et les règles de score](Documentation/SausageSlide.md) donnent le détail des bonus.
+
 ## Explorer
 
 | Action | Téléphone | Éditeur |
@@ -83,7 +97,7 @@ Conserver les modifications durables dans les sources du générateur ou dans de
 
 ## Reconstruire l’Air Hockey
 
-La commande **Tools > Arcade > Generate Air Hockey** reconstruit uniquement la scène et les modèles jouables, active la fiche et inscrit la scène dans le build. Elle conserve le fichier de réglages `Assets/Arcade/MiniGames/AirHockey/Settings.asset`. Si les deux dossiers générés sont absents, générer la salle avant la table. Le projet livré contient déjà les cinq scènes Arcade.
+La commande **Tools > Arcade > Generate Air Hockey** reconstruit uniquement la scène et les modèles jouables, active la fiche et inscrit la scène dans le build. Elle conserve le fichier de réglages `Assets/Arcade/MiniGames/AirHockey/Settings.asset`. Si les deux dossiers générés sont absents, générer la salle avant la table. Le projet livré contient déjà les six scènes Arcade.
 
 ## Reconstruire le Basketball
 
@@ -96,6 +110,10 @@ Hors du mode Play, utiliser **Tools > Arcade > Generate Basketball** pour recons
 ## Reconstruire Neon Reflex
 
 **Tools > Arcade > Generate Neon Reflex** actualise la borne dans la salle, la scène de jeu et la liste de build. Les [réglages](Assets/Arcade/MiniGames/NeonReflex/Settings.asset) sont conservés. Le [guide V4.2](Documentation/NeonReflex.md) présente les règles, les sauvegardes et les contrôles sur appareil.
+
+## Reconstruire Sausage Slide
+
+**Tools > Arcade > Generate Sausage Slide** reconstruit uniquement la borne et sa scène de jeu. Le prefab partagé de Moka et les [réglages de glisse](Assets/Arcade/MiniGames/SausageSlide/Settings.asset) existants sont conservés. Pour reconstruire le modèle lui-même, voir le [guide de la mascotte](Documentation/Moka.md).
 
 ## Vérifier
 
@@ -129,7 +147,7 @@ Sans `-replaceArcade`, la commande s’arrête si le dossier de sortie existe d�
 
 1. Ajouter **iOS Build Support** à cette version de Unity et installer Xcode avec le SDK iOS.
 2. Dans **File > Build Profiles**, créer ou sélectionner un profil iOS, basculer dessus et vérifier que `ArcadeRoom` est cochée en première position. Garder Portrait, Metal et le niveau de qualité Mobile.
-3. Vérifier que la liste inclut aussi `AirHockey`, `Basketball`, `Pinball` et `NeonReflex`. Le projet Unity conserve `com.guillaumeminault.arcade`, la signature automatique de la V1 et iOS 16.0 minimum. Pour chaque export, utiliser un nouveau dossier sous `Builds`. L’export local de la V4.2 se trouve dans `Builds/iOS-V4.2/Unity-iPhone.xcodeproj`. Conserver les exports précédents.
+3. Vérifier que la liste inclut aussi `AirHockey`, `Basketball`, `Pinball`, `NeonReflex` et `SausageSlide`. Le projet Unity conserve `com.guillaumeminault.arcade`, la signature automatique de la V1 et iOS 16.0 minimum. Pour chaque export, utiliser un nouveau dossier sous `Builds`. L’export local de la V5.3 se trouve dans `Builds/iOS-V5.3/Unity-iPhone.xcodeproj`. Conserver les exports précédents.
 4. Dans Xcode, sélectionner l’équipe de signature, choisir l’iPhone et lancer le projet. Le fichier `Assets/Plugins/iOS/ArcadeHaptics.mm` utilise UIKit.
 5. Contrôler les marges autour de l’encoche et de l’indicateur d’accueil, les gestes rapides, les retours haptiques, la reprise après interruption et la restauration des volumes. Mesurer les temps CPU et GPU sur l’appareil avec le Profiler. L’objectif de 60 images/s correspond à environ 16,7 ms par image.
 

@@ -57,15 +57,16 @@ namespace Arcade.UI
             strip.gameObject.SetActive(shared && !LanModal);
             if (playCaption && selectedId != null)
             {
-                string caption = shared ? (lan.Host ? LanText.Invite : LanText.Guest) : Copy.Play;
-                bool canInvite = !shared || lan.State == LinkState.Room && lan.Host && !lan.Session.PeerAway;
+                bool solo = selectedId == "SausageSlide" && shared;
+                string caption = solo ? Copy.Solo : shared ? (lan.Host ? LanText.Invite : LanText.Guest) : Copy.Play;
+                bool canInvite = !shared || !solo && lan.State == LinkState.Room && lan.Host && !lan.Session.PeerAway;
                 playCaption.text = alternatePlay.text = caption;
                 play.GetComponent<Button>().interactable = canInvite;
                 alternatePlay.GetComponentInParent<Button>(true).interactable = canInvite;
-                description.text = !shared ? machineInfo : !lan.Host ? LanText.Wait :
+                description.text = solo ? LanText.SlideOffline : !shared ? machineInfo : !lan.Host ? LanText.Wait :
                     lan.Peer == null ? LanText.Waiting : lan.Session.PeerAway ? LanText.Busy :
                     selectedId == "Pinball" ? LanText.ThreeBalls : selectedId is "Basketball" or "NeonReflex" ? LanText.ChooseMode : LanText.Network;
-                if (actions.gameObject.activeSelf) status.text = shared ? LanText.Together : machineRecord;
+                if (actions.gameObject.activeSelf) status.text = shared && !solo ? LanText.Together : machineRecord;
             }
             if (!shared) return;
             string owner = lan.Host ? lan.Name : lan.Peer;

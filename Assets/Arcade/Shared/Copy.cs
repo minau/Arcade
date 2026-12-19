@@ -30,6 +30,25 @@ namespace Arcade.Shared
         public const string WinRate = "Taux de victoire", Goals = "Buts marqués / encaissés";
         public const string WinByMode = "Victoires par difficulté", Series = "Meilleure série", Fastest = "Victoire la plus rapide";
         public const string LocalGames = "Parties à deux", LocalGoals = "Buts J1 / J2";
+        public const string Slide = "Sausage Slide", SlideTitle = "SAUSAGE SLIDE";
+        public const string SlideInfo = "Pilotez la luge de Moka et dévalez la montagne.";
+        public const string SlideRules = "Glissez pour tourner. Glissez vers le bas sous les branches. Esquivez les boules de neige.\n\n" +
+            "Visez les tremplins et évitez les bords rayés. Sur le câble, passez dans les anneaux verts à gauche, au centre ou à droite.\n\n" +
+            "Os +{0} pts. Rangée +{1}. Turquoise pour le turbo, violet pour doubler les points.";
+        public const string CliffLeft = "Ravin à gauche", CliffRight = "Ravin à droite";
+        public const string SwingCenter = "Passez au centre", ShotAlert = "Boule de neige !", Wobble = "Perte d’équilibre !";
+        public const string DuckNow = "Glissez vers le bas !", AimRamp = "Visez le tremplin !", HookRamp = "Tremplin  ·  Télésiège";
+        public const string SwingLeft = "Esquivez à gauche", SwingRight = "Esquivez à droite";
+        public const string TurboTime = "Turbo  {0} s", DoubleTime = "Score ×2  {0} s";
+        public const string SlideBiscuits = "Biscuits", SlideRows = "Rangées complètes", SlideFeast = "Série complète !";
+        public const string SlideGuide = "Glissez à gauche ou à droite", SlideRelease = "Relâchez pour redresser la luge";
+        public const string SlideGo = "En piste !", SlidePlay = "Dévaler la piste", SlideRecords = "{0:N0} m   ·   {1:N0} pts";
+        public const string SlideDistance = "Distance", SlideFar = "Meilleure distance", SlideTotal = "Distance totale";
+        public const string SlideJumps = "Sauts réussis", SlideChain = "Meilleur combo", SlideHigh = "Meilleur score";
+        public const string SlidePoints = "{0:N0} pts", Meters = "{0:N0} m", SlideSpeed = "{0} km/h";
+        public const string SlideRetry = "Repartir", SlideMenu = "Menu", SlideBonus = "{0}   +{1:N0}", SlideIce = "Verglas";
+        public static readonly string[] SlideAction = { "Décollage", "Réception parfaite", "En vol", "Dérapage", "De justesse", "Ça glisse !", "Plouf !" };
+        public static readonly string[] SlideFinish = { "", "Un sapin sur la piste !", "Rocher en vue !", "Un tronc en travers !", "La barrière !", "Hors piste !", "Dans le ravin !", "Branche trop basse !", "Un sapin sur le câble !", "Boule de neige !", "Au bord du précipice !" };
         public const string Reflex = "Neon Reflex", Survival = "Survie", ReflexTitle = "NEON REFLEX";
         public const string ReflexInfo = "Touchez les cibles cyan et dorées. Évitez les pièges roses.";
         public const string ReflexLife = "{0} vies", ReflexOver = "Fin de partie", ReflexHits = "Cibles touchées";

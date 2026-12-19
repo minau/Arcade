@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b150bdd2506904027b3891671455a22c, type: 3}
+  m_Name: Settings
+  m_EditorClassIdentifier: Arcade.SausageSlide::Arcade.SausageSlide.SlideConfiguration
+  tuning:
+    initialSpeed: 11
+    cruiseSpeed: 25
+    maxSpeed: 32
+    acceleration: 4.7
+    steering: 11.6
+    response: 7.6
+    iceGrip: 0.36
+    airGrip: 0.21
+    curveForce: 0.2
+    deadZone: 0.026
+    fullSteer: 0.215
+    easyWidth: 8.6
+    expertWidth: 4.9
+    expertDistance: 3000
+    minReaction: 1.13
+    easyGap: 47
+    hardGap: 35
+    safeRadius: 1.48
+    jumpSpeed: 12.5
+    gravity: 18.5
+    landingGripTime: 0.32
+    edgeMargin: 1.15
+    graze: 0.43
+    near: 0.98
+    comboWindow: 4.4
+    driftTime: 0.38
+    pointsPerMeter: 10
+    jump: 100
+    airPerSecond: 160
+    landing: 160
+    nearBonus: 180
+    drift: 90
+    maxMultiplier: 5
+    openingBoost: 7
+    firstTurn: 2.35
+    biscuitPoints: 100
+    fullRowBonus: 200
+    pickupRadius: 0.66
+    rowChance: 0.54
+    powerChance: 0.18
+    duckTime: 0.88
+    swipeThreshold: 0.075
+    boostTime: 4
+    boostFactor: 1.2
+    doubleTime: 6
+    spinTime: 0.57
+    spinRecovery: 1.15
+    shotWarning: 1.36
+  fixedSeed: 0
+  followDistance: 6.05
+  cameraHeight: 3.55
+  fieldOfView: 64
