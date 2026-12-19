@@ -85,7 +85,7 @@ namespace Arcade.Tests
             Assert.AreEqual(0, game.Stats.solo.games);
             yield return Press(Copy.Leave);
             yield return WaitForScene("ArcadeRoom");
-            Assert.AreEqual(3, Object.FindObjectsByType<ArcadeMachine>().Length);
+            Assert.AreEqual(4, Object.FindObjectsByType<ArcadeMachine>().Length);
             Assert.IsEmpty(Object.FindObjectsByType<BasketballBall>(FindObjectsInactive.Include));
         }
 

@@ -64,7 +64,7 @@ namespace Arcade.UI
                 alternatePlay.GetComponentInParent<Button>(true).interactable = canInvite;
                 description.text = !shared ? machineInfo : !lan.Host ? LanText.Wait :
                     lan.Peer == null ? LanText.Waiting : lan.Session.PeerAway ? LanText.Busy :
-                    selectedId == "Pinball" ? LanText.ThreeBalls : selectedId == "Basketball" ? LanText.ChooseMode : LanText.Network;
+                    selectedId == "Pinball" ? LanText.ThreeBalls : selectedId is "Basketball" or "NeonReflex" ? LanText.ChooseMode : LanText.Network;
                 if (actions.gameObject.activeSelf) status.text = shared ? LanText.Together : machineRecord;
             }
             if (!shared) return;
@@ -81,17 +81,17 @@ namespace Arcade.UI
         public void InviteMachine()
         {
             if (!lan.Host || lan.State != LinkState.Room || lan.Session.PeerAway) return;
-            if (selectedId == "Basketball") Challenges();
+            if (selectedId is "Basketball" or "NeonReflex") Challenges(selectedId == "NeonReflex");
             else if (selectedId == "Pinball") lan.Session.Invite(Duel.Pinball);
             else if (selectedId == "AirHockey") lan.Session.Invite(Duel.Hockey);
         }
 
-        void Challenges()
+        void Challenges(bool reflex = false)
         {
-            Card(Dialog.Challenge, Copy.Hoops, 382);
+            Card(Dialog.Challenge, reflex ? Copy.Reflex : Copy.Hoops, 382);
             Label(window, LanText.Together, 0, 89, 332, 36, 18, Cyan);
-            Choice(Copy.TimeTrial, 24, () => lan.Session?.Invite(Duel.TimeTrial), true);
-            Choice(Copy.Endless, -42, () => lan.Session?.Invite(Duel.Endless));
+            Choice(Copy.TimeTrial, 24, () => lan.Session?.Invite(reflex ? Duel.ReflexTime : Duel.TimeTrial), true);
+            Choice(reflex ? Copy.Survival : Copy.Endless, -42, () => lan.Session?.Invite(reflex ? Duel.ReflexSurvival : Duel.Endless));
             Choice(Copy.Cancel, -122, HideLan);
         }
 
@@ -104,7 +104,8 @@ namespace Arcade.UI
                 CloseRules();
                 ShowSettings(false);
                 var contest = lan.Session.Contest;
-                string title = contest == Duel.Hockey ? Copy.Hockey : contest == Duel.Pinball ? Copy.Pinball : Copy.Hoops;
+                string title = contest == Duel.Hockey ? Copy.Hockey : contest == Duel.Pinball ? Copy.Pinball :
+                    contest is Duel.ReflexTime or Duel.ReflexSurvival ? Copy.Reflex : Copy.Hoops;
                 Card(Dialog.Invite, title, 370);
                 Label(window, DuelPanel.Title(contest), 0, 87, 332, 36, 19, Cyan);
                 Label(window, lan.Host ? LanText.Pending + lan.Peer : lan.Peer + LanText.Offer, 0, 29, 326, 68, 19, White);

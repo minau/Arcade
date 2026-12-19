@@ -1,0 +1,4 @@
+{
+    "name": "Arcade.NeonReflex",
+    "references": ["Arcade.Core", "Arcade.Runtime", "Unity.InputSystem", "UnityEngine.UI"]
+}

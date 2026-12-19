@@ -1,6 +1,6 @@
 {
     "name": "Arcade.Editor",
-    "references": ["Arcade.Core", "Arcade.Runtime", "Arcade.AirHockey", "Arcade.Basketball", "Arcade.Pinball", "Unity.InputSystem", "UnityEngine.UI",
+    "references": ["Arcade.Core", "Arcade.Runtime", "Arcade.AirHockey", "Arcade.Basketball", "Arcade.Pinball", "Arcade.NeonReflex", "Unity.InputSystem", "UnityEngine.UI",
         "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"],
     "includePlatforms": ["Editor"]
 }

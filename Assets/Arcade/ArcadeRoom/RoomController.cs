@@ -19,7 +19,7 @@ namespace Arcade.Room
 
         static int Slot(ArcadeMachine machine) => machine.definition.id switch
         {
-            "AirHockey" => 1, "Basketball" => 2, "Pinball" => 3, _ => 0
+            "AirHockey" => 1, "Basketball" => 2, "Pinball" => 3, "NeonReflex" => 4, _ => 0
         };
 
         void SyncSelection(Op op)

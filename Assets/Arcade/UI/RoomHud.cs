@@ -152,7 +152,11 @@ namespace Arcade.UI
                 guideTitle.text = def.title + " · " + Copy.Rules;
                 status.gameObject.SetActive(true);
                 int best = LocalData.Load<MachineRecord>(def.recordKey).bestScore;
-                status.text = machineRecord = string.Format(Copy.RecordPoints, Mathf.Max(0, best).ToString("N0"));
+                string points = Mathf.Max(0, best).ToString("N0");
+                status.text = machineRecord = def.id == "NeonReflex"
+                    ? string.Format(Copy.ReflexRecords, points, Copy.ReflexTime(
+                        LocalData.Load<Core.ReflexStats>(Core.ReflexStats.Key(Core.ReflexMode.Survival)).bestTicks))
+                    : string.Format(Copy.RecordPoints, points);
             }
             RefreshLan();
             accent.color = status.color = def.accent;

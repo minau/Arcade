@@ -1,4 +1,4 @@
-# Multijoueur local · Arcade V4.1
+# Multijoueur local · Arcade V4.2
 
 Le [bilan du correctif V4.0.1](Multiplayer-V4.0.1.md) décrit les mesures sur iPhone et iPad, le chemin de proximité et le diagnostic intégré.
 
@@ -9,21 +9,27 @@ Les deux appareils ouvrent la même version sur le même Wi-Fi. Le jeu fonctionn
 1. Dans la [salle](Previews/Portrait.png), ouvrir [Multijoueur](Previews/Multiplayer.png). Le [menu Air Hockey](Previews/AirHockey/Menu.png) propose aussi un raccourci vers cette fenêtre. Saisir un pseudo de 12 caractères maximum, mémorisé sous `arcade.lan.nickname`.
 2. Choisir **Héberger une salle**. L’autre joueur choisit **Rejoindre une salle** et touche le nom de l’hôte. Autoriser le réseau local sur les deux appareils. Entre appareils Apple, privilégier **Proximité Apple**. Si la liste reste vide et si le réseau autorise les échanges entre clients, saisir l’IPv4 et le port affichés chez l’hôte.
 3. Vérifier les pseudos dans l’ordre hôte puis invité, le statut **Connectés** et le compteur **2/2**. La sélection de l’hôte éclaire la machine chez l’invité tant que celui-ci n’a pas sa propre fiche ouverte.
-4. L’hôte sélectionne la machine et touche **Inviter**. Au Basketball, il choisit le [défi](Previews/NetworkModes.png). L’invité accepte ou refuse. L’Air Hockey conserve la vue inversée avec le maillet du joueur en bas.
-5. Pour le Basketball et le Flipper, chacun joue sur son terrain et voit les deux scores en direct. La pause s’applique aux deux appareils. Chaque joueur peut reprendre ou demander le retour commun à la salle.
+4. L’hôte sélectionne la machine et touche **Inviter**. Au Basketball, il choisit le [défi](Previews/NetworkModes.png). Sur Neon Reflex, il choisit Contre-la-montre ou Survie. L’invité accepte ou refuse. L’Air Hockey conserve la vue inversée avec le maillet du joueur en bas.
+5. Pour le Basketball, le Flipper et Neon Reflex, chacun joue sur son terrain et voit les deux scores en direct. La pause s’applique aux deux appareils. Chaque joueur peut reprendre ou demander le retour commun à la salle.
 6. Les deux joueurs doivent toucher **Rejouer** pour relancer le même défi. Pour changer de machine, choisir **Retour à la salle**. **Quitter** dans la salle coupe la connexion. Les modes hors connexion restent accessibles en dehors de la salle partagée.
 
-## Duels de score V4.1
+## Duels de score V4.2
 
 | Défi | Règles |
 | --- | --- |
 | [Basketball · Contre-la-montre](Previews/Basketball/Duel.png) | 60 secondes chacun. Le panier mobile, les séries, les bonus et les tirs déjà partis suivent les règles solo. |
 | Basketball · Série infinie | Chacun continue jusqu’au premier échec. La plus longue série gagne. |
 | [Flipper · Neon Galaxy](Previews/Pinball/Duel.png) | Trois billes chacun avec la protection au lancement, les missions, les combos et les multiplicateurs habituels. Le plus grand score gagne. |
+| [Neon Reflex · Contre-la-montre](NeonReflex.md) | Même séquence pendant 30 secondes. Le score le plus élevé gagne. |
+| Neon Reflex · Survie | Trois vies chacun. Le dernier en jeu gagne. À durée identique au pas près, le score départage les joueurs. |
 
-Le premier joueur à terminer voit le score évoluer en attendant son adversaire. Une égalité est possible. Le [résultat du Basketball](Previews/Basketball/DuelResults.png) et le [résultat du Flipper](Previews/Pinball/DuelResults.png) incluent les victoires, nuls, défaites et le meilleur score personnel du défi. Le bilan Wi-Fi est enregistré uniquement à la fin confirmée, une fois par appareil. Les clés locales sont `arcade.lan.stats.TimeTrial`, `arcade.lan.stats.Endless` et `arcade.lan.stats.Pinball`. Les parties interrompues ne comptent pas. Les sauvegardes solo et sur écran partagé sont indépendantes.
+Le premier joueur à terminer voit le score évoluer en attendant son adversaire. Une égalité est possible. Le [résultat du Basketball](Previews/Basketball/DuelResults.png) et le [résultat du Flipper](Previews/Pinball/DuelResults.png) incluent les victoires, nuls, défaites et le meilleur score personnel du défi. Le bilan Wi-Fi est enregistré uniquement à la fin confirmée, une fois par appareil. Les clés locales sont `arcade.lan.stats.TimeTrial`, `arcade.lan.stats.Endless`, `arcade.lan.stats.Pinball`, `arcade.lan.stats.ReflexTime` et `arcade.lan.stats.ReflexSurvival`. Les parties interrompues ne comptent pas. Les sauvegardes solo et sur écran partagé sont indépendantes.
 
-[ScoreDuel](../Assets/Arcade/Multiplayer/ScoreDuel.cs) transmet les événements de l’invité à l’hôte dans l’ordre avec le numéro de manche et le nombre de pas de simulation écoulés. Les contrôles et la physique restent locaux. L’hôte reproduit les règles de score à 120 Hz pour le Basketball et 180 Hz pour le Flipper. Il vérifie la séquence, l’état, les tirs et les fins de partie. Il ne recalcule pas les collisions physiques de l’autre appareil. Les contacts et les résultats des tirs supposent donc un partenaire de confiance.
+[ScoreDuel](../Assets/Arcade/Multiplayer/ScoreDuel.cs) transmet les événements de l’invité à l’hôte dans l’ordre avec le numéro de manche et le nombre de pas de simulation écoulés. Les contrôles et la physique restent locaux. L’hôte reproduit les règles de score à 120 Hz pour le Basketball et Neon Reflex et 180 Hz pour le Flipper. Il vérifie la séquence, l’état, les tirs et les fins de partie. Il ne recalcule pas les collisions physiques de l’autre appareil. Les contacts et les résultats des tirs supposent donc un partenaire de confiance.
+
+### Vérifier Neon Reflex
+
+Avec un lecteur Mac de développement V4.2, démarrer une instance avec `-reflexHost` et une autre avec `-reflexGuest`. Le parcours [DuelSmoke](../Assets/Arcade/Validation/DuelSmoke.cs) joue un contre-la-montre à égalité et deux survies avec inversion du gagnant. Il vérifie la pause, la reprise, le résultat, la revanche et le retour. Les deux journaux doivent afficher `REFLEX PASS 3`. Vérifier l’IPv4 réellement utilisée sur la ligne `DUEL discovery`. Ces contrôles s’effectuent sans écrire de statistiques.
 
 ### Validation de la V4.1
 
@@ -40,19 +46,19 @@ Le premier joueur à terminer voit le score évoluer en attendant son adversaire
 
 [BonjourRooms](../Assets/Arcade/Multiplayer/BonjourRooms.cs) utilise DNS-SD sur macOS et iOS. L’hôte publie le service `_arcade4._udp` dans le domaine local avec le port et un champ TXT `ip`. L’invité parcourt et résout les annonces. Unity interroge sans attente les descripteurs sur le thread principal. L’annonce s’arrête quand la salle est complète. L’interface privilégie en0. La connexion manuelle accepte les IPv4 privées, les adresses de liaison locale et la boucle locale pour les essais sur un Mac. La saisie manuelle reste limitée à IPv4. Le chemin de proximité Apple utilise IPv6. Aucun mécanisme de traversée NAT, de chiffrement applicatif ou de contrôle d’identité n’est ajouté. Utiliser un réseau de confiance. Les pseudos et l’adresse d’hébergement sont visibles sur le LAN.
 
-La salle de révision 1 est la scène 3D préconstruite, identique sur les deux appareils. Le propriétaire, les présences et la machine sélectionnée viennent du réseau. Les mouvements de caméra restent indépendants. Une future personnalisation pourra ajouter un état initial versionné après `Welcome`, puis des changements fiables émis par l’hôte. La V4 ne transmet aucun modèle 3D.
+La salle de révision 2 est la scène 3D préconstruite, identique sur les deux appareils. Le propriétaire, les présences et la machine sélectionnée viennent du réseau. Les mouvements de caméra restent indépendants. Une future personnalisation pourra ajouter un état initial versionné après `Welcome`, puis des changements fiables émis par l’hôte. La V4 ne transmet aucun modèle 3D.
 
 ## Protocole
 
-[LanSession](../Assets/Arcade/Multiplayer/LanSession.cs) filtre par rôle, phase et numéro de manche. Le client présente `5|pseudo` en UTF-8 à l’approbation. L’hôte refuse la mauvaise version ou une salle pleine. Les messages NGO sans nom transportent une structure fixe par copie mémoire, avec le pseudo UTF-8 ajouté à `Welcome`. Les deux versions doivent partager la disposition de `Packet` et les valeurs des énumérations. Incrémenter le protocole à chaque rupture de compatibilité.
+[LanSession](../Assets/Arcade/Multiplayer/LanSession.cs) filtre par rôle, phase et numéro de manche. Le client présente `6|pseudo` en UTF-8 à l’approbation. L’hôte refuse la mauvaise version ou une salle pleine. Les messages NGO sans nom transportent une structure fixe par copie mémoire, avec le pseudo UTF-8 ajouté à `Welcome`. Les deux versions doivent partager la disposition de `Packet` et les valeurs des énumérations. Incrémenter le protocole à chaque rupture de compatibilité.
 
 | Messages | Livraison et comportement |
 | --- | --- |
 | Welcome, Focus, Away, Present | Fiable ordonnée. Version du protocole, révision de salle, propriétaire, sélection et disponibilité. |
 | Invite, Accept, Decline, Cancel | Fiable ordonnée. L’hôte numérote les invitations et annule après 30 s. |
-| Load, Ready, Start | Fiable ordonnée. Les deux scènes confirment leur initialisation. Retour après 25 s de chargement incomplet. Départ sur l’horloge serveur à au moins 450 ms ou deux RTT, puis compte à rebours de 3 s. |
-| PlayEvent | Fiable ordonné de l’invité vers l’hôte. Lancement, résolution de tir, contact, perte de bille, horloge ou fin individuelle. |
-| Progress | Fiable ordonné de l’hôte vers l’invité. Scores confirmés, nombre de billes et état du joueur hôte. |
+| Load, Ready, Start | Fiable ordonnée. Les deux scènes confirment leur initialisation. Retour après 25 s de chargement incomplet. Départ sur l’horloge serveur à au moins 450 ms ou deux RTT, puis décompte du jeu. Neon Reflex reçoit la graine dans `Load.b` et décompte 2 s. |
+| PlayEvent | Fiable ordonné de l’invité vers l’hôte. Lancement, résolution de tir, contact, perte de bille, appui sur une case, horloge ou fin individuelle. |
+| Progress | Fiable ordonné de l’hôte vers l’invité. Scores confirmés, nombre de billes ou de vies et état du joueur hôte. En Survie, `seq` porte le temps de l’hôte en pas de 1/120 s, également dans `Result`. |
 | Input | Non fiable. L’invité envoie la cible, la vitesse, le numéro de séquence, la phase et le score de référence. |
 | Snapshot, Impact | Non fiable. L’hôte indique séquence, dernière commande traitée, positions, vitesse du palet, phase, score, service et temps. Les impacts sont des effets audiovisuels. |
 | Change, Pause, Resume, Result | Fiable ordonnée. L’hôte confirme les changements de phase, chaque but et le résultat. Les positions périodiques ne changent pas le score. |

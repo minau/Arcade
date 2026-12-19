@@ -30,6 +30,16 @@ namespace Arcade.Shared
         public const string WinRate = "Taux de victoire", Goals = "Buts marqués / encaissés";
         public const string WinByMode = "Victoires par difficulté", Series = "Meilleure série", Fastest = "Victoire la plus rapide";
         public const string LocalGames = "Parties à deux", LocalGoals = "Buts J1 / J2";
+        public const string Reflex = "Neon Reflex", Survival = "Survie", ReflexTitle = "NEON REFLEX";
+        public const string ReflexInfo = "Touchez les cibles cyan et dorées. Évitez les pièges roses.";
+        public const string ReflexLife = "{0} vies", ReflexOver = "Fin de partie", ReflexHits = "Cibles touchées";
+        public const string ReflexGuide = "Touchez la mire cyan (+{0}) ou l’étoile dorée (+{1}) avant leur extinction. Évitez les croix roses.\n\n" +
+            "Le bonus monte tous les {2} succès, jusqu’à ×{3}. Une erreur ou une cible manquée casse la série.\n\n" +
+            "Contre-la-montre · Visez le meilleur score en {4} secondes.\n\n" +
+            "Survie · {5} vies. Une cible manquée, un piège ou une touche éteinte coûte une vie. En duel, la durée prime sur le score.";
+        public const string LastLife = "1 vie", ReflexRecords = "Records   {0} pts    ·    {1}";
+        public const string Avoid = "À éviter", ReflexSeconds = "{0} s", Gain = "+{0}";
+        public static string ReflexTime(int ticks) => (ticks / (double)Core.ReflexRules.Hz).ToString("0.000") + " s";
         public const string Hockey = "Air Hockey";
         public const string Hoops = "Basketball";
         public const string TimeTrial = "Contre-la-montre", Endless = "Série infinie", Mode = "Mode";

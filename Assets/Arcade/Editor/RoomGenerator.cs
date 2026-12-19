@@ -96,6 +96,7 @@ namespace Arcade.Editor
                 V(0, 1.95f, .48f), V(24, -23, 0), 5.5f, Basketball);
             Machine("Pinball", Copy.Pinball, Copy.PinballInfo, Pink, 880, V(-2.22f, 0, .03f), V(1.96f, 1.67f, 3.48f),
                 V(0, 1.42f, 0), V(40, -21, 0), 4.56f, Pinball);
+            CreateReflexCabinet();
             var view = SetupView();
 
             var system = new GameObject("Event System", typeof(EventSystem), typeof(InputSystemUIInputModule));
@@ -157,6 +158,16 @@ namespace Arcade.Editor
                 def.gameScene = id == "AirHockey" ? HockeyScene : BasketballScene;
             }
             if (id == "Pinball") ActivatePinball(def);
+            if (id == "NeonReflex")
+            {
+                def.available = true;
+                def.gameScene = ReflexScene;
+                var tuning = AssetDatabase.LoadAssetAtPath<NeonReflex.ReflexConfiguration>(ReflexTuning);
+                var rules = tuning ? tuning.rules : new Core.ReflexSettings();
+                def.rules = string.Format(Copy.ReflexGuide, rules.cyan, rules.gold, rules.comboStep,
+                    rules.maxMultiplier, rules.seconds, rules.lives);
+                def.recordKey = Core.ReflexStats.Key(Core.ReflexMode.Timed);
+            }
             def.title = title;
             def.description = info;
             def.accent = Sculpt.ColorOf(color);

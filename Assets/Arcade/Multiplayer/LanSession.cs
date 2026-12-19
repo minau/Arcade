@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Arcade.Multiplayer
 {
-    public enum Duel { Hockey, TimeTrial, Endless, Pinball }
+    public enum Duel { Hockey, TimeTrial, Endless, Pinball, ReflexTime, ReflexSurvival }
     public enum LinkState { Offline, Connecting, Hosting, Room, Offered, Loading, Scheduled, Playing, Finished }
     public enum Op { Welcome, Away, Present, Invite, Accept, Decline, Cancel, Load, Ready, Start,
         Input, Snapshot, Change, Pause, Resume, Result, Again, Return, Close, Impact, Focus, PlayEvent, Progress }
@@ -31,8 +31,8 @@ namespace Arcade.Multiplayer
 
     public sealed class LanSession
     {
-        public const int Version = 5;
-        public const int RoomRevision = 1; // Shared, baked V3.1 room.
+        public const int Version = 6;
+        public const int RoomRevision = 2; // Neon Reflex added to the shared room.
         public const int Frequency = 60;
 
         public static string CheckJoin(string hello, bool occupied, out string nickname)
@@ -56,7 +56,7 @@ namespace Arcade.Multiplayer
         public int Focus { get; private set; }
         public void Select(int machine)
         {
-            if (!Host || State != LinkState.Room || machine < 0 || machine > 3 || Focus == machine) return;
+            if (!Host || State != LinkState.Room || machine < 0 || machine > 4 || Focus == machine) return;
             Focus = machine;
             link.Send(new Packet { op = Op.Focus, a = machine });
         }
@@ -66,12 +66,13 @@ namespace Arcade.Multiplayer
         {
             Duel.Hockey => "AirHockey",
             Duel.Pinball => "Pinball",
+            Duel.ReflexTime or Duel.ReflexSurvival => "NeonReflex",
             _ => "Basketball"
         };
 
         public void Invite(Duel contest)
         {
-            if (!Host || State != LinkState.Room || Away || PeerAway || (uint)contest > (uint)Duel.Pinball) return;
+            if (!Host || State != LinkState.Room || Away || PeerAway || (uint)contest > (uint)Duel.ReflexSurvival) return;
             Contest = contest;
             Round++;
             State = LinkState.Offered;
@@ -80,6 +81,7 @@ namespace Arcade.Multiplayer
             Changed?.Invoke(Op.Invite);
         }
 
+        public int Seed { get; private set; }
         public int Round { get; private set; }
         public double StartsAt { get; private set; }
         public event Action<Packet> Game;
@@ -173,7 +175,11 @@ namespace Arcade.Multiplayer
             ready = peerReady = Paused = Voted = PeerVoted = false;
             State = LinkState.Loading;
             deadline = link.Clock + 25;
-            if (Host) Send(Op.Load);
+            if (Host)
+            {
+                Seed = unchecked(Environment.TickCount ^ Round * 16777619);
+                link.Send(new Packet { op = Op.Load, round = Round, stage = (int)Contest, b = Seed });
+            }
             Changed?.Invoke(Op.Load);
         }
 
@@ -208,7 +214,7 @@ namespace Arcade.Multiplayer
         void Receive(Packet p)
         {
             if (State < LinkState.Room) return;
-            if (p.op == Op.Focus && !Host && State == LinkState.Room && p.a >= 0 && p.a <= 3)
+            if (p.op == Op.Focus && !Host && State == LinkState.Room && p.a >= 0 && p.a <= 4)
             {
                 Focus = p.a;
                 Changed?.Invoke(Op.Focus);
@@ -216,7 +222,7 @@ namespace Arcade.Multiplayer
             }
             if (p.op == Op.Invite && !Host && State == LinkState.Room && p.round > Round)
             {
-                if ((uint)p.stage > (uint)Duel.Pinball) return;
+                if ((uint)p.stage > (uint)Duel.ReflexSurvival) return;
                 Contest = (Duel)p.stage;
                 Round = p.round;
                 if (Away) { Send(Op.Decline); return; }
@@ -229,6 +235,7 @@ namespace Arcade.Multiplayer
                  State == LinkState.Finished && Voted && p.round == Round + 1))
             {
                 Round = p.round;
+                Seed = p.b;
                 Load();
                 return;
             }

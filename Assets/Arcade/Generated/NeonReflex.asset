@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48eb4538111db452595eb18c424c46a7, type: 3}
+  m_Name: NeonReflex
+  m_EditorClassIdentifier: Arcade.Runtime::Arcade.Room.MachineDefinition
+  id: NeonReflex
+  title: Neon Reflex
+  description: "Touchez les cibles cyan et dor\xE9es. \xC9vitez les pi\xE8ges roses."
+  available: 1
+  gameScene: Assets/Arcade/MiniGames/NeonReflex/Generated/NeonReflex.unity
+  rules: "Touchez la mire cyan (+100) ou l\u2019\xE9toile dor\xE9e (+300) avant leur extinction. \xC9vitez les croix roses.\n\nLe bonus monte tous les 3 succ\xE8s, jusqu\u2019\xE0 \xD75. Une erreur ou une cible manqu\xE9e casse la s\xE9rie.\n\nContre-la-montre \xB7 Visez le meilleur score en 30 secondes.\n\nSurvie \xB7 3 vies. Une cible manqu\xE9e, un pi\xE8ge ou une touche \xE9teinte co\xFBte une vie. En duel, la dur\xE9e prime sur le score."
+  recordKey: arcade.reflex.Timed
+  orientation: 1
+  accent: {r: 0.27450982, g: 1, b: 0.8, a: 1}
+  chimeHz: 784

@@ -44,7 +44,7 @@ namespace Arcade.Tests
             lens = Camera.main;
             rig = lens.GetComponent<RoomCamera>();
             machines = Object.FindObjectsByType<ArcadeMachine>();
-            Assert.AreEqual(3, machines.Length);
+            Assert.AreEqual(4, machines.Length);
         }
 
         [UnityTearDown]
@@ -179,7 +179,7 @@ namespace Arcade.Tests
             yield return Press(Copy.Leave);
             yield return WaitForScene("ArcadeRoom");
             Assert.IsFalse(game);
-            Assert.AreEqual(3, Object.FindObjectsByType<ArcadeMachine>().Length);
+            Assert.AreEqual(4, Object.FindObjectsByType<ArcadeMachine>().Length);
         }
 
         [UnityTest]

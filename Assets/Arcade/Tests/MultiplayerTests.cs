@@ -54,6 +54,8 @@ namespace Arcade.Tests
         [TestCase(Duel.TimeTrial, "Basketball")]
         [TestCase(Duel.Endless, "Basketball")]
         [TestCase(Duel.Pinball, "Pinball")]
+        [TestCase(Duel.ReflexTime, "NeonReflex")]
+        [TestCase(Duel.ReflexSurvival, "NeonReflex")]
         public void InvitationLocksTheModeAcrossLoadAndRematch(Duel mode, string scene)
         {
             guest.Invite(mode);
@@ -64,6 +66,8 @@ namespace Arcade.Tests
             Assert.AreEqual(mode, host.Contest);
             guest.Act(Op.Accept);
             Assert.AreEqual(scene, guest.Scene);
+            int seed = guest.Seed;
+            Assert.AreEqual(host.Seed, seed);
             host.Act(Op.Ready);
             guest.Act(Op.Ready);
             server.Clock = client.Clock = host.StartsAt;
@@ -75,6 +79,8 @@ namespace Arcade.Tests
             Assert.AreEqual(LinkState.Loading, guest.State);
             Assert.AreEqual(mode, guest.Contest);
             Assert.AreEqual(scene, host.Scene);
+            Assert.AreEqual(host.Seed, guest.Seed);
+            Assert.AreNotEqual(seed, guest.Seed);
             host.Act(Op.Return);
             Assert.AreEqual(LinkState.Room, guest.State);
         }
@@ -82,7 +88,7 @@ namespace Arcade.Tests
         [Test]
         public void UnknownModesAndCrossGameMessagesCannotChangeTheMatch()
         {
-            Assert.AreEqual(LanText.Version, LanSession.CheckJoin("4|Sam", false, out _));
+            Assert.AreEqual(LanText.Version, LanSession.CheckJoin("5|Sam", false, out _));
             server.Send(new Packet { op = Op.Invite, round = 1, stage = 77 });
             Assert.AreEqual(LinkState.Room, guest.State);
             host.Invite(Duel.Endless);
@@ -277,6 +283,10 @@ namespace Arcade.Tests
             guest.Select(2);
             client.Send(new Packet { op = Op.Focus, a = 2 });
             Assert.AreEqual(1, host.Focus);
+            host.Select(4);
+            Assert.AreEqual(4, guest.Focus);
+            host.Select(5);
+            Assert.AreEqual(4, guest.Focus);
             Start();
             host.Act(Op.Return);
             Assert.Zero(guest.Focus);

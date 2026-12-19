@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8163d4e362f5942cdbba25d3549ce3ab, type: 3}
+  m_Name: Settings
+  m_EditorClassIdentifier: Arcade.NeonReflex::Arcade.NeonReflex.ReflexConfiguration
+  rules:
+    seconds: 30
+    lives: 3
+    countdown: 2
+    cyan: 100
+    gold: 300
+    comboStep: 3
+    maxMultiplier: 5
+    goldPercent: 13
+    trapPercent: 18
+    goldDurationPercent: 72
+    interval: 103
+    timedInterval: 33
+    survivalInterval: 19
+    lifetime: 149
+    timedLifetime: 79
+    survivalLifetime: 54
+    survivalRampSeconds: 75
+  touchRadius: 0.99
+  travel: 0.24
+  haptic: 0.19

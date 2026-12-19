@@ -14,7 +14,8 @@ namespace Arcade.UI
         public bool Active => Match?.Active == true && hub && hub.Session == session;
         public static string Title(Duel contest) => contest switch
         {
-            Duel.TimeTrial => Copy.TimeTrial,
+            Duel.ReflexSurvival => Copy.Survival,
+            Duel.TimeTrial or Duel.ReflexTime => Copy.TimeTrial,
             Duel.Endless => Copy.Endless,
             Duel.Pinball => LanText.ThreeBalls,
             _ => LanText.Network
@@ -27,7 +28,7 @@ namespace Arcade.UI
         Action cancelInput;
         Text myName, theirName, theirScore, headline, subtitle, myPoints, rivalPoints, detail, primary;
         RectTransform backdrop, firstButton;
-        int previousScore = -1, previousBalls = -1;
+        int previousScore = -1, previousBalls = -1, previousSecond = -1;
         bool otherFinished, confirm, dirty;
 
         static void Fit(Text label, int size)
@@ -139,6 +140,11 @@ namespace Arcade.UI
                 dirty = true;
             }
             bool visible = !Active;
+            if (visible && previousSecond != Match.OtherTicks / Core.ReflexRules.Hz)
+            {
+                previousSecond = Match.OtherTicks / Core.ReflexRules.Hz;
+                dirty = true;
+            }
             if (!dirty && visible == backdrop.gameObject.activeSelf) return;
             dirty = false;
             backdrop.gameObject.SetActive(visible);
@@ -146,13 +152,16 @@ namespace Arcade.UI
 
             bool final = session.State == LinkState.Finished;
             bool waiting = session.State == LinkState.Playing && !session.Paused;
-            string title = confirm ? Copy.Abandon : final ? Outcome(Match.Mine, Match.Other) :
+            string title = confirm ? Copy.Abandon : final ? Outcome(Match.Outcome, 0) :
                 session.Paused ? Copy.Pause : waiting ? LanText.Playing : LanText.Sync;
             string info = confirm ? Copy.LostProgress : final && Match.Record != null ? Balance(Match.Record) :
                 waiting && session.Contest == Duel.Pinball ? Copy.Orbs + "  ·  " + Match.OtherBalls :
                 waiting ? LanText.Confirming : LanText.Together;
             if (final && session.PeerVoted && !session.Voted) info = LanText.Rematch;
-            ShowCard(Title(session.Contest), title, myName.text, hub.Peer, Match.Mine, Match.Other, info,
+            bool survival = session.Contest == Duel.ReflexSurvival;
+            string Player(string name, int ticks) => survival ? name + "   " + Copy.ReflexTime(ticks) : name;
+            ShowCard(Title(session.Contest), title, Player(myName.text, Match.MyTicks), Player(hub.Peer, Match.OtherTicks),
+                Match.Mine, Match.Other, info,
                 confirm ? Copy.Cancel : final ? (session.Voted ? LanText.Voted : Copy.Replay) :
                 session.Paused ? Copy.Resume : null);
             firstButton.GetComponent<Button>().interactable = !final || !session.Voted;
@@ -160,7 +169,7 @@ namespace Arcade.UI
 
         static string Outcome(int mine, int other) => mine == other ? LanText.Draw : mine > other ? Copy.Victory : Copy.Defeat;
         static string Balance(DuelRecord r) => string.Format(LanText.Balance, r.wins, r.draws, r.losses) +
-            "\n" + string.Format(LanText.Best, r.best);
+            "\n" + string.Format(LanText.Best, r.best) + (r.bestTicks > 0 ? "   ·   " + Copy.ReflexTime(r.bestTicks) : "");
 
         void ShowCard(string mode, string title, string name, string peer, int mine, int other, string info, string action)
         {

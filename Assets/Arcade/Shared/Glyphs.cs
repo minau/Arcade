@@ -5,6 +5,7 @@ namespace Arcade.Shared
     {
         public static int[] Rows(char c) => c switch
         {
+            'F' => new[] { 31, 24, 24, 30, 24, 24, 24 },
             'N' => new[] { 27, 27, 31, 31, 31, 27, 27 },
             'G' => new[] { 15, 31, 24, 27, 27, 31, 15 },
             'X' => new[] { 27, 27, 14, 4, 14, 27, 27 },

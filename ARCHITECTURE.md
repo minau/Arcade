@@ -11,7 +11,8 @@ Les sources sont sous `Assets/Arcade`. La scène et les prefabs sont produits à
 | `Arcade.AirHockey` | Les règles, le solveur, les commandes, les réglages et la présentation du jeu dépendent de Core et des services de Runtime. |
 | `Arcade.Basketball` | Contrôles de lancer, règles de temps et de série, simulation PhysX locale, présentation et résultats du Basketball. Même dépendance vers Core et Runtime. |
 | `Arcade.Pinball` | Plateau, commandes, simulation à pas fixe, score, présentation, thème et sauvegarde. Références vers Core et Runtime. |
-| `Arcade.Editor` | `Editor` contient les opérations sur les assets, la géométrie, le décor et les rendus de contrôle. Les dossiers `MiniGames/*/Editor` y rattachent les trois constructeurs de modèles par `.asmref`. |
+| `Arcade.NeonReflex` | Commandes tactiles, plateau 3D, affichage, audio et arbitrage. Les règles déterministes et les statistiques de Neon Reflex résident dans Core. |
+| `Arcade.Editor` | `Editor` contient les opérations sur les assets, la géométrie, le décor et les rendus de contrôle. Les dossiers `MiniGames/*/Editor` y rattachent les quatre constructeurs de modèles par `.asmref`. |
 | `Arcade.Tests` | Les tests EditMode vérifient les règles, les limites, la sauvegarde et la construction répétée. |
 | `Arcade.PlayTests` | Les tests PlayMode ouvrent la salle et envoient des événements de souris et d’écran tactile virtuels. |
 
@@ -43,7 +44,7 @@ Les champs facultatifs `rules` et `recordKey` de `MachineDefinition` permettent 
 1. Choisir un identifiant stable et unique. Ajouter le texte dans `Copy` et le modèle sous `MiniGames/<Jeu>/Editor`, avec une référence d’assembly vers `Arcade.Editor`.
 2. Créer un constructeur de modèle dans une autre partie de `RoomGenerator`. Orienter l’avant vers -Z et poser les pieds à Y = 0. Employer `Part` pour séparer les éléments qui pourront bouger. Donner aux pièces et aux racines des noms non ambigus pour éviter des collisions de chemins.
 3. Ajouter un appel à `Machine` dans `BuildScene`. Fournir identifiant, texte, couleur, fréquence, emplacement, taille du collider, pivot local, angles, largeur visible et constructeur. Ajouter des colliders ajustés pour les parties hautes. Le générateur crée la définition ScriptableObject, le prefab, son halo et l’instance de scène.
-4. Régénérer et adapter les assertions qui fixent le catalogue de la salle à trois machines. Vérifier les rayons de sélection, les marges, la visibilité des voisins et les formats portrait. La caméra, le HUD et les autres constructeurs n’ont pas à connaître le nouvel identifiant.
+4. Régénérer et adapter les assertions qui fixent le catalogue de la salle à quatre machines. Vérifier les rayons de sélection, les marges, la visibilité des voisins et les formats portrait. La caméra, le HUD et les autres constructeurs n’ont pas à connaître le nouvel identifiant.
 
 On peut aussi créer une définition avec **Create > Arcade > Machine** et placer un prefab avec `ArcadeMachine` dans une scène dérivée hors de `Generated`. La découverte s’effectue au démarrage.
 
@@ -59,9 +60,11 @@ Les deux commandes passent par `IMalletSource`. La simulation plane isolée mani
 
 Dans `Arcade.AirHockey`, l’hôte détient l’état du match et avance le solveur à 120 Hz. `HockeyStream` fournit le second `IMalletSource` à l’hôte. Chez l’invité, il rejoue les commandes en attente et interpole le palet et l’adversaire en coordonnées inversées. Pendant une coupure, une copie isolée de la table prédit les trajectoires visibles pendant au plus 330 ms. Cette copie ne déclenche aucun événement de jeu. Les instantanés visent 60 Hz. Les changements de phase, buts et résultats empruntent un canal fiable ordonné. Les compteurs Wi-Fi étendent la sauvegarde du hockey. Le [guide du multijoueur](Documentation/Multiplayer.md) décrit les messages, délais, diagnostics et essais.
 
-### Duels de score V4.1
+### Duels de score V4.2
 
-Le protocole 5 identifie le duel dès l’invitation puis le conserve pour le chargement et les revanches. Le Basketball et le Flipper exécutent leur physique localement pour répondre immédiatement aux gestes. [ScoreDuel](Assets/Arcade/Multiplayer/ScoreDuel.cs) transmet les événements ordonnés de l’invité et leurs numéros de pas. L’hôte vérifie leur succession avec [BasketballJudge](Assets/Arcade/MiniGames/Basketball/Runtime/BasketballJudge.cs) ou [PinballJudge](Assets/Arcade/MiniGames/Pinball/Runtime/PinballJudge.cs) qui réutilisent les règles du jeu. Il diffuse les scores et confirme le résultat après les deux fins de partie. [DuelPanel](Assets/Arcade/UI/DuelPanel.cs) gère les contrôles communs, l’attente et le bilan de chaque défi. Les clés des statistiques hors connexion sont conservées.
+Le protocole 6 identifie le duel dès l’invitation puis le conserve pour le chargement et les revanches. Le Basketball et le Flipper exécutent leur physique localement pour répondre immédiatement aux gestes. [ScoreDuel](Assets/Arcade/Multiplayer/ScoreDuel.cs) transmet les événements ordonnés de l’invité et leurs numéros de pas. L’hôte vérifie leur succession avec [BasketballJudge](Assets/Arcade/MiniGames/Basketball/Runtime/BasketballJudge.cs) ou [PinballJudge](Assets/Arcade/MiniGames/Pinball/Runtime/PinballJudge.cs) qui réutilisent les règles du jeu. Il diffuse les scores et confirme le résultat après les deux fins de partie. [DuelPanel](Assets/Arcade/UI/DuelPanel.cs) gère les contrôles communs, l’attente et le bilan de chaque défi. Les clés des statistiques hors connexion sont conservées.
+
+[Neon Reflex](Documentation/NeonReflex.md) ajoute une séquence de cibles calculée en pas entiers à 120 Hz dans [ReflexRules](Assets/Arcade/Core/ReflexRules.cs). La graine vient de l’hôte à chaque chargement. Les réservations des cases dépendent uniquement de la séquence. [ReflexJudge](Assets/Arcade/MiniGames/NeonReflex/Runtime/ReflexJudge.cs) rejoue les indices touchés et déduit lui-même les expirations, les vies et le temps de survie. Le même comparateur classe les joueurs à l’écran et dans les statistiques.
 
 ### Correctif réseau iOS V4.0.1
 

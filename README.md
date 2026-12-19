@@ -1,12 +1,14 @@
-# Arcade · V4.1
+# Arcade · V4.2
 
-Jeu mobile 3D en portrait. L’Air Hockey, le Basketball et le Flipper **Neon Galaxy** se jouent en solo ou en duel sur deux appareils reliés au même réseau local. L’Air Hockey et le Basketball proposent aussi un mode à deux sur le même appareil.
+Jeu mobile 3D en portrait. L’Air Hockey, le Basketball, le Flipper **Neon Galaxy** et **Neon Reflex** se jouent en solo ou en duel sur deux appareils reliés au même réseau local. L’Air Hockey et le Basketball proposent aussi un mode à deux sur le même appareil.
 
 [Salle](Documentation/Previews/Portrait.png) · [Fiche Air Hockey](Documentation/Previews/AirHockey.png) · [Menu](Documentation/Previews/AirHockey/Menu.png) · [Partie](Documentation/Previews/AirHockey/Playing.png) · [Deux joueurs](Documentation/Previews/AirHockey/Local.png) · [Statistiques](Documentation/Previews/AirHockey/Statistics.png)
 
 [Fiche Basketball](Documentation/Previews/Basketball/Machine.png) · [Menu Basketball](Documentation/Previews/Basketball/Menu.png) · [Tir](Documentation/Previews/Basketball/Flight.png) · [Swish](Documentation/Previews/Basketball/Swish.png) · [Duel](Documentation/Previews/Basketball/Local.png)
 
 [Fiche Flipper](Documentation/Previews/Pinball/Machine.png) · [Plateau](Documentation/Previews/Pinball/Table.png) · [Combo](Documentation/Previews/Pinball/Combo.png) · [Mission](Documentation/Previews/Pinball/Mission.png) · [Record](Documentation/Previews/Pinball/Record.png)
+
+[Neon Reflex](Documentation/NeonReflex.md) · [Borne](Documentation/Previews/NeonReflex.png) · [Choix du mode](Documentation/Previews/Reflex/Menu.png) · [Survie sur tablette](Documentation/Previews/Reflex/Survival.png)
 
 [Bilan V3.1](Documentation/Gameplay-V3.1.md) · [Vidéo Contre-la-montre](Documentation/Previews/Gameplay/Basketball.mp4) · [Vidéo Série infinie](Documentation/Previews/Gameplay/Streak.mp4) · [Vidéo Flipper](Documentation/Previews/Gameplay/Pinball.mp4)
 
@@ -22,17 +24,17 @@ La salle est la première scène du build. La scène d’exemple d’origine res
 
 ## Jouer sur deux appareils
 
-Installer la **V4.1 sur les deux appareils**. Le nouveau protocole distingue les trois machines et les deux défis du Basketball. Les versions antérieures ne sont pas compatibles.
+Installer la **V4.2 sur les deux appareils**. Le protocole 6 prend en charge les quatre machines. Les versions antérieures ne sont pas compatibles.
 
 1. Dans la salle, ouvrir **Multijoueur**, choisir son pseudo puis **Héberger une salle**. Autoriser le réseau local.
 2. Sur l’autre appareil, ouvrir **Multijoueur > Rejoindre une salle**. Entre iPhone et iPad, choisir la ligne **Proximité Apple** en laissant Wi-Fi et Bluetooth activés. La ligne IPv4 et la saisie manuelle restent disponibles quand le Wi-Fi autorise les échanges directs.
-3. L’hôte choisit la machine puis **Inviter**. Au Basketball, choisir [Contre-la-montre ou Série infinie](Documentation/Previews/NetworkModes.png). L’invité accepte ou refuse.
-4. À l’Air Hockey, chacun défend le bas de son écran. Au [Basketball](Documentation/Previews/Basketball/Duel.png) et au [Flipper](Documentation/Previews/Pinball/Duel.png), chacun joue en même temps sur son appareil et voit évoluer les deux scores. Le score le plus élevé gagne, avec égalité possible.
+3. L’hôte choisit la machine puis **Inviter**. Au Basketball, choisir [Contre-la-montre ou Série infinie](Documentation/Previews/NetworkModes.png). Sur Neon Reflex, choisir **Contre-la-montre** ou **Survie**. L’invité accepte ou refuse.
+4. À l’Air Hockey, chacun défend le bas de son écran. Au [Basketball](Documentation/Previews/Basketball/Duel.png) et au [Flipper](Documentation/Previews/Pinball/Duel.png), chacun joue en même temps sur son appareil et voit évoluer les deux scores. Le score le plus élevé gagne, avec égalité possible. Sur Neon Reflex les deux grilles suivent la même séquence. En Survie, le temps de jeu prime sur le score.
 5. Les deux joueurs peuvent mettre en pause. **Rejouer** nécessite les deux votes. **Retour à la salle** ramène les deux joueurs dans la salle partagée. **Quitter** dans la salle coupe la liaison.
 
 **Diagnostic réseau** permet de copier le journal local. Dans **Rejoindre une salle**, saisir l’IPv4 de l’hôte puis ouvrir le diagnostic et toucher **Tester UDP**. Ce test indépendant vérifie le chemin IPv4 vers l’hôte en attente. Voir le [bilan sur appareils physiques](Documentation/Multiplayer-V4.0.1.md).
 
-[Menu Multijoueur](Documentation/Previews/Multiplayer.png) · [Guide V4.1, tests sur Mac et vérifications sur deux iPhone](Documentation/Multiplayer.md)
+[Menu Multijoueur](Documentation/Previews/Multiplayer.png) · [Guide V4.2, tests sur Mac et vérifications sur deux iPhone](Documentation/Multiplayer.md)
 
 ## Jouer à l’Air Hockey sur un seul appareil
 
@@ -57,6 +59,10 @@ Dans la salle, toucher **Flipper** puis **Règles** ou **Jouer**. Maintenir à d
 
 Éviter les couloirs signalés par des chevrons rouges de chaque côté des batteurs. Terminer une mission pour augmenter le multiplicateur et enchaîner les impacts pour un bonus de combo. La [scène Pinball](Assets/Arcade/MiniGames/Pinball/Generated/Pinball.unity) fonctionne aussi directement. Le [bilan V3](Documentation/Pinball.md) regroupe règles, réglages, captures, mesures et essais sur appareil à effectuer.
 
+## Jouer à Neon Reflex
+
+Choisir **Contre-la-montre** pour marquer en 30 secondes ou **Survie** pour tenir avec trois vies. Toucher la mire cyan (+100) et l’étoile dorée (+300) avant leur extinction. Éviter la croix rose. Le multiplicateur augmente tous les trois succès jusqu’à ×5. Une erreur ou une cible manquée casse la série. En Survie, elle coûte aussi une vie.
+
 ## Explorer
 
 | Action | Téléphone | Éditeur |
@@ -77,7 +83,7 @@ Conserver les modifications durables dans les sources du générateur ou dans de
 
 ## Reconstruire l’Air Hockey
 
-La commande **Tools > Arcade > Generate Air Hockey** reconstruit uniquement la scène et les modèles jouables, active la fiche et inscrit la scène dans le build. Elle conserve le fichier de réglages `Assets/Arcade/MiniGames/AirHockey/Settings.asset`. Si les deux dossiers générés sont absents, générer la salle avant la table. Le projet livré contient déjà les quatre scènes Arcade.
+La commande **Tools > Arcade > Generate Air Hockey** reconstruit uniquement la scène et les modèles jouables, active la fiche et inscrit la scène dans le build. Elle conserve le fichier de réglages `Assets/Arcade/MiniGames/AirHockey/Settings.asset`. Si les deux dossiers générés sont absents, générer la salle avant la table. Le projet livré contient déjà les cinq scènes Arcade.
 
 ## Reconstruire le Basketball
 
@@ -86,6 +92,10 @@ Hors du mode Play, utiliser **Tools > Arcade > Generate Basketball** pour recons
 ## Reconstruire le Flipper
 
 **Tools > Arcade > Generate Pinball** actualise la scène, le fronton, les modèles et la fiche. Les [réglages](Assets/Arcade/MiniGames/Pinball/Settings.asset) et les références d’habillage existantes du [thème](Assets/Arcade/MiniGames/Pinball/NeonGalaxy.asset) sont conservés. Générer la salle en premier sur un projet dépourvu de fichiers générés.
+
+## Reconstruire Neon Reflex
+
+**Tools > Arcade > Generate Neon Reflex** actualise la borne dans la salle, la scène de jeu et la liste de build. Les [réglages](Assets/Arcade/MiniGames/NeonReflex/Settings.asset) sont conservés. Le [guide V4.2](Documentation/NeonReflex.md) présente les règles, les sauvegardes et les contrôles sur appareil.
 
 ## Vérifier
 
@@ -119,7 +129,7 @@ Sans `-replaceArcade`, la commande s’arrête si le dossier de sortie existe d�
 
 1. Ajouter **iOS Build Support** à cette version de Unity et installer Xcode avec le SDK iOS.
 2. Dans **File > Build Profiles**, créer ou sélectionner un profil iOS, basculer dessus et vérifier que `ArcadeRoom` est cochée en première position. Garder Portrait, Metal et le niveau de qualité Mobile.
-3. Vérifier que la liste inclut aussi `AirHockey`, `Basketball` et `Pinball`. Le projet Unity conserve `com.guillaumeminault.arcade`, la signature automatique de la V1 et iOS 16.0 minimum. Pour chaque export, utiliser un nouveau dossier sous `Builds`. L’export local de la V4.1 se trouve dans `Builds/iOS-V4.1/Unity-iPhone.xcodeproj`. Conserver les exports précédents.
+3. Vérifier que la liste inclut aussi `AirHockey`, `Basketball`, `Pinball` et `NeonReflex`. Le projet Unity conserve `com.guillaumeminault.arcade`, la signature automatique de la V1 et iOS 16.0 minimum. Pour chaque export, utiliser un nouveau dossier sous `Builds`. L’export local de la V4.2 se trouve dans `Builds/iOS-V4.2/Unity-iPhone.xcodeproj`. Conserver les exports précédents.
 4. Dans Xcode, sélectionner l’équipe de signature, choisir l’iPhone et lancer le projet. Le fichier `Assets/Plugins/iOS/ArcadeHaptics.mm` utilise UIKit.
 5. Contrôler les marges autour de l’encoche et de l’indicateur d’accueil, les gestes rapides, les retours haptiques, la reprise après interruption et la restauration des volumes. Mesurer les temps CPU et GPU sur l’appareil avec le Profiler. L’objectif de 60 images/s correspond à environ 16,7 ms par image.
 

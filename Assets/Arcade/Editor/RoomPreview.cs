@@ -47,7 +47,7 @@ namespace Arcade.Editor
                     hud.Resize(width, height, new Rect(0, height * .038f, width, height * .907f));
                     hud.ShowMachine(machine ? machine.definition : null, true);
                     hud.ShowSettings(settings);
-                    if (name == "PinballRules") hud.OpenRules();
+                    if (name is "PinballRules" or "ReflexRules") hud.OpenRules();
                     if (name == "Multiplayer") hud.PreviewLan();
                     if (name == "NetworkModes") hud.PreviewChallenges();
                 });
@@ -56,6 +56,8 @@ namespace Arcade.Editor
             foreach (var m in machines) Render(m.definition.id, 780, 1688, m);
             foreach (var m in machines)
                 if (m.definition.id == "Pinball") Render("PinballRules", 780, 1688, m);
+            foreach (var m in machines)
+                if (m.definition.id == "NeonReflex") Render("ReflexRules", 750, 1334, m);
             Render("Settings", 750, 1334, null, true);
             Render("Compact", 750, 1334);
             foreach (var m in machines) Render(m.definition.id + "Compact", 750, 1334, m);
